@@ -29,6 +29,8 @@
   ],
   "schema": {
     "@context": "https://schema.org",
+    "dateModified": "2026-11-29",
+
     "@type": "Article",
     "headline": "Privacy Policy"
   }

@@ -1,6 +1,7 @@
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { richText } from "@/lib/markdown";
+import { uiStringsFor, formatLongDate } from "@/lib/ui-strings";
 
 // The terms of service: plain terms in the site's own system, the sections in
 // their approved order, the non-affiliation statement standing as its own
@@ -8,11 +9,13 @@ import { richText } from "@/lib/markdown";
 
 type Section = { id: string; title?: string; body?: string };
 type TermsProps = {
-  content: { h1?: string; heroText?: string; sections: Section[] };
+  content: { h1?: string; heroText?: string; sections: Section[]; schema?: { dateModified?: string } };
   config: SiteConfig;
 };
 
 export default function TermsPage({ content, config }: TermsProps) {
+  const strings = uiStringsFor(config.language);
+  const docDate = content.schema?.dateModified;
   return (
     <>
       <SiteHeader config={config} path="/terms/" />
@@ -21,6 +24,12 @@ export default function TermsPage({ content, config }: TermsProps) {
           <section className="page-hero">
             <h1>{content.h1}</h1>
             <p className="lead">{richText(content.heroText ?? "")}</p>
+            {docDate ? (
+              <p className="doc-meta">
+                {strings.docUpdated}{" "}
+                <time dateTime={docDate}>{formatLongDate(docDate)}</time>
+              </p>
+            ) : null}
           </section>
           <article className="legal-body">
             {content.sections.map((section) => (

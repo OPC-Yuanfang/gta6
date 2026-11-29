@@ -7,6 +7,8 @@ export type UiStrings = {
   skipToContent: string;
   navSignIn: string;
   faqHeading: string;
+  docUpdated: string;
+  homeUpdated: string;
   pricing: { comingSoon: string; checkoutNote: string };
   home: { statusLine: string };
   map: {
@@ -71,6 +73,8 @@ const en: UiStrings = {
   skipToContent: "Skip to content",
   navSignIn: "Sign in",
   faqHeading: "Common questions",
+  docUpdated: "Last updated",
+  homeUpdated: "Map and checklist data last updated",
   pricing: {
     comingSoon: "Checkout opens when payments are connected \u2014 nothing to buy today.",
     checkoutNote: "The prices above are Pro's real prices. Until checkout opens, the whole site stays free.",
@@ -148,4 +152,18 @@ export function fillTemplate(template: string, values: Record<string, string | n
   return template.replace(/\{(\w+)\}/g, (match, key: string) =>
     key in values ? String(values[key]) : match,
   );
+}
+
+// "2026-11-29" -> "29 November 2026", from the ISO string alone so server and
+// client render the same bytes.
+export function formatLongDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return new Intl.DateTimeFormat("en-US", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(d);
 }

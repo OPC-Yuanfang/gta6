@@ -1,7 +1,7 @@
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import LeonidaCard from "@/components/native/LeonidaCard";
-import { fillTemplate, uiStringsFor } from "@/lib/ui-strings";
+import { fillTemplate, uiStringsFor, formatLongDate } from "@/lib/ui-strings";
 import { richParagraphs, richText } from "@/lib/markdown";
 import { LEONIDA_ITEMS } from "@/lib/leonida-data";
 
@@ -14,6 +14,7 @@ type Cta = { label: string; href: string; primary?: boolean };
 type FaqEntry = { question: string; answer: string };
 type HomeProps = {
   content: { h1?: string; heroText?: string; ctas?: Cta[]; sections: Section[]; faq?: FaqEntry[] };
+  schema?: { dateModified?: string };
   config: SiteConfig;
 };
 
@@ -46,6 +47,7 @@ const BAND_IMAGE = {
 
 export default function HomePage({ content, config }: HomeProps) {
   const strings = uiStringsFor(config.language);
+  const docDate = content.schema?.dateModified;
   const intro = content.sections[0];
   const toolSection = content.sections[1];
   const privacySection = content.sections[2];
@@ -93,6 +95,12 @@ export default function HomePage({ content, config }: HomeProps) {
               <div className="home-prose">
                 <h2>{intro.title}</h2>
                 {intro.body ? <div className="prose-body">{richParagraphs(intro.body)}</div> : null}
+                {docDate ? (
+                  <p className="doc-meta">
+                    {strings.homeUpdated}{" "}
+                    <time dateTime={docDate}>{formatLongDate(docDate)}</time>
+                  </p>
+                ) : null}
               </div>
               <figure className="home-figure">
                 <img

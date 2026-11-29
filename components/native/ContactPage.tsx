@@ -2,6 +2,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ContactForm from "@/components/site/ContactForm";
 import { richText } from "@/lib/markdown";
+import { uiStringsFor, formatLongDate } from "@/lib/ui-strings";
 
 // The contact page: the working message form lands where the eye lands, with
 // what-to-write guidance beside it and an honest not-covered list. The form
@@ -11,11 +12,13 @@ type SectionItem = { title: string; body?: string };
 type Section = { id: string; title?: string; body?: string; items?: SectionItem[] };
 type Cta = { label: string; href: string };
 type ContactProps = {
-  content: { h1?: string; heroText?: string; ctas?: Cta[]; sections: Section[] };
+  content: { h1?: string; heroText?: string; ctas?: Cta[]; sections: Section[]; schema?: { dateModified?: string } };
   config: SiteConfig;
 };
 
 export default function ContactPage({ content, config }: ContactProps) {
+  const strings = uiStringsFor(config.language);
+  const docDate = content.schema?.dateModified;
   const whatToWrite = content.sections[0];
   const notCovered = content.sections[1];
 
@@ -28,6 +31,12 @@ export default function ContactPage({ content, config }: ContactProps) {
             <div className="container">
               <h1>{content.h1}</h1>
               <p className="lead">{richText(content.heroText ?? "")}</p>
+            {docDate ? (
+              <p className="doc-meta">
+                {strings.docUpdated}{" "}
+                <time dateTime={docDate}>{formatLongDate(docDate)}</time>
+              </p>
+            ) : null}
               <div className="page-hero-ctas">
                 {(content.ctas ?? []).map((cta) => (
                   <a key={cta.label} className="quiet-link" href={cta.href}>
