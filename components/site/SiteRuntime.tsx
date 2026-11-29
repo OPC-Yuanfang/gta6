@@ -47,9 +47,10 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
       w.gtag("config", ga4);
       appendScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`, {}, added);
     }
-    // Plausible: the domain is the tag value.
+    // Plausible: the domain is the tag value. The plain script.js is the
+    // sanctioned loader; custom events go through window.plausible manually.
     if (analyticsTags.plausible) {
-      appendScript("https://plausible.io/js/script.tagged-events.js", { "data-domain": analyticsTags.plausible }, added);
+      appendScript("https://plausible.io/js/script.js", { "data-domain": analyticsTags.plausible }, added);
     }
     // Clarity: a function with a q queue, then the loader, as its snippet does.
     const clarityId = analyticsTags.clarity;
