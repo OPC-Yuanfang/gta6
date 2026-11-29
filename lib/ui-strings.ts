@@ -35,6 +35,7 @@ export type UiStrings = {
     zoomIn: string;
     zoomOut: string;
     resetView: string;
+    findNext: string;
     paneLabel: string;
     walkthroughLink: string;
   };
@@ -48,6 +49,7 @@ export type UiStrings = {
     exportLabel: string;
     importLabel: string;
     chooseFileHint: string;
+  exportDone: string;
     resetLabel: string;
     resetDone: string;
     importSuccess: string;
@@ -110,6 +112,7 @@ const en: UiStrings = {
     zoomIn: "Zoom in",
     zoomOut: "Zoom out",
     resetView: "Reset view",
+    findNext: "Find my next marker",
     paneLabel: "Interactive Leonida map",
     walkthroughLink: "Step-by-step walkthrough",
   },
@@ -123,6 +126,7 @@ const en: UiStrings = {
     exportLabel: "Export progress (JSON)",
     importLabel: "Import progress",
     chooseFileHint: "Choose a progress file this site's export button wrote.",
+    exportDone: "Export wrote gta6-progress.json — {done} of {total} ticked.",
     resetLabel: "Reset ticks",
     resetDone: "All ticks cleared.",
     importSuccess: "Imported {n} checked items.",

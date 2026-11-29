@@ -391,11 +391,25 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
     anchor.click();
     anchor.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    setStatus({ tone: "ok", text: fillTemplate(strings.tracker.exportDone, { done: doneCount, total }) });
   }
 
   function resetProgress() {
     setDone({});
     setStatus({ tone: "ok", text: strings.tracker.resetDone });
+  }
+
+
+  function findNextMarker() {
+    const list = visibleItems;
+    if (!list.length) return;
+    const currentIndex = list.findIndex((item) => item.id === selectedId);
+    const next = list[(currentIndex + 1) % list.length];
+    setSelectedId(next.id);
+    toolEvent("leonida-map", "complete");
+    setView((current) =>
+      clampView({ x: next.x - current.w / 2, y: next.y - current.h / 2, w: current.w, h: current.h })
+    );
   }
 
   const mapCard = (
@@ -405,7 +419,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
         data-capability="leonida-map"
         data-operation="pan, zoom, filter, marker popup"
       >
-      <div className="map-side">
+      <div className="map-side" data-tool-output>
         <div className="map-toolbar">
           <label className="map-filter-label" htmlFor="collectible-type">
             {strings.map.filterLabel}
@@ -431,6 +445,14 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
           <p className="map-count" data-map-count>
             {fillTemplate(strings.map.countLine, { shown, total })}
           </p>
+          <button
+            type="button"
+            className="button-primary map-next"
+            data-jtbd-action
+            onClick={findNextMarker}
+          >
+            {strings.map.findNext}
+          </button>
           <div className="map-zoom">
             <button
               type="button"
@@ -587,7 +609,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
         data-capability="progress-tracker"
         data-operation="tick, export, import"
       >
-        <div className="tracker-head">
+        <div className="tracker-head" data-tool-output>
           <h2 className="tracker-title">{strings.tracker.heading}</h2>
           <p className="tracker-count" data-progress-count>
             {fillTemplate(strings.tracker.countLine, { done: doneCount, total })}
@@ -602,9 +624,14 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
           >
             <div className="tracker-bar-fill" style={{ width: `${total ? (doneCount / total) * 100 : 0}%` }} />
           </div>
+          {status ? (
+            <p className={status.tone === "ok" ? "tracker-status is-ok" : "tracker-status is-bad"} role="status">
+              {status.text}
+            </p>
+          ) : null}
         </div>
         <div className="tracker-actions">
-          <button type="button" className="button-primary tracker-export" onClick={exportProgress}>
+          <button type="button" className="button-primary tracker-export" data-jtbd-action onClick={exportProgress}>
             {strings.tracker.exportLabel}
           </button>
           <label className="upload-zone tracker-import">
@@ -624,11 +651,6 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
         <p className="example-credit" data-shipsite-example-credit>
           {strings.tracker.exampleCredit}
         </p>
-        {status ? (
-          <p className={status.tone === "ok" ? "tracker-status is-ok" : "tracker-status is-bad"} role="status">
-            {status.text}
-          </p>
-        ) : null}
         <div className="tracker-lists">
           {ITEM_GROUPS.map(({ kind }) => {
             const items = LEONIDA_ITEMS.filter((item) => item.kind === kind);
