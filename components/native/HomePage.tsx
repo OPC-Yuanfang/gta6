@@ -13,8 +13,7 @@ type Section = { id: string; title?: string; body?: string; items?: SectionItem[
 type Cta = { label: string; href: string; primary?: boolean };
 type FaqEntry = { question: string; answer: string };
 type HomeProps = {
-  content: { h1?: string; heroText?: string; ctas?: Cta[]; sections: Section[]; faq?: FaqEntry[] };
-  schema?: { dateModified?: string };
+  content: { h1?: string; heroText?: string; ctas?: Cta[]; sections: Section[]; faq?: FaqEntry[]; schema?: { dateModified?: string } };
   config: SiteConfig;
 };
 
