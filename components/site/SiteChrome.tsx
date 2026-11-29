@@ -105,6 +105,11 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
       <div className="container footer-small">
         {note ? <p>{note}</p> : null}
         <p>© {new Date().getFullYear()} {config.brandName}</p>
+        <p>
+          {/* The site runs on ShipSite's free plan: the platform contract asks
+              for a visible attribution link in the footer. */}
+          <a href="https://shipsite.ai" rel="noopener">Made with ShipSite.ai</a>
+        </p>
       </div>
       <SiteRuntime analyticsTags={config.analyticsTags} />
     </footer>
