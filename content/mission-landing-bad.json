@@ -1,0 +1,37 @@
+{
+  "title": "GTA 6 Landing Bad Walkthrough — How to Start and Finish It — Gta6",
+  "description": "Step-by-step GTA 6 walkthrough for the Landing Bad mission: getting to the Keys airstrip start, playing the objectives, and what to do when you're stuck. Source and verification date included.",
+  "h1": "GTA 6 Landing Bad Walkthrough",
+  "heroText": "How to reach the Landing Bad start on the Keys airstrip, play the mission through, and get unstuck — compiled from the same sourced data as the map.",
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "GTA 6 Landing Bad Walkthrough",
+    "description": "Step-by-step GTA 6 walkthrough for the Landing Bad mission: the Keys airstrip start, the objectives in order, and what to do when you're stuck.",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-11-29",
+    "mainEntityOfPage": "https://site.example/missions/landing-bad/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://site.example/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "GTA 6 Missions List",
+          "item": "https://site.example/missions/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GTA 6 Landing Bad Walkthrough"
+        }
+      ]
+    }
+  }
+}

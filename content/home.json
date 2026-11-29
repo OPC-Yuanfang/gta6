@@ -83,7 +83,7 @@
     },
     {
       "question": "Does the site cover mission walkthroughs?",
-      "answer": "Mission walkthroughs are planned as separate pages but are not part of this first version. Today the site focuses on what it does completely: the interactive Leonida map, collectible checklists, and progress tracking."
+      "answer": "Yes. Every story mission on the checklist links to its own step-by-step walkthrough under the [missions list](/missions/): Landing Bad, Cash & Carry and Alligator Alley. Each guide covers getting to the start, playing the objectives and getting unstuck, and carries the same source and verification date as the mission's marker on the map."
     }
   ],
   "schema": {
@@ -151,7 +151,7 @@
             "name": "Does the site cover mission walkthroughs?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Mission walkthroughs are planned but not in this first version. The site currently covers the interactive Leonida map, collectible checklists and progress tracking."
+              "text": "Yes. Every story mission on the checklist links to its own step-by-step walkthrough under the [missions list](/missions/): Landing Bad, Cash & Carry and Alligator Alley. Each guide covers getting to the start, playing the objectives and getting unstuck, and carries the same source and verification date as the mission's marker on the map."
             }
           }
         ]

@@ -109,6 +109,118 @@
       "lastModified": "2026-11-28"
     },
     {
+      "path": "/missions/",
+      "contentKey": "missions",
+      "title": "GTA 6 Missions List — Step-by-Step Walkthroughs — Gta6",
+      "description": "Every GTA 6 story mission confirmed so far — Landing Bad, Cash & Carry and Alligator Alley — each with a step-by-step walkthrough, route advice and its source and verification date.",
+      "index": true,
+      "canonical": "/missions/",
+      "navLabel": "Missions",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/missions/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/missions/landing-bad/",
+      "contentKey": "mission-landing-bad",
+      "title": "GTA 6 Landing Bad Walkthrough — How to Start and Finish It — Gta6",
+      "description": "Step-by-step GTA 6 walkthrough for the Landing Bad mission: getting to the Keys airstrip start, playing the objectives, and what to do when you're stuck. Source and verification date included.",
+      "index": false,
+      "canonical": "/missions/landing-bad/",
+      "navLabel": "Landing Bad walkthrough",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/missions/landing-bad/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/missions/cash-and-carry/",
+      "contentKey": "mission-cash-and-carry",
+      "title": "GTA 6 Cash & Carry Walkthrough — How to Start and Finish It — Gta6",
+      "description": "Step-by-step GTA 6 walkthrough for the Cash & Carry mission: the Vice City retail-strip start, the objectives in order, and what to do when the job goes loud. Source and verification date included.",
+      "index": false,
+      "canonical": "/missions/cash-and-carry/",
+      "navLabel": "Cash & Carry walkthrough",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/missions/cash-and-carry/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/missions/alligator-alley/",
+      "contentKey": "mission-alligator-alley",
+      "title": "GTA 6 Alligator Alley Walkthrough — How to Start and Finish It — Gta6",
+      "description": "Step-by-step GTA 6 walkthrough for the Alligator Alley mission: the Grassrivers causeway start, reading the wetland track, and getting unstuck when the swamp wins. Source and verification date included.",
+      "index": false,
+      "canonical": "/missions/alligator-alley/",
+      "navLabel": "Alligator Alley walkthrough",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/missions/alligator-alley/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy — Gta6",
@@ -188,6 +300,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Mission guides",
+          "href": "/missions/"
         }
       ]
     },
@@ -935,14 +1051,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1158,5 +1266,13 @@
     "authE2E": false,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
+  },
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
   }
 }

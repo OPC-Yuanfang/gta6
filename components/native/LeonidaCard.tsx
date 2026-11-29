@@ -84,6 +84,8 @@ function salvageProgressMap(text: string): Record<string, boolean> {
   return recovered;
 }
 import { toolEvent, trackEvent } from "@/lib/analytics";
+import { guideForItemId, guidePath } from "@/lib/missions";
+import { TRACKER_EXAMPLE_JSON } from "@/lib/tracker-example";
 
 // SVG shapes carry no .click() — only HTMLElements do — but the map's markers
 // are SVG <g> elements, and any driver (keyboard, assistive tech, the
@@ -235,6 +237,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   const visibleItems = LEONIDA_ITEMS.filter((item) => filter === "all" || item.kind === filter);
   const shown = visibleItems.length;
   const selectedItem = selectedId ? LEONIDA_ITEMS.find((item) => item.id === selectedId) ?? null : null;
+  const selectedGuide = selectedItem ? guideForItemId(selectedItem.id) : null;
   const doneCount = LEONIDA_ITEMS.reduce((sum, item) => sum + (done[item.id] ? 1 : 0), 0);
 
   const kindLabels: Record<MarkerKind, string> = {
@@ -328,31 +331,52 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
         setStatus({ tone: "bad", text: strings.tracker.importBadFile });
         return;
       }
-      let known = false;
-      let applied = 0;
-      const next = { ...done };
-      for (const item of LEONIDA_ITEMS) {
-        if (item.id in map) known = true;
-        if (map[item.id] === true) {
-          if (!next[item.id]) applied += 1;
-          next[item.id] = true;
-        } else if (map[item.id] === false) {
-          delete next[item.id];
-        }
-      }
-      if (!known) {
-        setStatus({ tone: "bad", text: strings.tracker.importBadFile });
-        return;
-      }
-      setDone(next);
-      toolEvent("progress-tracker", "complete");
-      setStatus({
-        tone: "ok",
-        text: salvaged
-          ? fillTemplate(strings.tracker.importSalvaged, { n: applied })
-          : fillTemplate(strings.tracker.importSuccess, { n: applied }),
-      });
+      applyProgressMap(map, salvaged);
     });
+  }
+
+  // The file import and the example control land in the same apply step, so a
+  // visitor sees one restore path and one honest status line either way.
+  function applyProgressMap(map: Record<string, boolean>, salvaged: boolean) {
+    let known = false;
+    let applied = 0;
+    const next = { ...done };
+    for (const item of LEONIDA_ITEMS) {
+      if (item.id in map) known = true;
+      if (map[item.id] === true) {
+        if (!next[item.id]) applied += 1;
+        next[item.id] = true;
+      } else if (map[item.id] === false) {
+        delete next[item.id];
+      }
+    }
+    if (!known) {
+      setStatus({ tone: "bad", text: strings.tracker.importBadFile });
+      return;
+    }
+    setDone(next);
+    toolEvent("progress-tracker", "complete");
+    setStatus({
+      tone: "ok",
+      text: salvaged
+        ? fillTemplate(strings.tracker.importSalvaged, { n: applied })
+        : fillTemplate(strings.tracker.importSuccess, { n: applied }),
+    });
+  }
+
+  function loadExample() {
+    trackEvent("example", { tool: "progress-tracker" });
+    let map: Record<string, boolean> | null = null;
+    try {
+      map = extractProgressMap(JSON.parse(TRACKER_EXAMPLE_JSON) as unknown);
+    } catch {
+      map = null;
+    }
+    if (!map) {
+      setStatus({ tone: "bad", text: strings.tracker.importReadError });
+      return;
+    }
+    applyProgressMap(map, false);
   }
 
   function exportProgress() {
@@ -527,6 +551,11 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
                 >
                   {done[selectedItem.id] ? strings.map.tickedLabel : strings.map.markCollected}
                 </button>
+                {selectedGuide ? (
+                  <a className="map-popup-guide" data-walkthrough href={guidePath(selectedGuide.slug)}>
+                    {strings.map.walkthroughLink}
+                  </a>
+                ) : null}
               </>
             ) : (
               <>
@@ -585,10 +614,16 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
             </span>
             <input id="imp" name="imp" data-tool-input="imp" type="file" accept=".json,application/json" onChange={onImportChange} />
           </label>
+          <button type="button" className="button-secondary tracker-example" data-shipsite-example onClick={loadExample}>
+            {strings.tracker.exampleLabel}
+          </button>
           <button type="button" className="quiet-link tracker-reset" onClick={resetProgress}>
             {strings.tracker.resetLabel}
           </button>
         </div>
+        <p className="example-credit" data-shipsite-example-credit>
+          {strings.tracker.exampleCredit}
+        </p>
         {status ? (
           <p className={status.tone === "ok" ? "tracker-status is-ok" : "tracker-status is-bad"} role="status">
             {status.text}
@@ -607,22 +642,35 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
                   </span>
                 </h4>
                 <ul className="checklist">
-                  {items.map((item) => (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        className="check-row"
-                        role="checkbox"
-                        aria-checked={Boolean(done[item.id])}
-                        data-check-item
-                        data-id={item.id}
-                        onClick={() => toggleItem(item.id)}
-                      >
-                        <span className="pin-box" aria-hidden="true" />
-                        <span className="check-row-name">{item.name}</span>
-                      </button>
-                    </li>
-                  ))}
+                  {items.map((item) => {
+                    const guide = guideForItemId(item.id);
+                    return (
+                      <li key={item.id} className={guide ? "check-row-wrap" : undefined}>
+                        <button
+                          type="button"
+                          className="check-row"
+                          role="checkbox"
+                          aria-checked={Boolean(done[item.id])}
+                          data-check-item
+                          data-id={item.id}
+                          onClick={() => toggleItem(item.id)}
+                        >
+                          <span className="pin-box" aria-hidden="true" />
+                          <span className="check-row-name">{item.name}</span>
+                        </button>
+                        {guide ? (
+                          <a
+                            className="check-row-guide"
+                            data-walkthrough
+                            href={guidePath(guide.slug)}
+                            aria-label={`${item.name} walkthrough`}
+                          >
+                            {strings.tracker.guideLabel}
+                          </a>
+                        ) : null}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             );

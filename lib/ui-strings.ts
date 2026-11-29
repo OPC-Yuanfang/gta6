@@ -36,6 +36,7 @@ export type UiStrings = {
     zoomOut: string;
     resetView: string;
     paneLabel: string;
+    walkthroughLink: string;
   };
   tracker: {
     heading: string;
@@ -54,6 +55,9 @@ export type UiStrings = {
     importReadError: string;
     importSalvaged: string;
     savedNote: string;
+    exampleLabel: string;
+    exampleCredit: string;
+    guideLabel: string;
   };
   contact: {
     name: string;
@@ -107,6 +111,7 @@ const en: UiStrings = {
     zoomOut: "Zoom out",
     resetView: "Reset view",
     paneLabel: "Interactive Leonida map",
+    walkthroughLink: "Step-by-step walkthrough",
   },
   tracker: {
     heading: "Checklist progress",
@@ -125,6 +130,9 @@ const en: UiStrings = {
     importReadError: "Could not read that file as JSON. Import the JSON file this site's export button writes.",
     importSalvaged: "That file was damaged — {n} ticks recovered from it. Check the list below and fix anything off.",
     savedNote: "Ticks save in this browser automatically — nothing is uploaded.",
+    exampleLabel: "Try an example progress file",
+    exampleCredit: "Example progress file — written by the Gta6 map team in this site's own export format (gta6-progress v1): mid-game progress with 6 of 14 markers ticked.",
+    guideLabel: "Walkthrough",
   },
   contact: {
     name: "Your name",
