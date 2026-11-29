@@ -1,0 +1,49 @@
+{
+  "title": "Contact Gta6 — Report a Map Error",
+  "description": "Found a wrong or missing marker, lost your checklist progress, or have a billing question? Write through the form on this page.",
+  "h1": "Contact Gta6",
+  "heroText": "Use the form below — it reaches the site's owner directly. Tell us what you were doing and what you expected, and we will get back to you.",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into one of these:",
+      "items": [
+        {
+          "title": "A map error",
+          "body": "A marker is wrong, misplaced, or something is missing. Include the collectible type, the in-game location you believe is correct, and what the marker currently shows. Screenshot helps."
+        },
+        {
+          "title": "Lost progress",
+          "body": "Your checklist came back empty. Tell us the browser you use and whether you cleared site data, reinstalled the browser, or switched devices — that decides whether the checkmarks are recoverable."
+        },
+        {
+          "title": "Billing or privacy",
+          "body": "A question about a Pro subscription or a request about your data. Include the email address on the subscription so we can find it."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What we cannot help with",
+      "body": "We run a map and checklist site, not game support. We cannot help with in-game problems, account bans, purchases inside GTA 6, or anything involving leaked or pirated material — those messages get no reply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Gta6"
+  }
+}

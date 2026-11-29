@@ -1,0 +1,16 @@
+{
+  "available": [
+    "/images/checklist-paper.png",
+    "/images/console-livingroom.png",
+    "/images/folded-street-map.png",
+    "/images/leonida-dusk-hero.png",
+    "/images/night-drive-palms.png",
+    "/images/second-screen-phone.png",
+    "/images/vision-manifest.json",
+    "/images/entities/pricing-free-vs-pro.svg",
+    "/images/entities/pricing-ads.svg",
+    "/images/entities/pricing-storage.svg",
+    "/images/entities/pricing-map.svg"
+  ],
+  "missing": []
+}

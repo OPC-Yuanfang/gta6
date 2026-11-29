@@ -1,0 +1,92 @@
+name = "shipsite-site-prj-f1873941-b5c-gta6"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-f1873941-b5c-gta6.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+# Tags every Stripe checkout with the site's project id, so QA and later runs
+# can find this site's products and prices.
+SHIPSITE_PROJECT_ID = "prj-f1873941-b5c-gta6"
+
+[env.preview]
+name = "shipsite-site-prj-f1873941-b5c-gta6-preview"
+workers_dev = true
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-f1873941-b5c-gta6.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj-f1873941-b5c-gta6"
+
+# The site's own D1 store (sign-in sessions, Pro sync profiles, subscription
+# state, the contact inbox, the event log, applied webhook ids). The zero
+# database_id below is a placeholder BY DESIGN: it is replaced with the real
+# id the moment the database is created (`npx wrangler d1 create
+# gta6-preview`), and no deploy succeeds while it stands — the site must
+# never serve API routes whose storage does not exist. Migrations live under
+# migrations/ and are applied with:
+#   npx wrangler d1 migrations apply DB --env preview --remote
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "gta6-preview"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[env.production]
+name = "shipsite-site-prj-f1873941-b5c-gta6"
+workers_dev = true
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-f1873941-b5c-gta6.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj-f1873941-b5c-gta6"
+
+# Production's own database, separate from the preview's, so QA's test rows
+# never reach visitor data. Created and migrated the same way:
+#   npx wrangler d1 create gta6-production
+#   npx wrangler d1 migrations apply DB --env production --remote
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "gta6-production"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

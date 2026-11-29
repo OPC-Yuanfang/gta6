@@ -1,0 +1,1162 @@
+{
+  "title": "GTA 6 Interactive Map & Checklists — No Sign-Up",
+  "description": "Free GTA 6 interactive map and checklists for Leonida. Track collectibles and missions in your browser — progress saves on your device, no account needed. Every marker sourced and dated.",
+  "brandName": "Gta6",
+  "domain": "gta6.shipsite-preview.dev",
+  "language": "en",
+  "brandLogo": "/brand/logo.svg",
+  "ogImage": "/images/leonida-dusk-hero.png",
+  "contactEmail": null,
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+  ],
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "GTA 6 Interactive Map & Checklists — No Sign-Up — Gta6",
+      "description": "The GTA6 interactive map of Leonida with collectible checklists you tick off. Progress saves in your browser — no sign-up, no account, works on your phone.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Interactive Map",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "1ef89f45294789c5c289844d351bfea10adfcf228d6e19862b6397457a9804d2",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:144a63b4780c8ec019468fb27c1bb1c80093f3801a3dd9f69c23c5b5c74b9148",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Gta6 Pricing — Free Map & Checklists, Pro Sync",
+      "description": "The map and checklists are free, forever, with progress saved in your browser. Pro adds cloud sync across 10 devices and removes ads, from $2.50 a month billed yearly.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "584f64c98656d61251badbad927ef53a67fa78acb107a61b0040fb4a3cb0ad42",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:653f8616785af2b86bcab8261b87aa1d52f70db487d038ad23afce02e1b7c820",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Gta6 — Report a Map Error",
+      "description": "Found a wrong or missing marker, lost your checklist progress, or have a billing question? Write through the form on this page.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "fddd9494e3c667ef90b4f92ba429578b384856ea55b5e6996f48c2754d9ef141",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:be438401536adb131dbec420af39d14255dacb66b3f3cc999121b8372a2bcbb0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Gta6",
+      "description": "Gta6 saves your checklist progress in your browser only. No account is required, no tracking profiles are built. What Pro sync stores is explained here.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "3499576d203f5898c8d662539aa871b79c91de167f0efa97ba2a5a812ea8b183",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a704cc6bce4ad338594e5afd78769753c22b02568de9b83c0f7256979457444c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Gta6",
+      "description": "Gta6 is an unofficial fan site, not affiliated with Rockstar Games. Terms of use for the map, checklists and Pro subscriptions.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "629bb8242b6c34be6e948abb8ed3aa4a5fe8264fb3b48f401a190c97cf62eddf",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:47610918dc8e77cbe3a1ecbc6b9e823d67fc20ef81caacdcd6e98dce86fa18d9",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Interactive Map",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "footerGroups": [
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Interactive Map",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help & legal",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Gta6 is an independent fan site, not affiliated with or endorsed by Rockstar Games. Your checklist progress is saved in your own browser.",
+  "design": {
+    "background": "#1b1410",
+    "surface": "#261c14",
+    "text": "#f6ece0",
+    "accent": "#ff7a2e",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "poster headline and bounded tool card share the first screen",
+    "navigationModel": "slim header, mark left, three grouped links right (Interacti",
+    "heroComposition": "Bebas Neue display headline and one lede on the left, the li",
+    "radiusFamily": "one 14px family for cards and the tool card; inner controls",
+    "buttonGeometry": "filled rounded rectangles, 48px minimum height, exactly one",
+    "surfaceTreatment": "cards sit as flat fills one tone step off the warm dark grou",
+    "backgroundTexture": "none — flat warm asphalt ground; the only texture is the cod",
+    "dataDisplay": "checklist rows with pin-check boxes and a live count per lis",
+    "iconLanguage": "one motif only: the pin-check (a map pin whose hollow is a c",
+    "sectionSequence": [
+      "tool-first-screen",
+      "intro-prose-with-artwork",
+      "tool-features-as-text-cards",
+      "progress-privacy-with-artwork",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "a ticked pin-check box fills with accent in 150ms",
+      "marker popups fade-scale in 120ms",
+      "the completion count ticks up once per change"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 400,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#1b1410",
+      "surface": "#261c14",
+      "text": "#f6ece0",
+      "accent": "#ff7a2e",
+      "secondary": "#3fae96",
+      "gradient": {
+        "angle": 150,
+        "from": "#362014",
+        "to": "#5f3319"
+      },
+      "font": "'Inter', sans-serif",
+      "headingFont": "'Bebas Neue', sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "Bebas Neue display headline left, one lede, no imagery behin",
+      "cards": "flat surface-tone blocks, headings at text size, no icon til",
+      "tool": "one bounded surface card; the map pane and checklist live in",
+      "button": "primary is the one accent-filled rounded box (48px, ink labe",
+      "input": "surface-raised box with a visible 1px edge at 3:1, 44px tall",
+      "select": "same family as inputs with appearance:none and a drawn caret",
+      "slider": "solid accent track with a 24px round ink-edged thumb and the",
+      "upload": "a bordered drop zone with a visible edge, an upload pin-chec"
+    },
+    "aestheticDirection": "leonida dusk poster",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1.1
+      },
+      "headingTracking": "0.02em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your ticks live in your browser, not our servers.",
+      "lede": "Pan across Leonida, filter by collectible type and tick items off — your progress saves in this browser, no account."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "poster headline in Anton, one lede line, one quiet privacy n",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "statusStrip",
+                  "variant": "one-line free-forever fact, quiet text",
+                  "source": "intro"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "upper half of one bounded card: the pan/zoom map pane with f",
+                  "capability": "leonida-map"
+                },
+                {
+                  "type": "tool",
+                  "variant": "lower half of the same bounded card: checklist rows with pin",
+                  "capability": "progress-tracker"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "intro",
+              "emphasis": "normal",
+              "span": 7
+            },
+            {
+              "type": "media",
+              "variant": "dusk-toned photo of the player's second screen, rounded corn",
+              "source": "intro",
+              "span": 5
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "four plain blocks, the tool section's items as two-by-two te",
+              "source": "tool",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "media",
+              "variant": "photo of hands ticking a paper checklist, quiet column",
+              "source": "progress-privacy",
+              "span": 5
+            },
+            {
+              "type": "prose",
+              "source": "progress-privacy",
+              "span": 7
+            }
+          ]
+        },
+        {
+          "type": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "poster headline in Bebas Neue, one lede line, one quiet priv",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "statusStrip",
+                    "variant": "one-line free-forever fact, quiet text",
+                    "source": "intro"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "upper half of one bounded card: the pan/zoom map pane with f",
+                    "capability": "leonida-map"
+                  },
+                  {
+                    "type": "tool",
+                    "variant": "lower half of the same bounded card: checklist rows with pin",
+                    "capability": "progress-tracker"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "intro",
+                "emphasis": "normal",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "dusk-toned artwork of the player's second screen, rounded co",
+                "source": "intro",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "four plain blocks, the tool section's items as two-by-two te",
+                "source": "tool",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "media",
+                "variant": "artwork of a checked paper checklist, quiet column",
+                "source": "progress-privacy",
+                "span": 5
+              },
+              {
+                "type": "prose",
+                "source": "progress-privacy",
+                "span": 7
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "three plan cards side by side, Free / Pro monthly / Pro year",
+                "source": "plans",
+                "span": 8
+              },
+              {
+                "type": "aside",
+                "source": "plans",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "one quiet dusk artwork of a console setup with caption",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "source": "compare",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "form",
+                "variant": "the working message form with name, email and message fields",
+                "span": 7,
+                "capability": "contact-form",
+                "children": [
+                  {
+                    "type": "input",
+                    "label": "Your name",
+                    "name": "name",
+                    "required": true
+                  },
+                  {
+                    "type": "input",
+                    "label": "Your email",
+                    "name": "email",
+                    "required": true,
+                    "inputType": "email"
+                  },
+                  {
+                    "type": "textarea",
+                    "label": "Your message",
+                    "name": "message",
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "type": "prose",
+                "source": "what-to-write",
+                "emphasis": "normal",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "not-covered",
+                "span": 8
+              },
+              {
+                "type": "media",
+                "variant": "one quiet artwork, folded-map fold lines, small caption",
+                "source": "not-covered",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "local-storage",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "source": "pro-sync",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "source": "ads-and-changes",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "independent",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "source": "use",
+            "span": 8
+          },
+          {
+            "type": "prose",
+            "source": "subscriptions",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-form",
+      "title": "Send a message to the site owner",
+      "summary": "The contact page's message form: the visitor's message is trimmed of stray whitespace and delivered to the owner's monitored inbox by the platform's contact pipeline.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the site owner's inbox and nowhere else; nothing is published.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Status line"
+        }
+      ],
+      "states": {
+        "idle": "Empty form with labelled fields",
+        "working": "Sending…",
+        "success": "Message sent — we reply by email",
+        "error": "Fill in your name, email and message",
+        "empty": "No result yet"
+      },
+      "validation": [
+        {
+          "id": "message-required",
+          "rule": "message must not be empty",
+          "message": "Tell us what you were doing and what you expected"
+        }
+      ],
+      "limits": {
+        "notes": "Plain text only; screenshots can be linked"
+      },
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
+  "toolSpecs": [
+    {
+      "id": "leonida-map",
+      "title": "Leonida interactive map",
+      "jtbd": "Render an interactive Leonida map in the visitor's browser from the site's own sourced marker dataset, letting them pan, zoom, filter by collectible type and read each marker's source and verification date.",
+      "inputs": [
+        {
+          "id": "collectible-type",
+          "kind": "select",
+          "label": "Marker type",
+          "options": [
+            {
+              "value": "all",
+              "label": "All markers"
+            },
+            {
+              "value": "collectible",
+              "label": "Collectibles"
+            },
+            {
+              "value": "mission",
+              "label": "Missions"
+            },
+            {
+              "value": "activity",
+              "label": "Activities"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Interactive map with marker popup",
+        "description": "A pannable, zoomable map pane; each marker is a pin-check dot; selecting or clicking a marker opens a popup naming its source and its verification date; the filter hides non-matching markers and updat"
+      },
+      "acceptance": [
+        {
+          "id": "map-loads-markers",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "assert-count",
+              "target": "[data-marker]",
+              "min": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-marker]",
+              "nth": [
+                0
+              ]
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-marker-info]",
+              "contains": "Verified"
+            }
+          ]
+        },
+        {
+          "id": "filter-collectibles",
+          "given": {
+            "collectible-type": "collectible"
+          },
+          "expect": [],
+          "actions": [
+            {
+              "do": "select",
+              "target": "[data-map-filter]",
+              "value": "collectible"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-marker][data-type=collectible]:not([data-hidden])",
+              "min": 1
+            },
+            {
+              "do": "click",
+              "target": "[data-marker][data-type=collectible]:not([data-hidden])",
+              "nth": [
+                0
+              ]
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-marker-info]",
+              "contains": "Verified"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The map, its marker dataset and the filter run entirely in the visitor's browser; nothing about their position or ticks leaves the device."
+    },
+    {
+      "id": "progress-tracker",
+      "title": "Checklist progress tracker",
+      "jtbd": "Track checklist progress locally: the visitor checks off collectibles or missions, the tool persists the checkmarks in localStorage, shows updated completion counts, and exports or restores the progress as a JSON file.",
+      "inputs": [
+        {
+          "id": "imp",
+          "kind": "file",
+          "label": "Import progress",
+          "required": true,
+          "typical": {
+            "kind": "document",
+            "profile": "a progress JSON exported from this site, under 100 KB"
+          }
+        }
+      ],
+      "output": {
+        "label": "Checklist with live completion count, Export progress (JSON) and Import progress",
+        "description": "Checklist rows with pin-check tick boxes; a running completion count per checklist updates the moment a box is ticked; Export progress (JSON) downloads the progress object; Import progress reads a fil"
+      },
+      "acceptance": [
+        {
+          "id": "tick-and-count",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-check-item]",
+              "nth": [
+                0,
+                1,
+                2
+              ]
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-check-item][aria-checked=true]",
+              "min": 3,
+              "max": 3
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-progress-count]",
+              "contains": "3"
+            },
+            {
+              "do": "download",
+              "target": "Export progress (JSON)",
+              "minBytes": 30,
+              "type": "json"
+            }
+          ],
+          "steps": [
+            "s3"
+          ]
+        },
+        {
+          "id": "import-restores-count",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "3"
+            }
+          ],
+          "actions": [
+            {
+              "do": "wait",
+              "ms": 300
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-progress-count]",
+              "contains": "3"
+            }
+          ],
+          "files": {
+            "imp": {
+              "name": "progress.json",
+              "mimeType": "application/json",
+              "base64": "eyJwcm9ncmVucyIOeyJtMSIOdHJ1ZSwibUyOdHJ1ZSwibTM6dHJ1ZX19ZV0="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Checkmarks persist in the browser's localStorage on the visitor's own device; the exported JSON is written by the browser and never uploaded."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Render an interactive Leonida map in the visitor's browser from the site's own sourced marker dataset, letting them pan, zoom, filter by collectible type and read each marker's source and verification date.",
+      "Track checklist progress locally: the visitor checks off collectibles or missions, the tool persists the checkmarks in localStorage, shows updated completion counts, and exports or restores the progress as a JSON file."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "de365adaa3f912d21264dad611949cb30ca849bd532a012a115f1d03977ea567",
+  "assetPlan": [
+    {
+      "path": "/images/leonida-dusk-hero.png",
+      "subject": "A Florida-style coast at dusk seen from a causeway, palms and low towers against an orange-to-dark sky",
+      "purpose": "",
+      "alt": "Coastal causeway with palm trees under an orange dusk sky",
+      "source": "https://images.pexels.com/photos/5722197/pexels-photo-5722197.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/palm-trees-reflecting-on-river-at-dawn-5722197/",
+      "license": "pexels-license",
+      "attribution": "Joanna Anderson via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Runs full-bleed behind the headline column only, darkened with a warm scrim toward the ground colour so the tool card stays the brightest object",
+      "shape": "full-bleed band, right edge feathered into the ground"
+    },
+    {
+      "path": "/images/second-screen-phone.png",
+      "subject": "A phone in one hand beside a sofa arm, evening light, game playing in the background",
+      "purpose": "",
+      "alt": "A hand holding a phone beside a sofa, evening light",
+      "source": "https://images.pexels.com/photos/6611927/pexels-photo-6611927.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-using-a-smartphone-6611927/",
+      "license": "pexels-license",
+      "attribution": "Tima Miroshnichenko via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "intro",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Rounded-corner column beside the intro prose, dusk-toned, one caption line",
+      "shape": "portrait 4:5 column",
+      "caption": "Built for the way most players actually track collectibles: phone in hand, game on the screen behind."
+    },
+    {
+      "path": "/images/checklist-paper.png",
+      "subject": "Hands ticking items off a paper checklist with a pen, close up, warm light",
+      "purpose": "",
+      "alt": "Hands marking a paper checklist with a pen",
+      "source": "https://images.pexels.com/photos/35719566/pexels-photo-35719566.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/writing-in-notebook-with-checklist-for-task-management-35719566/",
+      "license": "pexels-license",
+      "attribution": "Jakub Zerdzicki via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "progress-privacy",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Quiet rounded column beside the progress-privacy prose",
+      "shape": "portrait 4:5 column",
+      "caption": "A checklist is a personal thing — on this site yours stays on your device."
+    },
+    {
+      "path": "/images/night-drive-palms.png",
+      "subject": "A palm-lined road at night lit by warm streetlights",
+      "purpose": "",
+      "alt": "Palm trees along a road at night under warm streetlights",
+      "source": "https://images.pexels.com/photos/442993/pexels-photo-442993.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/time-lapse-photography-of-traveling-vehicles-442993/",
+      "license": "pexels-license",
+      "attribution": "Dem Ro via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide rounded band, full container width, between the feature cards and the FAQ",
+      "shape": "wide 21:9 band",
+      "caption": "Leonida at the hour most collection runs happen."
+    },
+    {
+      "path": "/images/console-livingroom.png",
+      "subject": "A games console and TV in a dim living room, evening",
+      "purpose": "",
+      "alt": "A television and games console in a dim living room",
+      "source": "https://images.pexels.com/photos/19518249/pexels-photo-19518249.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/room-full-of-old-electronics-19518249/",
+      "license": "pexels-license",
+      "attribution": "Abdullah Karataş via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "plans",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Tall quiet column beside the plan cards, dusk-toned, one caption",
+      "shape": "portrait 3:4 column",
+      "caption": "Free on every device you already own — Pro only adds the syncing."
+    },
+    {
+      "path": "/images/folded-street-map.png",
+      "subject": "A folded paper street map on a table, creased and well used",
+      "purpose": "",
+      "alt": "A folded paper street map lying on a table",
+      "source": "https://images.pexels.com/photos/7634860/pexels-photo-7634860.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-creased-world-map-7634860/",
+      "license": "pexels-license",
+      "attribution": "Marina Leonova via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "not-covered",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small quiet square beside the not-covered list, rounded, one caption",
+      "shape": "square",
+      "caption": "Found a wrong spot on ours? That is exactly what this page is for."
+    },
+    {
+      "path": "/images/entities/pricing-free-vs-pro.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-free-vs-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-ads.svg",
+      "subject": "Ads",
+      "purpose": "",
+      "alt": "Ads",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-ads",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-storage.svg",
+      "subject": "Progress storage",
+      "purpose": "",
+      "alt": "Progress storage",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-storage",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-map.svg",
+      "subject": "Map and checklists",
+      "purpose": "",
+      "alt": "Map and checklists",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-map",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#1b1410;--surface:#261c14;--surface-raised:#31241a;--text:#f6ece0;--text-quiet:#c9b8a5;--accent:#ff7a2e;--accent-ink:#1b1410;--secondary:#3fae96;--edge:#4a3828;--radius:14px;--radius-inner:8px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px;--font-display:'Bebas Neue',sans-serif;--font-body:'Inter',sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}body{margin:0}h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.05;text-wrap:balance;letter-spacing:.02em}h1{font-size:clamp(48px,6.5vw,92px)}h2{font-size:clamp(30px,3.2vw,46px)}h3{font-size:22px}p,li,figcaption{text-wrap:pretty}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.button-primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--radius-inner);min-height:48px;padding:12px 24px;font-weight:600;cursor:pointer}.button-primary:hover{background:#ff8d4d}.button-primary:active{background:#e8621c}.button-primary:disabled,.button-primary[aria-disabled=true]{background:#5a4331;color:#c9b8a5;cursor:not-allowed}.button-secondary{background:transparent;color:var(--text);border:2px solid var(--edge);border-radius:var(--radius-inner);min-height:48px;padding:12px 24px;cursor:pointer}.button-secondary:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}.card{background:var(--surface);border-radius:var(--radius);padding:var(--space-3)}.tool-card{background:var(--surface);border-radius:var(--radius);overflow:hidden}input,textarea{background:var(--surface-raised);color:var(--text);border:1px solid var(--edge);border-radius:var(--radius-inner);min-height:44px;padding:10px 14px;font:inherit}input:focus,textarea:focus{border-color:var(--accent)}.select-wrap{position:relative;display:inline-block}.select-wrap select{appearance:none;-webkit-appearance:none;background:var(--surface-raised);color:var(--text);border:1px solid var(--edge);border-radius:var(--radius-inner);min-height:44px;padding:10px 40px 10px 14px;font:inherit;cursor:pointer}.select-wrap select:focus{border-color:var(--accent)}.select-wrap::after{content:\"\";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}.upload-zone{display:flex;align-items:center;gap:12px;border:2px solid var(--edge);border-radius:var(--radius-inner);padding:16px;min-height:64px;background:var(--surface-raised)}.upload-zone:hover,.upload-zone.is-dragover{border-color:var(--accent)}.upload-zone input[type=file]{border:0;min-height:0;padding:0;background:transparent}.upload-zone input[type=file]::file-selector-button{background:var(--surface);color:var(--text);border:2px solid var(--edge);border-radius:var(--radius-inner);min-height:40px;padding:8px 16px;cursor:pointer;font:inherit;margin-right:12px}.upload-zone input[type=file]::file-selector-button:hover{border-color:var(--accent);color:var(--accent)}.quiet-link{color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block}[data-check-item]{display:flex;align-items:center;gap:12px;min-height:44px}[data-check-item] .pin-box{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid var(--edge);background:var(--surface-raised)}[data-check-item][aria-checked=true] .pin-box{background:var(--accent);border-color:var(--accent)}[data-check-item][aria-checked=true] .pin-box::after{content:\"\";display:block;width:12px;height:7px;border-left:3px solid var(--accent-ink);border-bottom:3px solid var(--accent-ink);transform:rotate(-45deg) translate(4px,-2px)}[data-marker]{fill:var(--secondary)}[data-marker].is-checked{fill:var(--accent)}input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;min-height:44px;width:100%}input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--edge);border-radius:3px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:2px solid var(--accent-ink);margin-top:-9px}input[type=range]::-moz-range-track{height:6px;background:var(--edge);border-radius:3px}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--accent-ink)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "contact-form",
+      "leonida-map",
+      "progress-tracker"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  }
+}

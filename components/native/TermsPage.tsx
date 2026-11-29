@@ -1,0 +1,38 @@
+import type { SiteConfig } from "@/lib/site-config";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { richText } from "@/lib/markdown";
+
+// The terms of service: plain terms in the site's own system, the sections in
+// their approved order, the non-affiliation statement standing as its own
+// section.
+
+type Section = { id: string; title?: string; body?: string };
+type TermsProps = {
+  content: { h1?: string; heroText?: string; sections: Section[] };
+  config: SiteConfig;
+};
+
+export default function TermsPage({ content, config }: TermsProps) {
+  return (
+    <>
+      <SiteHeader config={config} path="/terms/" />
+      <main id="main" tabIndex={-1}>
+        <div className="container">
+          <section className="page-hero">
+            <h1>{content.h1}</h1>
+            <p className="lead">{content.heroText}</p>
+          </section>
+          <div className="legal-body">
+            {content.sections.map((section) => (
+              <section key={section.id}>
+                <h2>{section.title}</h2>
+                {section.body ? <p>{richText(section.body)}</p> : null}
+              </section>
+            ))}
+          </div>
+        </div>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

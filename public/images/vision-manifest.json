@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T14:49:33.563Z",
+  "assets": {
+    "/images/checklist-paper.png": {
+      "path": "/images/checklist-paper.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand using a fountain pen to tick checkboxes in a notebook labeled Check List, with a blurred keyboard and screens in the background.",
+      "subjectTags": [
+        "checklist",
+        "notebook",
+        "hand",
+        "pen",
+        "planning",
+        "closeup"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T14:49:33.563Z",
+      "sourceEtag": "33840b86702a57eb7ba89da904315102"
+    },
+    "/images/console-livingroom.png": {
+      "path": "/images/console-livingroom.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A retro CRT television on a dark cabinet displays a game list menu; a cartridge console and gamepads sit on a marble table in a dim, worn room.",
+      "subjectTags": [
+        "retro console",
+        "crt television",
+        "living room",
+        "gamepad",
+        "low light",
+        "vintage"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T14:49:33.563Z",
+      "sourceEtag": "520e0b5588677733f94dc200070ee6cb"
+    },
+    "/images/folded-street-map.png": {
+      "path": "/images/folded-street-map.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "An accordion-folded paper road map of the Mediterranean region stands partially unfolded on a pink and white surface, showing roads, cities, and place names.",
+      "subjectTags": [
+        "paper map",
+        "folded",
+        "roads",
+        "travel",
+        "cartography",
+        "still life"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T14:49:33.563Z",
+      "sourceEtag": "e7bcbb51e48b6f1f05cc1a9bc9007a33"
+    },
+    "/images/leonida-dusk-hero.png": {
+      "path": "/images/leonida-dusk-hero.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Waterfront canal at dusk with palm trees, low houses and a docked boat, silhouetted against an orange and purple sky reflected in calm water.",
+      "subjectTags": [
+        "dusk",
+        "palms",
+        "waterfront",
+        "canal",
+        "sunset",
+        "florida"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T14:49:33.563Z",
+      "sourceEtag": "95362f3d1e3a7f6c32b619e021c5bfa8"
+    },
+    "/images/night-drive-palms.png": {
+      "path": "/images/night-drive-palms.png",
+      "width": 1880,
+      "height": 1129,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Urban street at twilight with palm trees, lit buildings and long-exposure car light trails curving across the road under starburst streetlights.",
+      "subjectTags": [
+        "night",
+        "palms",
+        "street",
+        "light-trails",
+        "city",
+        "long-exposure"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 86,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T14:49:33.563Z",
+      "sourceEtag": "8908b840264a450de125f81584b53768"
+    },
+    "/images/second-screen-phone.png": {
+      "path": "/images/second-screen-phone.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Person reclining on a sofa at night holding a smartphone with a blank white screen, viewed from behind; windows and cushions dimly lit.",
+      "subjectTags": [
+        "smartphone",
+        "sofa",
+        "night",
+        "hands",
+        "screen",
+        "home"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T14:49:33.563Z",
+      "sourceEtag": "058c1fc5a67aab99bf3b915eac9d0341"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T14:49:33.563Z"
+  }
+}

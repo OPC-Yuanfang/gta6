@@ -1,0 +1,16 @@
+{
+  "name": "Gta6",
+  "short_name": "Gta6",
+  "description": "Free GTA 6 interactive map and checklists for Leonida. Track collectibles and missions in your browser — progress saves on your device, no account needed. Every marker sourced and dated.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1b1410",
+  "theme_color": "#1b1410",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

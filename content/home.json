@@ -1,0 +1,159 @@
+{
+  "title": "GTA 6 Interactive Map & Checklists — No Sign-Up — Gta6",
+  "description": "The GTA6 interactive map of Leonida with collectible checklists you tick off. Progress saves in your browser — no sign-up, no account, works on your phone.",
+  "h1": "GTA 6 interactive map & checklists",
+  "heroText": "Pan and zoom across Leonida, filter the map by collectible type, and tick each one off as you find it. Every marker shows its source and the date it was verified, and your checklist progress saves right in your browser — no account, no sign-up.",
+  "ctas": [
+    {
+      "label": "Start tracking my progress",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro plans",
+      "href": "/pricing/",
+      "primary": false
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "title": "Everything in one place",
+      "body": "GTA 6 launched on November 19, 2026 for PS5 and Xbox Series X|S, set in the state of Leonida and its Vice City ([Rockstar Games](https://www.rockstargames.com/VI/)). Two protagonists, Jason and Lucia, and a state full of collectibles mean one thing: you will spend months filling in a map. This site is built for exactly that job. The [GTA 6 interactive map](https://www.ign.com/maps/gta-6/leonida) on IGN, built with Rockstar's editorial team, is excellent — but saving your checklist progress there takes an IGN account and an [IGN Plus](https://www.ign.com/plus) subscription (read 2026-11-28). Here, tracking a progress checklist is free and needs no registration at all. If a marker ever looks wrong, you can report it through the form on [our contact page](/contact/)."
+    },
+    {
+      "id": "tool",
+      "title": "How the map works",
+      "body": "The map opens straight on this page. You get:",
+      "items": [
+        {
+          "title": "Filter by collectible type",
+          "body": "Show only the category you are hunting — the rest of the markers get out of your way while you work through one list."
+        },
+        {
+          "title": "Sources on every marker",
+          "body": "Each marker names where the location came from and the date it was verified, so you can judge how much to trust it."
+        },
+        {
+          "title": "Checklists that count",
+          "body": "Tick items off and the tool keeps a running completion count per checklist, so a 100% completion push is one glance away."
+        },
+        {
+          "title": "Progress you own",
+          "body": "Export your checkmarks as a JSON file, or import one to restore — useful before you clear browser data or switch devices."
+        }
+      ]
+    },
+    {
+      "id": "progress-privacy",
+      "title": "Your progress stays yours",
+      "body": "There is no account here and nothing to sign up for. Every checkmark is written to your browser's local storage the moment you tap it, so the checklist survives closing the tab and coming back tomorrow. Nothing about your progress leaves your device unless you export it yourself. If you play on a console while checking the map on your phone, that phone keeps its own copy. When you want the same progress on a second device, either move the exported JSON file over, or Pro syncs it for you — that, and an ad-free map, is what the [paid plan](/pricing/) adds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this an official Rockstar map?",
+      "answer": "No. Gta6 is an independent fan-made tool, not affiliated with or endorsed by Rockstar Games. The map data is compiled from publicly available sources, and every marker names its source and verification date so you can see where each location came from."
+    },
+    {
+      "question": "Do I need an account to save progress?",
+      "answer": "No. Checkmarks save in your own browser automatically, with no registration or email address. This is the main difference from guide sites that put progress tracking behind a paid subscription login."
+    },
+    {
+      "question": "Where exactly is my progress kept?",
+      "answer": "In your browser's local storage, on the device you are using. Clearing your browser's site data erases it, so export a JSON backup first if you plan to clear data or reinstall your browser."
+    },
+    {
+      "question": "Can I use the map on my phone while playing?",
+      "answer": "Yes. The map and checklists are built to be used on a phone beside the TV, the way most people actually track collectibles. Ticking a box on your phone updates the counts immediately."
+    },
+    {
+      "question": "What happens to my checklist if I switch devices?",
+      "answer": "On the free version, export your progress as a JSON file on the old device and import it on the new one. The Pro plan syncs progress automatically across up to 10 devices, so there is nothing to move by hand."
+    },
+    {
+      "question": "Does the site cover mission walkthroughs?",
+      "answer": "Mission walkthroughs are planned as separate pages but are not part of this first version. Today the site focuses on what it does completely: the interactive Leonida map, collectible checklists, and progress tracking."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Gta6",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web",
+        "description": "Free GTA 6 interactive map of Leonida with collectible checklists. Progress saves in your browser with no sign-up.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this an official Rockstar map?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Gta6 is an independent fan-made tool, not affiliated with or endorsed by Rockstar Games. Every marker names its source and verification date."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to save progress?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Checkmarks save in your own browser automatically, with no registration or email address."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where exactly is my progress kept?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your browser's local storage, on the device you are using. Export a JSON backup before clearing browser data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the map on my phone while playing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The map and checklists are built to be used on a phone beside the TV, and ticking a box updates counts immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my checklist if I switch devices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export your progress as a JSON file and import it on the new device. Pro syncs automatically across up to 10 devices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the site cover mission walkthroughs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mission walkthroughs are planned but not in this first version. The site currently covers the interactive Leonida map, collectible checklists and progress tracking."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

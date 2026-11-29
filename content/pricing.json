@@ -1,0 +1,123 @@
+{
+  "title": "Gta6 Pricing — Free Map & Checklists, Pro Sync",
+  "description": "The map and checklists are free, forever, with progress saved in your browser. Pro adds cloud sync across 10 devices and removes ads, from $2.50 a month billed yearly.",
+  "h1": "Gta6 pricing",
+  "heroText": "The whole map and every checklist are free and need no account. Pro is for players who tick off collectibles on more than one device and would rather not see ads while doing it.",
+  "ctas": [
+    {
+      "label": "Get Pro monthly",
+      "href": "/checkout/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/checkout/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Keep using it free",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Pick the plan that matches how you play. Billing opens on yearly because most players work through a collection season that lasts months.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. Full interactive Leonida map with all markers. All collectible checklists with checkboxes. Progress saved in your browser — no account needed. Ad-supported pages."
+        },
+        {
+          "title": "Pro — monthly",
+          "body": "$2.99 a month. Everything in Free, ad-free. Cloud sync: your checklist progress follows you across up to 10 devices. One account for all your devices."
+        },
+        {
+          "title": "Pro — yearly",
+          "body": "$2.50 a month, billed $29.99 yearly ($35.88 if paid monthly over a year — save ~17%). Same features as Pro monthly, for players in it for the whole collection season."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "The only differences between Free and Pro are the ones in this table.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-free-vs-pro",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Ads",
+              "Ad-supported pages"
+            ],
+            "status": "working",
+            "recordKey": "pricing-ads",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Progress storage",
+              "This browser only"
+            ],
+            "status": "working",
+            "recordKey": "pricing-storage",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Map and checklists",
+              "Full"
+            ],
+            "status": "working",
+            "recordKey": "pricing-map",
+            "observedAt": "2026-11-28"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "How am I charged?",
+      "answer": "Through Stripe, by card. Pro monthly charges $2.99 on the day you subscribe and each month after; Pro yearly charges $29.99 once a year. There is no trial, no coupon code, and no other price."
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Yes, any time. Cancelling stops the next charge; you keep what you already paid for until that period ends. Your plan can be managed from your account, and you can also write to us through the contact page."
+    },
+    {
+      "question": "Do you refund?",
+      "answer": "Subscriptions can be cancelled at any time, and we will look at refund requests made through the contact form within 14 days of a charge, case by case. We would rather fix a mistaken subscription quickly than argue about it."
+    },
+    {
+      "question": "What happens to my progress if I cancel?",
+      "answer": "Your progress stays in the browser on each device you used, and you can export it as a JSON file at any time. Cloud syncing stops when the paid period ends, but nothing you checked off is deleted."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
