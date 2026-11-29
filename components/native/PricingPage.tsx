@@ -1,6 +1,7 @@
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { richText } from "@/lib/markdown";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 // The pricing page, composed from the monetization contract: two plan cards
 // (Free, Pro marked most popular) with a monthly/yearly billing toggle that
@@ -48,6 +49,7 @@ export default function PricingPage({ content, config }: PricingProps) {
   const compare = content.sections[1];
   const table = compare?.table;
   const checkedAt = table?.lastCheckedAt;
+  const strings = uiStringsFor(config.language);
 
   return (
     <>
@@ -56,7 +58,7 @@ export default function PricingPage({ content, config }: PricingProps) {
         <section className="page-hero">
           <div className="container">
             <h1>{content.h1}</h1>
-            <p className="lead">{content.heroText}</p>
+            <p className="lead">{richText(content.heroText ?? "")}</p>
           </div>
         </section>
 
@@ -70,7 +72,7 @@ export default function PricingPage({ content, config }: PricingProps) {
             ) : null}
             {/* Billing toggle: a radio pair, opening on yearly — the pricing
                 contract's default_billing. Pure CSS, no script: both Pro
-                price views and both checkout links stay in the page's HTML. */}
+                price views stay in the page's HTML. */}
             <div className="billing-zone">
               <input
                 type="radio"
@@ -136,32 +138,12 @@ export default function PricingPage({ content, config }: PricingProps) {
                     ))}
                   </ul>
                   <div className="plan-cta">
-                    <a
-                      className="button-primary price-yearly"
-                      href="/api/pay/checkout?plan=pro-annual"
-                      data-shipsite-checkout
-                      data-product="pro-annual"
-                    >
-                      Get Pro yearly
-                    </a>
-                    <a
-                      className="button-primary price-monthly"
-                      href="/api/pay/checkout?plan=pro"
-                      data-shipsite-checkout
-                      data-product="pro"
-                    >
-                      Get Pro monthly
-                    </a>
+                    <p className="plan-coming">{strings.pricing.comingSoon}</p>
                   </div>
                 </article>
               </div>
             </div>
-            <p className="trust-line">Checkout runs on Stripe — cancel any time.</p>
-            <p className="quiet-links">
-              <a className="text-link" href="/api/pay/portal" data-shipsite-billing-portal rel="nofollow">
-                Manage or cancel your plan
-              </a>
-            </p>
+            <p className="trust-line">{strings.pricing.checkoutNote}</p>
           </div>
 
           <aside className="pricing-aside">
@@ -222,14 +204,17 @@ export default function PricingPage({ content, config }: PricingProps) {
         ) : null}
 
         {content.faq?.length ? (
-          <section className="container home-section">
-            <div className="faq-col pricing-faq">
+          <section className="container home-section faq-band">
+            <div className="faq-band-grid">
+              <h2 className="faq-heading">{strings.faqHeading}</h2>
+              <div className="faq-col">
               {content.faq.map((entry) => (
                 <details className="faq-item" key={entry.question}>
                   <summary>{entry.question}</summary>
-                  <p>{entry.answer}</p>
+                  <p>{richText(entry.answer)}</p>
                 </details>
               ))}
+              </div>
             </div>
           </section>
         ) : null}

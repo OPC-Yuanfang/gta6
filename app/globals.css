@@ -262,12 +262,8 @@ main:focus { outline: none; }
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
 }
-.site-header-actions {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
+.site-header-row .site-nav { margin-left: auto; }
+.brand-logo { width: 26px; height: 26px; flex: none; }
 
 /* --- footer -------------------------------------------------------------- */
 
@@ -276,6 +272,8 @@ main:focus { outline: none; }
   background: #161009;
   padding-block: 48px 36px;
 }
+/* Footer brand: the mark stacks above the name so the wordmark sits on the footer content edge. */
+.footer-brand .brand { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .footer-grid {
   display: grid;
   grid-template-columns: 1.5fr repeat(3, 1fr);
@@ -720,7 +718,17 @@ main:focus { outline: none; }
 
 /* --- FAQ (details list, no invented heading) ------------------------------- */
 
-.faq-col { max-width: 72ch; margin-inline: auto; display: grid; gap: 12px; }
+.faq-col { max-width: 72ch; margin-inline: 0; display: grid; gap: 12px; }
+.faq-band-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 30ch) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.faq-heading { margin: 0; }
+@media (max-width: 900px) {
+  .faq-band-grid { grid-template-columns: 1fr; gap: 18px; }
+}
 .faq-item {
   background: var(--surface);
   border-radius: var(--radius-inner);
@@ -767,7 +775,7 @@ main:focus { outline: none; }
 
 /* Billing toggle — a radio pair opening on yearly (the pricing contract's
    default_billing). The radios keep a visible box; the tap target is the
-   44px label. Pure CSS swaps the Pro card's price view and checkout link. */
+   44px label. Pure CSS swaps the Pro card's price view between the two. */
 .billing-zone {
   display: flex;
   flex-wrap: wrap;
@@ -871,9 +879,9 @@ main:focus { outline: none; }
 }
 .plan-card.is-popular { background: var(--surface-raised); }
 .plan-badge {
-  position: absolute;
-  top: -13px;
-  left: 18px;
+  position: static;
+  align-self: flex-start;
+  display: inline-block;
   margin: 0;
   background: var(--accent);
   color: var(--accent-ink);
@@ -913,6 +921,15 @@ main:focus { outline: none; }
   background: var(--secondary);
 }
 .plan-cta { margin-top: auto; display: grid; }
+.plan-coming {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
 .plan-cta .button-primary,
 .plan-cta .button-secondary { width: 100%; }
 .plan-cta a { text-align: center; }
@@ -943,7 +960,6 @@ main:focus { outline: none; }
 }
 .text-link:hover { color: #ff9557; }
 .text-link:focus-visible { outline: 2px solid var(--accent, #ff8d4d); outline-offset: 2px; }
-.pricing-faq { max-width: 760px; margin-inline: auto; }
 @media (max-width: 1080px) {
   .pricing-grid { grid-template-columns: 1fr; }
   .pricing-aside { position: static; max-width: 420px; }

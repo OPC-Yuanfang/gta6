@@ -20,7 +20,7 @@ export default function TermsPage({ content, config }: TermsProps) {
         <div className="container">
           <section className="page-hero">
             <h1>{content.h1}</h1>
-            <p className="lead">{content.heroText}</p>
+            <p className="lead">{richText(content.heroText ?? "")}</p>
           </section>
           <article className="legal-body">
             {content.sections.map((section) => (

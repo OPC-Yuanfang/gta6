@@ -27,7 +27,7 @@ export default function ContactPage({ content, config }: ContactProps) {
           <section className="page-hero">
             <div className="container">
               <h1>{content.h1}</h1>
-              <p className="lead">{content.heroText}</p>
+              <p className="lead">{richText(content.heroText ?? "")}</p>
               <div className="page-hero-ctas">
                 {(content.ctas ?? []).map((cta) => (
                   <a key={cta.label} className="quiet-link" href={cta.href}>
@@ -44,11 +44,11 @@ export default function ContactPage({ content, config }: ContactProps) {
               {whatToWrite ? (
                 <div className="side-blocks" id={whatToWrite.id}>
                   <h2>{whatToWrite.title}</h2>
-                  {whatToWrite.body ? <p>{whatToWrite.body}</p> : null}
+                  {whatToWrite.body ? <p>{richText(whatToWrite.body)}</p> : null}
                   {(whatToWrite.items ?? []).map((item) => (
                     <div className="side-block" key={item.title}>
                       <h3>{item.title}</h3>
-                      {item.body ? <p>{item.body}</p> : null}
+                      {item.body ? <p>{richText(item.body)}</p> : null}
                     </div>
                   ))}
                 </div>

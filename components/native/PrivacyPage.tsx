@@ -20,7 +20,7 @@ export default function PrivacyPage({ content, config }: PrivacyProps) {
         <div className="container">
           <section className="page-hero">
             <h1>{content.h1}</h1>
-            <p className="lead">{content.heroText}</p>
+            <p className="lead">{richText(content.heroText ?? "")}</p>
             {content.ctas?.length ? (
               <div className="page-hero-ctas">
                 {content.ctas.map((cta) => (

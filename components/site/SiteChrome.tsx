@@ -1,11 +1,17 @@
+"use client";
+
 import type { SiteConfig } from "@/lib/site-config";
 import { normalizeRoutePath } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
 import SiteRuntime from "@/components/site/SiteRuntime";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-// The site's shared chrome: header (skip link, brand, nav, sign-in) and
-// footer (groups from config + the fan-site smallprint). Server components;
-// every word comes from config or lib/ui-strings.
+// The site's shared chrome: header (skip link, brand, nav) and footer
+// (groups from config + the fan-site smallprint). The header is a client
+// component only so aria-current comes from usePathname and never depends
+// on each page passing its path. Every word comes from config or
+// lib/ui-strings. The site launches free first, so the chrome carries no
+// sign-in or checkout control.
 
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -26,9 +32,18 @@ export function BrandMark({ className }: { className?: string }) {
   );
 }
 
-export function SiteHeader({ config, path }: { config: SiteConfig; path: string }) {
+export function SiteHeader({
+  config,
+  path,
+  currentPath,
+}: {
+  config: SiteConfig;
+  path: string;
+  currentPath?: string;
+}) {
   const strings = uiStringsFor(config.language);
-  const current = normalizeRoutePath(path);
+  const pathname = usePathname();
+  const current = normalizeRoutePath(currentPath ?? pathname ?? path);
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">
@@ -36,7 +51,11 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path: string 
       </a>
       <div className="container site-header-row">
         <a className="brand" href="/" aria-label={`${config.brandName} home`}>
-          <BrandMark />
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" />
+          ) : (
+            <BrandMark />
+          )}
           <span className="brand-name">{config.brandName}</span>
         </a>
         <nav className="site-nav" aria-label="Primary">
@@ -53,11 +72,6 @@ export function SiteHeader({ config, path }: { config: SiteConfig; path: string 
             })}
           </ul>
         </nav>
-        <div className="site-header-actions">
-          <a className="quiet-link" href="/api/auth/google/start" data-shipsite-google-login rel="nofollow">
-            {strings.navSignIn}
-          </a>
-        </div>
       </div>
     </header>
   );

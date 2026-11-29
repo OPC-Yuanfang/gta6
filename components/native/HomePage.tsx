@@ -67,7 +67,7 @@ export default function HomePage({ content, config }: HomeProps) {
           <div className="container home-hero-grid">
             <div className="home-hero-copy">
               <h1>{content.h1}</h1>
-              <p className="lead">{content.heroText}</p>
+              <p className="lead">{richText(content.heroText ?? "")}</p>
               <div className="home-ctas">
                 {(content.ctas ?? []).map((cta) =>
                   cta.primary ? (
@@ -122,7 +122,7 @@ export default function HomePage({ content, config }: HomeProps) {
                 {(toolSection.items ?? []).map((item) => (
                   <div className="feature-card" key={item.title}>
                     <h3>{item.title}</h3>
-                    {item.body ? <p>{item.body}</p> : null}
+                    {item.body ? <p>{richText(item.body)}</p> : null}
                   </div>
                 ))}
               </div>
@@ -171,14 +171,17 @@ export default function HomePage({ content, config }: HomeProps) {
         ) : null}
 
         {content.faq?.length ? (
-          <section className="home-section">
-            <div className="container faq-col">
+          <section className="container home-section faq-band">
+            <div className="faq-band-grid">
+              <h2 className="faq-heading">{strings.faqHeading}</h2>
+              <div className="faq-col">
               {content.faq.map((entry) => (
                 <details className="faq-item" key={entry.question}>
                   <summary>{entry.question}</summary>
-                  <p>{entry.answer}</p>
+                  <p>{richText(entry.answer)}</p>
                 </details>
               ))}
+              </div>
             </div>
           </section>
         ) : null}

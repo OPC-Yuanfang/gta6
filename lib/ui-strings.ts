@@ -6,6 +6,8 @@
 export type UiStrings = {
   skipToContent: string;
   navSignIn: string;
+  faqHeading: string;
+  pricing: { comingSoon: string; checkoutNote: string };
   home: { statusLine: string };
   map: {
     filterLabel: string;
@@ -68,6 +70,11 @@ export type UiStrings = {
 const en: UiStrings = {
   skipToContent: "Skip to content",
   navSignIn: "Sign in",
+  faqHeading: "Common questions",
+  pricing: {
+    comingSoon: "Checkout opens when payments are connected \u2014 nothing to buy today.",
+    checkoutNote: "The prices above are Pro's real prices. Until checkout opens, the whole site stays free.",
+  },
   home: {
     statusLine: "{count} sourced markers live, free to browse.",
   },
