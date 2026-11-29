@@ -29,15 +29,18 @@ export default function ContactForm({ language }: { language?: string }) {
       const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, message }),
+        body: JSON.stringify({ name, email, message, path: window.location.pathname }),
       });
       const out = (await response.json().catch(() => ({}))) as { error?: unknown };
       if (response.ok) {
         setStatus({ tone: "ok", text: strings.contact.success });
         form.reset();
+      } else if (out.error === "storage_unavailable") {
+        // The site's database is not connected yet: say so in words, never
+        // as a raw error code.
+        setStatus({ tone: "bad", text: strings.contact.errorStorage });
       } else {
-        const messageText = typeof out.error === "string" && out.error ? out.error : strings.contact.errorServer;
-        setStatus({ tone: "bad", text: messageText });
+        setStatus({ tone: "bad", text: strings.contact.errorServer });
       }
     } catch {
       setStatus({ tone: "bad", text: strings.contact.errorNetwork });

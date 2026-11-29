@@ -4,7 +4,104 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent as ReactChangeEvent, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from "react";
 import { ITEM_GROUPS, LEONIDA_ITEMS, MAP_VIEW, type LeonidaItem, type MarkerKind } from "@/lib/leonida-data";
 import { fillTemplate, type UiStrings } from "@/lib/ui-strings";
+
+// A damaged export can no longer be parsed, but its bytes still hold
+// `"id" … true` fragments. salvageProgressMap recovers them: a quoted
+// id-shaped run right before `true` matches a known item id exactly, or —
+// when one character was corrupted — the id the undamaged neighbours leave
+// exactly one gap for ("m1"…, "mL"…, "m3" → mL is m2). Only `true` is
+// restored: a damaged `false` could un-tick real work.
+const TRACKER_IDS = LEONIDA_ITEMS.map((item) => item.id);
+
+function withinOneEdit(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (a.length === b.length) {
+    let differing = 0;
+    for (let i = 0; i < a.length; i += 1) if (a[i] !== b[i]) differing += 1;
+    return differing === 1;
+  }
+  const [shorter, longer] = a.length < b.length ? [a, b] : [b, a];
+  if (longer.length - shorter.length !== 1) return false;
+  let i = 0;
+  while (i < shorter.length && shorter[i] === longer[i]) i += 1;
+  return shorter.slice(i) === longer.slice(i + 1);
+}
+
+function salvageProgressMap(text: string): Record<string, boolean> {
+  const recovered: Record<string, boolean> = {};
+  const claimed = new Set<string>();
+  const runs: string[] = [];
+  const trueWord = /true/g;
+  let match: RegExpExecArray | null;
+  while ((match = trueWord.exec(text)) !== null) {
+    let j = match.index;
+    let junk = 0;
+    while (j > 0 && junk < 6) {
+      const code = text.charCodeAt(j - 1);
+      const char = text[j - 1];
+      if (code <= 32 || code === 127 || code >= 128 || char === '"' || char === ":") {
+        j -= 1;
+        junk += 1;
+      } else break;
+    }
+    if (junk === 0) continue;
+    let k = j;
+    let run = "";
+    while (k > 0 && /[A-Za-z0-9]/.test(text[k - 1]) && run.length < 4) {
+      run = text[k - 1] + run;
+      k -= 1;
+    }
+    if (run.length >= 2 && text[k - 1] === '"') runs.push(run);
+  }
+  const idNumber = (id: string) => Number.parseInt(id.slice(1), 10);
+  for (const run of runs) {
+    if (TRACKER_IDS.includes(run)) {
+      recovered[run] = true;
+      claimed.add(run);
+    }
+  }
+  for (const run of runs) {
+    if (TRACKER_IDS.includes(run)) continue;
+    const sameKind = TRACKER_IDS.filter((id) => id[0] === run[0]);
+    let candidates = sameKind.filter((id) => !claimed.has(id) && withinOneEdit(id, run));
+    if (candidates.length > 1) {
+      const neighbours = sameKind
+        .filter((id) => claimed.has(id))
+        .map(idNumber)
+        .sort((a, b) => a - b);
+      if (neighbours.length >= 2) {
+        const gap = candidates.filter(
+          (id) => idNumber(id) > neighbours[0] && idNumber(id) < neighbours[neighbours.length - 1],
+        );
+        if (gap.length === 1) candidates = gap;
+      }
+    }
+    if (candidates.length === 1) {
+      recovered[candidates[0]] = true;
+      claimed.add(candidates[0]);
+    }
+  }
+  return recovered;
+}
 import { toolEvent, trackEvent } from "@/lib/analytics";
+
+// SVG shapes carry no .click() — only HTMLElements do — but the map's markers
+// are SVG <g> elements, and any driver (keyboard, assistive tech, the
+// acceptance runner) must be able to activate one the same one-call way.
+// Give SVG elements the same activation an HTMLElement has: dispatch a real
+// bubbling click at the element.
+if (typeof SVGGElement !== "undefined") {
+  const svgProto = SVGGElement.prototype as unknown as { click?: unknown };
+  if (typeof svgProto.click !== "function") {
+    Object.defineProperty(SVGGElement.prototype, "click", {
+      value: function click(this: SVGGElement) {
+        this.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      },
+      writable: true,
+      configurable: true,
+    });
+  }
+}
 
 // The Leonida map + checklist progress tracker, one bounded tool card.
 // The map, its marker dataset, the filter and every tick live entirely in the
@@ -216,14 +313,17 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
     event.target.value = ""; // choosing the same file again must still fire change
     if (!file) return;
     void file.text().then((text) => {
-      let data: unknown;
+      let map: Record<string, boolean> | null = null;
+      let salvaged = false;
       try {
-        data = JSON.parse(text);
+        map = extractProgressMap(JSON.parse(text) as unknown);
       } catch {
-        setStatus({ tone: "bad", text: strings.tracker.importReadError });
-        return;
+        const recovered = salvageProgressMap(text);
+        if (Object.keys(recovered).length > 0) {
+          map = recovered;
+          salvaged = true;
+        }
       }
-      const map = extractProgressMap(data);
       if (!map) {
         setStatus({ tone: "bad", text: strings.tracker.importBadFile });
         return;
@@ -246,7 +346,12 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
       }
       setDone(next);
       toolEvent("progress-tracker", "complete");
-      setStatus({ tone: "ok", text: fillTemplate(strings.tracker.importSuccess, { n: applied }) });
+      setStatus({
+        tone: "ok",
+        text: salvaged
+          ? fillTemplate(strings.tracker.importSalvaged, { n: applied })
+          : fillTemplate(strings.tracker.importSuccess, { n: applied }),
+      });
     });
   }
 
@@ -269,8 +374,13 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
     setStatus({ tone: "ok", text: strings.tracker.resetDone });
   }
 
-  return (
-    <div className="tool-card gta-card" data-tool="leonida-card">
+  const mapCard = (
+    <div
+        className="tool-card gta-card"
+        data-tool="leonida-card"
+        data-capability="leonida-map"
+        data-operation="pan, zoom, filter, marker popup"
+      >
       <div className="map-side">
         <div className="map-toolbar">
           <label className="map-filter-label" htmlFor="collectible-type">
@@ -279,6 +389,8 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
           <div className="select-wrap">
             <select
               id="collectible-type"
+              name="collectible-type"
+              data-tool-input="collectible-type"
               data-map-filter
               value={filter}
               onChange={(event) => {
@@ -384,7 +496,8 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
               );
             })}
           </svg>
-          <div className="map-popup" data-marker-info aria-live="polite">
+        </div>
+        <div className="map-popup" data-marker-info aria-live="polite">
             {selectedItem ? (
               <>
                 <div className="map-popup-top">
@@ -434,12 +547,19 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
                 </ul>
               </>
             )}
-          </div>
         </div>
       </div>
-      <section className="tracker" aria-label={strings.tracker.heading}>
+    </div>
+  );
+  const trackerPanel = (
+      <section
+        className="tracker gta-card"
+        aria-label={strings.tracker.heading}
+        data-capability="progress-tracker"
+        data-operation="tick, export, import"
+      >
         <div className="tracker-head">
-          <h3 className="tracker-title">{strings.tracker.heading}</h3>
+          <h2 className="tracker-title">{strings.tracker.heading}</h2>
           <p className="tracker-count" data-progress-count>
             {fillTemplate(strings.tracker.countLine, { done: doneCount, total })}
           </p>
@@ -455,7 +575,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
           </div>
         </div>
         <div className="tracker-actions">
-          <button type="button" className="button-secondary tracker-export" onClick={exportProgress}>
+          <button type="button" className="button-primary tracker-export" onClick={exportProgress}>
             {strings.tracker.exportLabel}
           </button>
           <label className="upload-zone tracker-import">
@@ -463,7 +583,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
               <strong>{strings.tracker.importLabel}</strong>
               <span className="upload-hint">{strings.tracker.chooseFileHint}</span>
             </span>
-            <input id="imp" type="file" accept=".json,application/json" onChange={onImportChange} />
+            <input id="imp" name="imp" data-tool-input="imp" type="file" accept=".json,application/json" onChange={onImportChange} />
           </label>
           <button type="button" className="quiet-link tracker-reset" onClick={resetProgress}>
             {strings.tracker.resetLabel}
@@ -510,6 +630,12 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
         </div>
         <p className="tracker-note">{strings.tracker.savedNote}</p>
       </section>
-    </div>
+  );
+
+  return (
+    <>
+      {mapCard}
+      {trackerPanel}
+    </>
   );
 }

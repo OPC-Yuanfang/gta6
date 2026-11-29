@@ -34,10 +34,9 @@ CREATE TABLE IF NOT EXISTS subscription_state (
 );
 
 CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
-  id INTEGER PRIMARY KEY AUTOINCREMENT,
-  name TEXT,
-  email TEXT NOT NULL,
-  message TEXT NOT NULL,
+  id TEXT PRIMARY KEY,
+  path TEXT,
+  payload TEXT NOT NULL,
   created_at TEXT NOT NULL
 );
 

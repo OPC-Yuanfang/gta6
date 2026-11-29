@@ -5,22 +5,6 @@
   "heroText": "The whole map and every checklist are free and need no account. Pro is for players who tick off collectibles on more than one device and would rather not see ads while doing it.",
   "ctas": [
     {
-      "label": "Get Pro monthly",
-      "href": "/checkout/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/checkout/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
       "label": "Keep using it free",
       "href": "/",
       "primary": false
@@ -42,7 +26,7 @@
         },
         {
           "title": "Pro — yearly",
-          "body": "$2.50 a month, billed $29.99 yearly ($35.88 if paid monthly over a year — save ~17%). Same features as Pro monthly, for players in it for the whole collection season."
+          "body": "$2.50 a month, billed $29.99 yearly ($35.88 if paid monthly over a year — save 16%). Same features as Pro monthly, for players in it for the whole collection season."
         }
       ]
     },
@@ -93,8 +77,7 @@
             "recordKey": "pricing-map",
             "observedAt": "2026-11-28"
           }
-        ],
-        "lastCheckedAt": "2026-11-28"
+        ]
       }
     }
   ],

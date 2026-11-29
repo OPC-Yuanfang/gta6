@@ -2,12 +2,13 @@ import type { SiteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { richText } from "@/lib/markdown";
 
-// The pricing page, composed from the monetization contract: three plan cards
-// side by side (Free, Pro monthly $2.99 marked most popular, Pro yearly shown
-// as $2.50/mo with "billed $29.99 yearly", save ~17% and the struck $35.88
-// monthly-year total), one comparison table, billing FAQ. Each paid plan's
-// call to action is its own checkout link; both plans' links render in the
-// page's HTML.
+// The pricing page, composed from the monetization contract: two plan cards
+// (Free, Pro marked most popular) with a monthly/yearly billing toggle that
+// opens on yearly — the contract's default_billing. The Pro card shows
+// $2.50/mo billed $29.99 yearly by default (save 16% against the $35.88 a
+// monthly year costs), $2.99/mo billed monthly behind the toggle. One
+// comparison table, billing FAQ. Each billing period's call to action is its
+// own checkout link; both links render in the page's HTML.
 
 type TableLike = { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
 type Section = { id: string; title?: string; body?: string; items?: { title: string; body?: string }[]; table?: TableLike };
@@ -28,7 +29,6 @@ const PRO_FEATURES = [
   "Cloud sync: your checklist progress follows you across up to 10 devices.",
   "One account for all your devices.",
 ];
-const YEARLY_FEATURES = ["Same features as Pro monthly, for players in it for the whole collection season."];
 
 // The Pro column of the comparison table, from the same contract facts.
 const PRO_COLUMN: Record<string, string> = {
@@ -68,77 +68,93 @@ export default function PricingPage({ content, config }: PricingProps) {
                 {plans.body ? <p>{richText(plans.body)}</p> : null}
               </div>
             ) : null}
-            <div className="plan-grid">
-              <article className="plan-card">
-                <h3 className="plan-name">Free</h3>
-                <p className="plan-price">
-                  <span className="price-figure">$0</span>
-                </p>
-                <ul className="plan-features">
-                  {FREE_FEATURES.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-                <div className="plan-cta">
-                  <a className="button-secondary" href="/">
-                    Keep using it free
-                  </a>
-                </div>
-              </article>
+            {/* Billing toggle: a radio pair, opening on yearly — the pricing
+                contract's default_billing. Pure CSS, no script: both Pro
+                price views and both checkout links stay in the page's HTML. */}
+            <div className="billing-zone">
+              <input
+                type="radio"
+                name="billing"
+                id="billing-yearly"
+                className="billing-radio"
+                defaultChecked
+              />
+              <input type="radio" name="billing" id="billing-monthly" className="billing-radio" />
+              <label className="billing-option" htmlFor="billing-yearly">
+                Yearly <span className="billing-save">save 16%</span>
+              </label>
+              <label className="billing-option" htmlFor="billing-monthly">
+                Monthly
+              </label>
 
-              <article className="plan-card is-popular">
-                <p className="plan-badge">Most popular</p>
-                <h3 className="plan-name">Pro — monthly</h3>
-                <p className="plan-price">
-                  <span className="price-figure">$2.99</span>
-                  <span className="price-unit">/mo</span>
-                </p>
-                <ul className="plan-features">
-                  {PRO_FEATURES.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-                <div className="plan-cta">
-                  <a
-                    className="button-primary"
-                    href="/api/pay/checkout?plan=pro"
-                    data-shipsite-checkout
-                    data-product="pro"
-                  >
-                    Get Pro monthly
-                  </a>
-                </div>
-              </article>
+              <div className="plan-grid">
+                <article className="plan-card">
+                  <h3 className="plan-name">Free</h3>
+                  <p className="plan-price">
+                    <span className="price-figure">$0</span>
+                  </p>
+                  <ul className="plan-features">
+                    {FREE_FEATURES.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                  <div className="plan-cta">
+                    <a className="button-secondary" href="/">
+                      Keep using it free
+                    </a>
+                  </div>
+                </article>
 
-              <article className="plan-card">
-                <h3 className="plan-name">Pro — yearly</h3>
-                <p className="plan-price">
-                  <span className="price-figure">$2.50</span>
-                  <span className="price-unit">/mo</span>
-                </p>
-                <p className="plan-price-note">
-                  <span>billed $29.99 yearly</span>
-                  <span className="price-save">Save ~17%</span>
-                </p>
-                <p className="price-was">
-                  <s>$35.88</s> if paid monthly over a year
-                </p>
-                <ul className="plan-features">
-                  {YEARLY_FEATURES.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-                <div className="plan-cta">
-                  <a
-                    className="button-secondary"
-                    href="/api/pay/checkout?plan=pro-annual"
-                    data-shipsite-checkout
-                    data-product="pro-annual"
-                  >
-                    Get Pro yearly
-                  </a>
-                </div>
-              </article>
+                <article className="plan-card is-popular">
+                  <p className="plan-badge">Most popular</p>
+                  <h3 className="plan-name">Pro</h3>
+                  <div className="price-yearly">
+                    <p className="plan-price">
+                      <span className="price-figure">$2.50</span>
+                      <span className="price-unit">/mo</span>
+                    </p>
+                    <p className="plan-price-note">
+                      <span>billed $29.99 yearly</span>
+                      <span className="price-save">Save 16%</span>
+                    </p>
+                    <p className="price-was">
+                      <s>$35.88</s> if paid monthly over a year
+                    </p>
+                  </div>
+                  <div className="price-monthly">
+                    <p className="plan-price">
+                      <span className="price-figure">$2.99</span>
+                      <span className="price-unit">/mo</span>
+                    </p>
+                    <p className="plan-price-note">
+                      <span>billed monthly. Cancel any time.</span>
+                    </p>
+                  </div>
+                  <ul className="plan-features">
+                    {PRO_FEATURES.map((feature) => (
+                      <li key={feature}>{feature}</li>
+                    ))}
+                  </ul>
+                  <div className="plan-cta">
+                    <a
+                      className="button-primary price-yearly"
+                      href="/api/pay/checkout?plan=pro-annual"
+                      data-shipsite-checkout
+                      data-product="pro-annual"
+                    >
+                      Get Pro yearly
+                    </a>
+                    <a
+                      className="button-primary price-monthly"
+                      href="/api/pay/checkout?plan=pro"
+                      data-shipsite-checkout
+                      data-product="pro"
+                    >
+                      Get Pro monthly
+                    </a>
+                  </div>
+                </article>
+              </div>
             </div>
             <p className="trust-line">Checkout runs on Stripe — cancel any time.</p>
             <p className="quiet-links">

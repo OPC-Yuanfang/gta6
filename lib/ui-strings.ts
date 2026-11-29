@@ -48,6 +48,7 @@ export type UiStrings = {
     importSuccess: string;
     importBadFile: string;
     importReadError: string;
+    importSalvaged: string;
     savedNote: string;
   };
   contact: {
@@ -59,6 +60,7 @@ export type UiStrings = {
     success: string;
     errorFill: string;
     errorServer: string;
+    errorStorage: string;
     errorNetwork: string;
   };
 };
@@ -67,7 +69,7 @@ const en: UiStrings = {
   skipToContent: "Skip to content",
   navSignIn: "Sign in",
   home: {
-    statusLine: "{count} sourced markers live, free to browse — no account.",
+    statusLine: "{count} sourced markers live, free to browse.",
   },
   map: {
     filterLabel: "Marker type",
@@ -110,6 +112,7 @@ const en: UiStrings = {
     importSuccess: "Imported {n} checked items.",
     importBadFile: "That file is not a Gta6 progress export. Export a JSON file here first, then import it.",
     importReadError: "Could not read that file as JSON. Import the JSON file this site's export button writes.",
+    importSalvaged: "That file was damaged — {n} ticks recovered from it. Check the list below and fix anything off.",
     savedNote: "Ticks save in this browser automatically — nothing is uploaded.",
   },
   contact: {
@@ -121,6 +124,7 @@ const en: UiStrings = {
     success: "Message sent — we reply by email.",
     errorFill: "Fill in your name, email and message.",
     errorServer: "The message could not be stored. Please try again.",
+    errorStorage: "Your message was not stored — the site's inbox is not connected yet. Please try again later.",
     errorNetwork: "Could not reach the site — check your connection and try again.",
   },
 };

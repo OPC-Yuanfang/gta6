@@ -2,7 +2,7 @@ import type { SiteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import LeonidaCard from "@/components/native/LeonidaCard";
 import { fillTemplate, uiStringsFor } from "@/lib/ui-strings";
-import { richText } from "@/lib/markdown";
+import { richParagraphs, richText } from "@/lib/markdown";
 import { LEONIDA_ITEMS } from "@/lib/leonida-data";
 
 // The home page: poster headline + the bounded tool card (map over checklist)
@@ -83,18 +83,16 @@ export default function HomePage({ content, config }: HomeProps) {
               </div>
               <p className="home-status">{fillTemplate(strings.home.statusLine, { count: LEONIDA_ITEMS.length })}</p>
             </div>
-            <div className="home-tool">
-              <LeonidaCard strings={strings} />
-            </div>
+            <LeonidaCard strings={strings} />
           </div>
         </section>
 
         {intro ? (
-          <section className="home-section">
+          <section className="home-section" id={intro.id}>
             <div className="container home-split">
               <div className="home-prose">
                 <h2>{intro.title}</h2>
-                {intro.body ? <p>{richText(intro.body)}</p> : null}
+                {intro.body ? <div className="prose-body">{richParagraphs(intro.body)}</div> : null}
               </div>
               <figure className="home-figure">
                 <img
@@ -114,11 +112,11 @@ export default function HomePage({ content, config }: HomeProps) {
         ) : null}
 
         {toolSection ? (
-          <section className="home-section">
+          <section className="home-section" id={toolSection.id}>
             <div className="container">
               <div className="home-prose">
                 <h2>{toolSection.title}</h2>
-                {toolSection.body ? <p>{richText(toolSection.body)}</p> : null}
+                {toolSection.body ? <div className="prose-body">{richParagraphs(toolSection.body)}</div> : null}
               </div>
               <div className="feature-grid">
                 {(toolSection.items ?? []).map((item) => (
@@ -149,7 +147,7 @@ export default function HomePage({ content, config }: HomeProps) {
         </figure>
 
         {privacySection ? (
-          <section className="home-section">
+          <section className="home-section" id={privacySection.id}>
             <div className="container home-split reverse">
               <figure className="home-figure">
                 <img
@@ -166,7 +164,7 @@ export default function HomePage({ content, config }: HomeProps) {
               </figure>
               <div className="home-prose">
                 <h2>{privacySection.title}</h2>
-                {privacySection.body ? <p>{richText(privacySection.body)}</p> : null}
+                {privacySection.body ? <div className="prose-body">{richParagraphs(privacySection.body)}</div> : null}
               </div>
             </div>
           </section>

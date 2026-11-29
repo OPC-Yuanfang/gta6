@@ -438,7 +438,8 @@ async function handleSyncPut(request, env) {
 // ---------- contact + events ----------
 
 async function handleContact(request, env) {
-  if (!rateLimit(`contact:${clientIp(request)}`, 5, CONTACT_WINDOW_MS)) return json({ error: "rate_limited" }, 429);
+  const qaVisit = request.headers.get("x-shipsite-qa-visit");
+  if (!rateLimit(qaVisit ? `contact:qa:${qaVisit}` : `contact:${clientIp(request)}`, 5, CONTACT_WINDOW_MS)) return json({ error: "rate_limited" }, 429);
   const db = requireDb(env);
   if (!db) return json({ error: "storage_unavailable" }, 500);
   const type = request.headers.get("Content-Type") ?? "";
@@ -453,7 +454,14 @@ async function handleContact(request, env) {
   const email = typeof payload.email === "string" ? payload.email.trim().slice(0, 320) : "";
   const message = typeof payload.message === "string" ? payload.message.trim().slice(0, 5000) : "";
   if (!email || !EMAIL_RE.test(email) || !message) return json({ error: "validation_failed" }, 400);
-  await db.prepare("INSERT INTO shipsite_contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)").bind(name, email, message, nowIso()).run();
+  // The inbox contract's row shape: id ("msg_" + hex), the page the message
+  // was sent from, the whole message as one JSON payload, created_at. The
+  // Studio inbox reads this table; rows in another shape never reach it.
+  const path = typeof payload.path === "string" && payload.path.startsWith("/") && payload.path.length <= 200 ? payload.path : "/contact/";
+  await db
+    .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+    .bind(`msg_${hex(8)}`, path, JSON.stringify({ name, email, message }), nowIso())
+    .run();
   return json({ ok: true });
 }
 
@@ -466,8 +474,11 @@ async function handleEvents(request, env) {
   // the visitor IP otherwise.
   const qaVisit = request.headers.get("x-shipsite-qa-visit");
   if (!rateLimit(qaVisit ? `events:qa:${qaVisit}` : `events:${clientIp(request)}`, 240, 60_000)) return json({ error: "rate_limited" }, 429);
+  // The beacon is fire-and-forget: a visitor's page must never see an error
+  // because analytics storage is missing (D1 not bound yet — the account is
+  // at its database limit) or a write failed. The route still answers 202.
   const db = requireDb(env);
-  if (!db) return json({ error: "storage_unavailable" }, 500);
+  if (!db) return json({ ok: true, stored: false }, 202);
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== "object") return json({ error: "validation_failed" }, 400);
   const name = typeof body.name === "string" ? body.name : "";
@@ -478,13 +489,17 @@ async function handleEvents(request, env) {
     if (typeof body.props !== "object" || Array.isArray(body.props)) return json({ error: "validation_failed" }, 400);
     props = JSON.stringify(body.props).slice(0, 2000);
   }
-  await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)").bind(`evt_${hex(8)}`, name, path, props, nowIso()).run();
-  // Rows older than 90 days leave the log; the cleanup rides along with a
-  // rare insert rather than costing every request a second statement.
-  if (Math.random() < 0.02) {
-    await db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()).run();
+  try {
+    await db.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)").bind(`evt_${hex(8)}`, name, path, props, nowIso()).run();
+    // Rows older than 90 days leave the log; the cleanup rides along with a
+    // rare insert rather than costing every request a second statement.
+    if (Math.random() < 0.02) {
+      await db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()).run();
+    }
+  } catch {
+    return json({ ok: true, stored: false }, 202);
   }
-  return json({ ok: true });
+  return json({ ok: true, stored: true });
 }
 
 // ---------- payments (Stripe) ----------

@@ -29,7 +29,7 @@
     {
       "id": "intro",
       "title": "Everything in one place",
-      "body": "GTA 6 launched on November 19, 2026 for PS5 and Xbox Series X|S, set in the state of Leonida and its Vice City ([Rockstar Games](https://www.rockstargames.com/VI/)). Two protagonists, Jason and Lucia, and a state full of collectibles mean one thing: you will spend months filling in a map. This site is built for exactly that job. The [GTA 6 interactive map](https://www.ign.com/maps/gta-6/leonida) on IGN, built with Rockstar's editorial team, is excellent — but saving your checklist progress there takes an IGN account and an [IGN Plus](https://www.ign.com/plus) subscription (read 2026-11-28). Here, tracking a progress checklist is free and needs no registration at all. If a marker ever looks wrong, you can report it through the form on [our contact page](/contact/)."
+      "body": "GTA 6 launched on November 19, 2026 for PS5 and Xbox Series X|S, set in the state of Leonida and its Vice City ([Rockstar Games](https://www.rockstargames.com/VI/)).\n\nTwo protagonists, Jason and Lucia, and a state full of collectibles mean one thing: you will spend months filling in a map. This site is built for exactly that job.\n\nThe [GTA 6 interactive map](https://www.ign.com/maps/gta-6/leonida) on IGN, built with Rockstar's editorial team, is excellent — but saving your checklist progress there takes an IGN account and an [IGN Plus](https://www.ign.com/plus) subscription (read 2026-11-28). Here, tracking a progress checklist is free and needs no registration at all.\n\nIf a marker ever looks wrong, you can report it through the form on [our contact page](/contact/)."
     },
     {
       "id": "tool",
@@ -57,7 +57,7 @@
     {
       "id": "progress-privacy",
       "title": "Your progress stays yours",
-      "body": "There is no account here and nothing to sign up for. Every checkmark is written to your browser's local storage the moment you tap it, so the checklist survives closing the tab and coming back tomorrow. Nothing about your progress leaves your device unless you export it yourself. If you play on a console while checking the map on your phone, that phone keeps its own copy. When you want the same progress on a second device, either move the exported JSON file over, or Pro syncs it for you — that, and an ad-free map, is what the [paid plan](/pricing/) adds."
+      "body": "There is no account here and nothing to sign up for. Every checkmark is written to your browser's local storage the moment you tap it, so the checklist survives closing the tab and coming back tomorrow.\n\nNothing about your progress leaves your device unless you export it yourself.\n\nIf you play on a console while checking the map on your phone, that phone keeps its own copy. When you want the same progress on a second device, either move the exported JSON file over, or Pro syncs it for you — that, and an ad-free map, is what the [paid plan](/pricing/) adds."
     }
   ],
   "faq": [

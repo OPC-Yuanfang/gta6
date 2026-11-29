@@ -31,14 +31,14 @@ export default function PrivacyPage({ content, config }: PrivacyProps) {
               </div>
             ) : null}
           </section>
-          <div className="legal-body">
+          <article className="legal-body">
             {content.sections.map((section) => (
-              <section key={section.id}>
+              <section key={section.id} id={section.id}>
                 <h2>{section.title}</h2>
                 {section.body ? <p>{richText(section.body)}</p> : null}
               </section>
             ))}
-          </div>
+          </article>
         </div>
       </main>
       <SiteFooter config={config} />

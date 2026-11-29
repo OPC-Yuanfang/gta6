@@ -1,1 +1,8 @@
-{}
+{
+  "/images/leonida-dusk-hero.png": {
+    "src": "/images/derived/share/leonida-dusk-hero.f251e440.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "f251e440f49edc5f8190ef1ef9f9e95afc981fcb608864ba2b157e0c8f91f339"
+  }
+}

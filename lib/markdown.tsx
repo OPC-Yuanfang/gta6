@@ -4,6 +4,14 @@ import type { ReactNode } from "react";
 // those links; everything else in the string stays literal text. Pure and
 // synchronous, so it is safe in both server and client components.
 
+// A body split on blank lines becomes several <p> elements, links inside each
+// still rendered by richText. Pure and synchronous, safe in both component kinds.
+export function richParagraphs(body: string): ReactNode {
+  return body
+    .split(/\n\n+/)
+    .map((paragraph, index) => <p key={`p-${index}`}>{richText(paragraph)}</p>);
+}
+
 export function richText(body: string): ReactNode {
   const nodes: ReactNode[] = [];
   const pattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
