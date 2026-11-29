@@ -135,7 +135,7 @@ const en: UiStrings = {
     importSalvaged: "That file was damaged — {n} ticks recovered from it. Check the list below and fix anything off.",
     savedNote: "Ticks save in this browser automatically — nothing is uploaded.",
     exampleLabel: "Try an example progress file",
-    exampleCredit: "Example progress file — written by the Gta6 map team in this site's own export format (gta6-progress v1): mid-game progress with 6 of 14 markers ticked.",
+    exampleCredit: "Example progress file — written by the Gta6 map team, released under CC0, in this site's own export format (gta6-progress v1): mid-game progress with 6 of 14 markers ticked.",
     guideLabel: "Walkthrough",
   },
   contact: {

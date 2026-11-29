@@ -336,14 +336,19 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   }
 
   // The file import and the example control land in the same apply step, so a
-  // visitor sees one restore path and one honest status line either way.
+  // visitor sees one restore path and one honest status line either way. The
+  // salvage line counts the ticks the damaged file held — a tick the visitor
+  // had already made still came out of that file, so it counts as recovered,
+  // not as 0.
   function applyProgressMap(map: Record<string, boolean>, salvaged: boolean) {
     let known = false;
     let applied = 0;
+    let recoveredFromFile = 0;
     const next = { ...done };
     for (const item of LEONIDA_ITEMS) {
       if (item.id in map) known = true;
       if (map[item.id] === true) {
+        recoveredFromFile += 1;
         if (!next[item.id]) applied += 1;
         next[item.id] = true;
       } else if (map[item.id] === false) {
@@ -359,7 +364,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
     setStatus({
       tone: "ok",
       text: salvaged
-        ? fillTemplate(strings.tracker.importSalvaged, { n: applied })
+        ? fillTemplate(strings.tracker.importSalvaged, { n: recoveredFromFile })
         : fillTemplate(strings.tracker.importSuccess, { n: applied }),
     });
   }
