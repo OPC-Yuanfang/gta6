@@ -5,6 +5,7 @@
 
 export type UiStrings = {
   skipToContent: string;
+  menuLabel: string;
   navSignIn: string;
   faqHeading: string;
   docUpdated: string;
@@ -77,6 +78,7 @@ export type UiStrings = {
 
 const en: UiStrings = {
   skipToContent: "Skip to content",
+  menuLabel: "Menu",
   navSignIn: "Sign in",
   faqHeading: "Common questions",
   docUpdated: "Last updated",

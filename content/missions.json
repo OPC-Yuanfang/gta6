@@ -1,13 +1,13 @@
 {
   "title": "GTA 6 Missions List — Step-by-Step Walkthroughs — Gta6",
-  "description": "Every GTA 6 story mission confirmed so far — Landing Bad, Cash & Carry and Alligator Alley — each with a step-by-step walkthrough, route advice and its source and verification date.",
+  "description": "GTA 6 story missions confirmed so far — Landing Bad, Cash & Carry and Alligator Alley — each with a step-by-step walkthrough and its source and check date.",
   "h1": "GTA 6 Missions List",
   "heroText": "Three confirmed story-mission starts are on the checklist so far, each linked to a step-by-step walkthrough. The list carries the same sourced data as the map: every mission names its source and the date its facts were last checked, and the list grows when the community confirms a new start.",
   "schema": {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "GTA 6 Missions List",
-    "description": "Every GTA 6 story mission confirmed so far, each with a step-by-step walkthrough, route advice and its source and verification date.",
+    "description": "GTA 6 story missions confirmed so far — Landing Bad, Cash & Carry and Alligator Alley — each with a step-by-step walkthrough and its source and check date.",
     "dateModified": "2026-11-29",
     "mainEntity": {
       "@type": "ItemList",

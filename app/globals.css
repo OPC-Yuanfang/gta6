@@ -266,6 +266,41 @@ main:focus { outline: none; }
 .site-header-row .site-nav { margin-left: auto; }
 .brand-logo { width: 26px; height: 26px; flex: none; }
 
+/* Mobile nav drawer: the Menu toggle shows on phones only; the desktop
+   header keeps its inline row. */
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-inner);
+  background: var(--surface-raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-toggle:hover { color: var(--accent); border-color: var(--accent); }
+.nav-toggle-mark { font-size: 16px; line-height: 1; transition: transform 0.15s ease; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-mark { transform: rotate(45deg); }
+
+@media (max-width: 720px) {
+  .nav-toggle { display: inline-flex; }
+  .site-header-row .site-nav { display: none; flex-basis: 100%; margin-left: 0; }
+  .site-header-row .site-nav.is-open { display: block; }
+  .site-nav.is-open ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-bottom: 8px;
+  }
+  .site-nav.is-open a { width: 100%; justify-content: flex-start; }
+}
+
 /* --- footer -------------------------------------------------------------- */
 
 .site-footer {
@@ -722,7 +757,7 @@ main:focus { outline: none; }
 .mission-identity { margin: 12px 0 0; font-size: 14.5px; color: var(--text-quiet); }
 .mission-identity time { font-variant-numeric: tabular-nums; }
 .mission-list { display: grid; gap: 18px; margin: 8px 0 0; }
-.mission-card { padding: 22px 24px; }
+.mission-card { padding: 22px 16px; }
 .mission-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .mission-card-head h2 { margin: 0; }
 .mission-card-region { color: var(--text-quiet); font-size: 14px; }

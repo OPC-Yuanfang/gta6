@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import type { SiteConfig } from "@/lib/site-config";
 import { normalizeRoutePath } from "@/lib/site-config";
 import { usePathname } from "next/navigation";
@@ -44,6 +46,7 @@ export function SiteHeader({
   const strings = uiStringsFor(config.language);
   const pathname = usePathname();
   const current = normalizeRoutePath(currentPath ?? pathname ?? path);
+  const [navOpen, setNavOpen] = useState(false);
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">
@@ -58,7 +61,21 @@ export function SiteHeader({
           )}
           <span className="brand-name">{config.brandName}</span>
         </a>
-        <nav className="site-nav" aria-label="Primary">
+        {/* Phones: three nav links plus the brand no longer fit one header row,
+            so the links fold behind this Menu toggle (drawer opens in place). */}
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={navOpen}
+          aria-controls="primary-nav"
+          onClick={() => setNavOpen((open) => !open)}
+        >
+          <span aria-hidden="true" className="nav-toggle-mark">
+            +
+          </span>
+          {strings.menuLabel}
+        </button>
+        <nav id="primary-nav" className={navOpen ? "site-nav is-open" : "site-nav"} aria-label="Primary">
           <ul>
             {(config.nav ?? []).map((link) => {
               const isCurrent = normalizeRoutePath(link.href) === current;
