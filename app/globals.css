@@ -1119,3 +1119,45 @@ main:focus { outline: none; }
 /* Document freshness marker: the date this page was last revised. */
 .doc-meta { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-quiet); }
 .doc-meta time { font-variant-numeric: tabular-nums; }
+
+/* /cheat-codes/ checklist: the home checklist row pattern plus the copy's
+   own "Status: …" words as a chip. Tokens only — soft/ink/line aliases fall
+   back to the base status colors the site already uses. */
+.cheat-progress { margin: 14px 0 0; font-size: 14.5px; color: var(--text-quiet); }
+.cheat-progress strong { color: var(--text); font-variant-numeric: tabular-nums; }
+.cheat-list { margin: 14px 0 0; }
+.cheat-page .prose-body { max-width: 72ch; }
+.cheat-row { padding: 12px 16px 14px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.cheat-row-toggle { width: 100%; justify-content: flex-start; text-align: left; flex-wrap: wrap; }
+.cheat-row-toggle .check-row-name { font-weight: 600; }
+.cheat-status {
+  flex: none;
+  font-size: 13px;
+  line-height: 1;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--warn-line, var(--warn));
+  background: var(--warn-soft, transparent);
+  /* Ink is the tone itself: the soft ground is translucent over the surface,
+     so the near-black *-ink values (meant for the solid tones) fail contrast
+     here — measured 1.4:1. Tone-on-soft measures ≥ 5.6:1. */
+  color: var(--warn);
+}
+.cheat-status-ok {
+  border-color: var(--ok-line, var(--ok));
+  background: var(--ok-soft, transparent);
+  color: var(--ok);
+}
+.cheat-status-bad {
+  border-color: var(--bad-line, var(--bad));
+  background: var(--bad-soft, transparent);
+  color: var(--bad);
+}
+.cheat-row-body { margin: 2px 0 0 36px; max-width: 72ch; }
+
+@media (min-width: 900px) {
+  .cheat-row { flex-direction: row; align-items: center; gap: 10px 22px; }
+  .cheat-row-toggle { flex: 1 1 58%; width: auto; }
+  .cheat-row-body { flex: 1 1 38%; margin: 0; }
+}
+.cheat-related { margin: 30px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }

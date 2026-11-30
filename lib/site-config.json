@@ -275,12 +275,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/cheat-codes/",
+      "contentKey": "cheat-codes",
+      "role": "tool_variant",
+      "title": "GTA 6 Cheat Codes — Confirmed List & How to Enter Them",
+      "description": "Every GTA 6 cheat code confirmed working at launch, how to enter cheats on PS5, Xbox and PC, and what cheats cost your saves, missions and trophies — tracked.",
+      "index": true,
+      "navLabel": "Cheat Codes",
+      "lastModified": "2026-11-30",
+      "canonical": "/cheat-codes/"
     }
   ],
   "nav": [
     {
       "label": "Interactive Map",
       "href": "/"
+    },
+    {
+      "label": "Cheat Codes",
+      "href": "/cheat-codes/"
     },
     {
       "label": "Pricing",
@@ -304,6 +319,10 @@
         {
           "label": "Mission guides",
           "href": "/missions/"
+        },
+        {
+          "label": "Cheat Codes",
+          "href": "/cheat-codes/"
         }
       ]
     },

@@ -133,6 +133,11 @@ export default function HomePage({ content, config }: HomeProps) {
                   </div>
                 ))}
               </div>
+              <p className="quiet-links">
+                <a className="quiet-link" href="/cheat-codes/">
+                  GTA 6 cheat codes: what&apos;s confirmed and how to use them
+                </a>
+              </p>
             </div>
           </section>
         ) : null}

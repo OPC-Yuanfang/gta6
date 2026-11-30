@@ -28,6 +28,9 @@ export default function MissionsIndexPage({ content, config }: MissionsProps) {
               <a className="quiet-link" href="/">
                 Open the interactive map
               </a>
+              <a className="quiet-link" href="/cheat-codes/">
+                Cheat codes: what&apos;s confirmed
+              </a>
             </div>
           </section>
           <div className="mission-list">
