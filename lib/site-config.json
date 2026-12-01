@@ -286,6 +286,17 @@
       "navLabel": "Cheat Codes",
       "lastModified": "2026-11-30",
       "canonical": "/cheat-codes/"
+    },
+    {
+      "path": "/100-completion/",
+      "contentKey": "100-completion",
+      "role": "guide",
+      "title": "GTA 6 100% Completion Guide — Track Yours Free",
+      "description": "What 100% completion takes in GTA 6 and how to track it free: no sign-up, progress saved in your browser. Check off missions and collectibles on our Leonida map.",
+      "index": true,
+      "navLabel": "100% Completion",
+      "lastModified": "2026-12-01",
+      "canonical": "/100-completion/"
     }
   ],
   "nav": [
@@ -296,6 +307,10 @@
     {
       "label": "Cheat Codes",
       "href": "/cheat-codes/"
+    },
+    {
+      "label": "100% Completion",
+      "href": "/100-completion/"
     },
     {
       "label": "Pricing",
@@ -323,6 +338,10 @@
         {
           "label": "Cheat Codes",
           "href": "/cheat-codes/"
+        },
+        {
+          "label": "100% Completion",
+          "href": "/100-completion/"
         }
       ]
     },

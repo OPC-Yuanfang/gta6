@@ -12,6 +12,7 @@ import TermsPage from "./TermsPage";
 import MissionsIndexPage from "./MissionsIndexPage";
 import MissionGuidePage from "./MissionGuidePage";
 import CheatCodesPage from "./CheatCodesPage";
+import CompletionGuidePage from "./CompletionGuidePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -37,4 +38,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/missions/cash-and-carry/": MissionGuidePage,
   "/missions/alligator-alley/": MissionGuidePage,
   "/cheat-codes/": CheatCodesPage,
+  "/100-completion/": CompletionGuidePage,
 };

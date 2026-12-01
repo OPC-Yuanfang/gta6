@@ -31,6 +31,9 @@ export default function MissionsIndexPage({ content, config }: MissionsProps) {
               <a className="quiet-link" href="/cheat-codes/">
                 Cheat codes: what&apos;s confirmed
               </a>
+              <a className="quiet-link" href="/100-completion/">
+                100% completion: how to track it
+              </a>
             </div>
           </section>
           <div className="mission-list">
