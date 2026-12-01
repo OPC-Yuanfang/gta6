@@ -949,7 +949,8 @@ main:focus { outline: none; }
 .prose-body a,
 .legal-body a,
 .contact-grid a,
-.not-covered-grid a {
+.not-covered-grid a,
+.lead a {
   color: var(--accent);
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -958,7 +959,8 @@ main:focus { outline: none; }
 .prose-body a:hover,
 .legal-body a:hover,
 .contact-grid a:hover,
-.not-covered-grid a:hover {
+.not-covered-grid a:hover,
+.lead a:hover {
   color: var(--accent-strong);
 }
 
