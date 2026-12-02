@@ -1,7 +1,7 @@
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { richParagraphs, richText } from "@/lib/markdown";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { uiStringsFor, formatLongDate } from "@/lib/ui-strings";
 
 // The 100% completion guide (/100-completion/): the approved copy renders as
 // written, in the same family as the missions and cheat-codes pages
@@ -14,12 +14,13 @@ type Section = { id: string; title: string; body?: string; items?: SectionItem[]
 type Cta = { label: string; href: string; primary?: boolean };
 type FaqEntry = { question: string; answer: string };
 type CompletionProps = {
-  content: { h1?: string; heroText?: string; ctas?: Cta[]; sections: Section[]; faq?: FaqEntry[] };
+  content: { h1?: string; heroText?: string; ctas?: Cta[]; sections: Section[]; faq?: FaqEntry[]; schema?: { dateModified?: string } };
   config: SiteConfig;
 };
 
 export default function CompletionGuidePage({ content, config }: CompletionProps) {
   const strings = uiStringsFor(config.language);
+  const docDate = content.schema?.dateModified;
   return (
     <>
       <SiteHeader config={config} path="/100-completion/" />
@@ -28,6 +29,12 @@ export default function CompletionGuidePage({ content, config }: CompletionProps
           <section className="page-hero">
             <h1>{content.h1}</h1>
             <p className="lead">{richText(content.heroText ?? "")}</p>
+            {docDate ? (
+              <p className="doc-meta">
+                {strings.docUpdated}{" "}
+                <time dateTime={docDate}>{formatLongDate(docDate)}</time>
+              </p>
+            ) : null}
             <div className="page-hero-ctas">
               {(content.ctas ?? []).map((cta) =>
                 cta.primary ? (
