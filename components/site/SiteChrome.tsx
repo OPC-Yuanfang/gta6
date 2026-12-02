@@ -1,7 +1,5 @@
 "use client";
 
-import { useState } from "react";
-
 import type { SiteConfig } from "@/lib/site-config";
 import { normalizeRoutePath } from "@/lib/site-config";
 import { usePathname } from "next/navigation";
@@ -46,7 +44,6 @@ export function SiteHeader({
   const strings = uiStringsFor(config.language);
   const pathname = usePathname();
   const current = normalizeRoutePath(currentPath ?? pathname ?? path);
-  const [navOpen, setNavOpen] = useState(false);
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">
@@ -66,16 +63,16 @@ export function SiteHeader({
         <button
           type="button"
           className="nav-toggle"
-          aria-expanded={navOpen}
+          aria-label="Menu"
+          aria-expanded={false}
           aria-controls="primary-nav"
-          onClick={() => setNavOpen((open) => !open)}
         >
           <span aria-hidden="true" className="nav-toggle-mark">
             +
           </span>
           {strings.menuLabel}
         </button>
-        <nav id="primary-nav" className={navOpen ? "site-nav is-open" : "site-nav"} aria-label="Primary">
+        <nav id="primary-nav" className="site-nav" aria-label="Primary">
           <ul>
             {(config.nav ?? []).map((link) => {
               const isCurrent = normalizeRoutePath(link.href) === current;
@@ -90,9 +87,17 @@ export function SiteHeader({
           </ul>
         </nav>
       </div>
+      <script dangerouslySetInnerHTML={{ __html: NAV_WIRING }} />
     </header>
   );
 }
+
+// Phones: the Menu drawer is wired by one delegated document listener instead
+// of React state, so a tap in the first ~300 ms of a slow page — before
+// hydration — still opens the menu. It keeps aria-expanded true itself, and a
+// tap on a nav link closes the drawer again.
+const NAV_WIRING =
+  'if (!window.__gtaNavWired) { window.__gtaNavWired = 1; document.addEventListener("click", function (event) { var target = event.target instanceof Element ? event.target : null; var toggle = target && target.closest(".nav-toggle"); if (toggle) { var nav = document.getElementById("primary-nav"); if (nav) { var open = nav.classList.toggle("is-open"); toggle.setAttribute("aria-expanded", open ? "true" : "false"); } return; } var link = target && target.closest("#primary-nav a"); if (link) { var nav2 = document.getElementById("primary-nav"); if (nav2) nav2.classList.remove("is-open"); var t = document.querySelector(".nav-toggle"); if (t) t.setAttribute("aria-expanded", "false"); } }, true); }';
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   const groups = config.footerGroups ?? [];

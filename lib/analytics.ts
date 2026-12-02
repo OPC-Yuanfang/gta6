@@ -147,3 +147,34 @@ export function wireCheckoutTracking() {
   document.addEventListener("click", onClick, true);
   return () => document.removeEventListener("click", onClick, true);
 }
+
+// task_error: the page's own record that a core action failed, with a short
+// reason code ("not_a_progress_file", "read_error"). Once per tool per page.
+const taskErrored = new Set<string>();
+export function taskError(tool: string, reason: string) {
+  if (taskErrored.has(tool)) return;
+  taskErrored.add(tool);
+  send("task_error", { tool, reason });
+}
+
+// tool_job: once per job, reported at the visitor's first action after the
+// job's result or failure. toolJobDone stamps the finished job; the next
+// interaction names what the visitor did with it; pagehide reports "leave".
+const pendingJobs = new Map<string, { startedAt: number; outcome: "success" | "error"; reason?: string }>();
+export function toolJobDone(tool: string, outcome: "success" | "error", reason?: string) {
+  pendingJobs.set(tool, { startedAt: performance.now(), outcome, reason });
+}
+export function toolJobNext(
+  tool: string,
+  next: "play" | "download" | "adjust" | "retry" | "another" | "leave",
+) {
+  const job = pendingJobs.get(tool);
+  if (!job) return;
+  pendingJobs.delete(tool);
+  send("tool_job", { tool, next, outcome: job.outcome, reason: job.reason, ms: Math.round(performance.now() - job.startedAt) });
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", () => {
+    for (const tool of Array.from(pendingJobs.keys())) toolJobNext(tool, "leave");
+  });
+}

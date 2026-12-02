@@ -502,7 +502,7 @@ main:focus { outline: none; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.pin-halo { fill: none; stroke: var(--text); stroke-width: 2; opacity: 0.9; }
+.pin-halo { fill: none; stroke: var(--accent); stroke-width: 3; opacity: 0.9; }
 .pin-focus { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: 0; pointer-events: none; }
 .map-marker:focus-visible { outline: none; }
 .map-marker:focus-visible .pin-focus { opacity: 1; }
@@ -756,8 +756,20 @@ main:focus { outline: none; }
 .crumb a:hover { color: var(--text); text-decoration: underline; }
 .mission-identity { margin: 12px 0 0; font-size: 14.5px; color: var(--text-quiet); }
 .mission-identity time { font-variant-numeric: tabular-nums; }
-.mission-list { display: grid; gap: 18px; margin: 8px 0 0; }
-.mission-card { padding: 22px 16px; }
+.mission-list { display: grid; gap: 0; margin: 8px 0 0; }
+/* Missions index rows are open rows, not boxed cards: their text shares
+   the container's left edge with the hero and the FAQ (16px card padding put
+   it 17px in); the row divider keeps the list scannable without a box. */
+.mission-card {
+  padding: 20px 0 22px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--edge-soft);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.mission-card:first-child { border-top: 0; }
 .mission-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .mission-card-head h2 { margin: 0; }
 .mission-card-region { color: var(--text-quiet); font-size: 14px; }

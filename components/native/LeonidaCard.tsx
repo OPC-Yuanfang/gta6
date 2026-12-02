@@ -83,7 +83,7 @@ function salvageProgressMap(text: string): Record<string, boolean> {
   }
   return recovered;
 }
-import { toolEvent, trackEvent } from "@/lib/analytics";
+import { toolEvent, trackEvent, taskError, toolJobDone, toolJobNext } from "@/lib/analytics";
 import { guideForItemId, guidePath } from "@/lib/missions";
 import { TRACKER_EXAMPLE_JSON } from "@/lib/tracker-example";
 
@@ -328,7 +328,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
         }
       }
       if (!map) {
-        setStatus({ tone: "bad", text: strings.tracker.importBadFile });
+        setStatus({ tone: "bad", text: strings.tracker.importBadFile }); taskError("progress-tracker", "not_a_progress_file");
         return;
       }
       applyProgressMap(map, salvaged);
@@ -356,7 +356,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
       }
     }
     if (!known) {
-      setStatus({ tone: "bad", text: strings.tracker.importBadFile });
+      setStatus({ tone: "bad", text: strings.tracker.importBadFile }); taskError("progress-tracker", "not_a_progress_file");
       return;
     }
     setDone(next);
@@ -378,7 +378,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
       map = null;
     }
     if (!map) {
-      setStatus({ tone: "bad", text: strings.tracker.importReadError });
+      setStatus({ tone: "bad", text: strings.tracker.importReadError }); taskError("progress-tracker", "read_error");
       return;
     }
     applyProgressMap(map, false);
@@ -405,13 +405,25 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   }
 
 
+  function onCardClick(event: { target: EventTarget | null }) {
+    const el = event.target as Element;
+    const inTracker = Boolean(el.closest('[data-tool="progress-tracker"]'));
+    if (!inTracker && el.closest("[data-jtbd-action]")) return;
+    toolJobNext(
+      inTracker ? "progress-tracker" : "leonida-map",
+      inTracker && el.closest(".tracker-export") ? "download" : el.closest("[data-marker]") ? "play" : "adjust",
+    );
+  }
+
   function findNextMarker() {
+    toolJobNext("leonida-map", "another");
     const list = visibleItems;
     if (!list.length) return;
     const currentIndex = list.findIndex((item) => item.id === selectedId);
     const next = list[(currentIndex + 1) % list.length];
     setSelectedId(next.id);
     toolEvent("leonida-map", "complete");
+    toolJobDone("leonida-map", "success");
     setView((current) =>
       clampView({ x: next.x - current.w / 2, y: next.y - current.h / 2, w: current.w, h: current.h })
     );
@@ -420,11 +432,12 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   const mapCard = (
     <div
         className="tool-card gta-card"
-        data-tool="leonida-card"
+        data-tool="leonida-map"
         data-capability="leonida-map"
+        onClick={onCardClick}
         data-operation="pan, zoom, filter, marker popup"
       >
-      <div className="map-side" data-tool-output>
+      <div className="map-side" data-tool-output data-tool-state={selectedId ? "result" : "idle"}>
         <div className="map-toolbar">
           <label className="map-filter-label" htmlFor="collectible-type">
             {strings.map.filterLabel}
@@ -612,7 +625,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
         className="tracker gta-card"
         aria-label={strings.tracker.heading}
         data-capability="progress-tracker"
-        data-operation="tick, export, import"
+        data-tool="progress-tracker" data-operation="tick, export, import"
       >
         <div className="tracker-head" data-tool-output>
           <h2 className="tracker-title">{strings.tracker.heading}</h2>
