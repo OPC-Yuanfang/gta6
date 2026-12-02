@@ -12,7 +12,38 @@ import { trackPageView, wireCheckoutTracking } from "@/lib/analytics";
 
 const PRODUCTION = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
 
-type AnalyticsTags = Record<string, string>;
+// One tag's value is either the plain identifier string it has always been
+// (the GA4 measurement id, the Clarity project id, the beacon token, the
+// Plausible domain) or an object carrying that identifier plus the loader's
+// own address — the shape lib/site-config.json's validator requires of
+// Plausible ({src, domain}). A string behaves exactly as before; an object
+// falls back to the same sanctioned loader URL whenever it carries no src of
+// its own.
+type AnalyticsTag = string | { [key: string]: string | undefined };
+
+type AnalyticsTags = Record<string, AnalyticsTag>;
+
+function tagObject(tag: AnalyticsTag): { [key: string]: string | undefined } | null {
+  return typeof tag === "object" && tag !== null ? tag : null;
+}
+
+/** The tag's loader address: the object's own src when it carries one, else
+ * the plain form's sanctioned default. */
+function tagSrc(tag: AnalyticsTag, fallback: string): string {
+  const src = tagObject(tag)?.src;
+  return typeof src === "string" && src ? src : fallback;
+}
+
+/** The tag's identifier: the string itself, or the object's field under the
+ * platform's own name (domain / measurement id / project id / token). */
+function tagId(tag: AnalyticsTag, keys: string[]): string | undefined {
+  if (typeof tag === "string") return tag || undefined;
+  for (const key of keys) {
+    const value = tag[key];
+    if (typeof value === "string" && value) return value;
+  }
+  return undefined;
+}
 
 function appendScript(src: string, attrs: Record<string, string> = {}, added: HTMLScriptElement[]) {
   const script = document.createElement("script");
@@ -33,9 +64,12 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
     if (!PRODUCTION || !analyticsTags) return;
     const added: HTMLScriptElement[] = [];
     // GA4: define gtag before the loader script is appended, the way its
-    // own snippet does.
-    const ga4 = analyticsTags.ga4 ?? analyticsTags.ga;
-    if (ga4) {
+    // own snippet does. The measurement id serves both the loader URL's
+    // query and the config call; an object may point the loader at its own
+    // src instead of the gtag/js URL.
+    const ga4Tag = analyticsTags.ga4 ?? analyticsTags.ga;
+    const ga4 = ga4Tag ? tagId(ga4Tag, ["id", "measurementId"]) : undefined;
+    if (ga4 && ga4Tag) {
       const w = window as Window & { dataLayer?: unknown[] };
       w.dataLayer = w.dataLayer ?? [];
       if (typeof w.gtag !== "function") {
@@ -45,16 +79,20 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
       }
       w.gtag("js", new Date());
       w.gtag("config", ga4);
-      appendScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`, {}, added);
+      appendScript(tagSrc(ga4Tag, `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`), {}, added);
     }
-    // Plausible: the domain is the tag value. The plain script.js is the
-    // sanctioned loader; custom events go through window.plausible manually.
-    if (analyticsTags.plausible) {
-      appendScript("https://plausible.io/js/script.js", { "data-domain": analyticsTags.plausible }, added);
+    // Plausible: the domain is the tag value ({src, domain} object or the
+    // plain domain string). The plain script.js is the sanctioned loader;
+    // custom events go through window.plausible manually.
+    const plausibleTag = analyticsTags.plausible;
+    const plausibleDomain = plausibleTag ? tagId(plausibleTag, ["domain"]) : undefined;
+    if (plausibleTag && plausibleDomain) {
+      appendScript(tagSrc(plausibleTag, "https://plausible.io/js/script.js"), { "data-domain": plausibleDomain }, added);
     }
     // Clarity: a function with a q queue, then the loader, as its snippet does.
-    const clarityId = analyticsTags.clarity;
-    if (clarityId) {
+    const clarityTag = analyticsTags.clarity;
+    const clarityId = clarityTag ? tagId(clarityTag, ["id", "projectId"]) : undefined;
+    if (clarityTag && clarityId) {
       const w = window as Window;
       if (typeof w.clarity !== "function") {
         const clarityFn: ((...args: unknown[]) => void) & { q?: unknown[] } = function clarity(...args: unknown[]) {
@@ -63,12 +101,13 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
         clarityFn.q = [];
         w.clarity = clarityFn;
       }
-      appendScript(`https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`, {}, added);
+      appendScript(tagSrc(clarityTag, `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`), {}, added);
     }
     // The Cloudflare beacon carries its token in a data attribute.
-    const beaconToken = analyticsTags.cloudflareBeacon ?? analyticsTags.cfBeacon;
-    if (beaconToken) {
-      appendScript("https://static.cloudflareinsights.com/beacon.min.js", { "data-cf-beacon": JSON.stringify({ token: beaconToken }) }, added);
+    const beaconTag = analyticsTags.cloudflareBeacon ?? analyticsTags.cfBeacon;
+    const beaconToken = beaconTag ? tagId(beaconTag, ["token"]) : undefined;
+    if (beaconTag && beaconToken) {
+      appendScript(tagSrc(beaconTag, "https://static.cloudflareinsights.com/beacon.min.js"), { "data-cf-beacon": JSON.stringify({ token: beaconToken }) }, added);
     }
     return () => {
       for (const script of added) script.remove();
