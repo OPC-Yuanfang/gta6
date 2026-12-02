@@ -83,7 +83,7 @@ function salvageProgressMap(text: string): Record<string, boolean> {
   }
   return recovered;
 }
-import { toolEvent, trackEvent } from "@/lib/analytics";
+import { taskError, toolEvent, trackEvent } from "@/lib/analytics";
 import { guideForItemId, guidePath } from "@/lib/missions";
 import { TRACKER_EXAMPLE_JSON } from "@/lib/tracker-example";
 
