@@ -453,6 +453,12 @@ main:focus { outline: none; }
 .map-zoom button:active { background: #3d2d1f; }
 .map-zoom .map-reset { font-size: 13.5px; font-weight: 600; }
 .map-hint { margin: 0 0 8px; color: var(--text-quiet); font-size: 13px; }
+.map-status { margin: 0 0 8px; color: var(--accent-strong); font-size: 13px; font-weight: 700; }
+/* The map's main action: pressed and busy states deepen the accent so a press
+   is visible the moment it lands and while the scan runs. */
+.button-primary.map-next:is(:hover, :active) { background: #d95f10; }
+.button-primary.map-next.is-busy,
+.button-primary.map-next.is-busy:is(:hover, :active) { background: var(--accent-strong); cursor: progress; }
 .map-pane {
   position: relative;
   height: clamp(280px, 36vh, 360px);
@@ -757,7 +763,12 @@ main:focus { outline: none; }
 .mission-identity { margin: 12px 0 0; font-size: 14.5px; color: var(--text-quiet); }
 .mission-identity time { font-variant-numeric: tabular-nums; }
 .mission-list { display: grid; gap: 18px; margin: 8px 0 0; }
-.mission-card { padding: 22px 16px; }
+.mission-card {
+  padding: 20px 0 22px;
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+}
 .mission-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
 .mission-card-head h2 { margin: 0; }
 .mission-card-region { color: var(--text-quiet); font-size: 14px; }

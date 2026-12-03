@@ -82,6 +82,74 @@ export function toolEvent(tool: string, phase: "start" | "complete") {
   send("task_complete", { tool });
 }
 
+// task_error: a core action failed, through the same pipeline as the other
+// events. reason is the site's own short code — never the error's text.
+export function taskError(tool: string, reason: string) {
+  send("task_error", { tool, reason });
+}
+
+// tool_job: one finished tool job (a scan, an import, a tick), reported at
+// the visitor's first action afterwards — another run, a retry after a
+// failure, an adjustment — or at pageleave, so the owner's numbers show how
+// real jobs end. At most 4 numeric traits, and never anything the visitor
+// typed.
+type PendingJob = {
+  tool: string;
+  outcome: "success" | "error";
+  reason?: string;
+  ms: number;
+  lane: string;
+  traits: EventProps;
+};
+
+let pendingJob: PendingJob | null = null;
+let pageleaveWired = false;
+
+function wirePageleave() {
+  if (typeof window === "undefined" || pageleaveWired) return;
+  pageleaveWired = true;
+  window.addEventListener("pagehide", () => {
+    if (!pendingJob) return;
+    const job = pendingJob;
+    pendingJob = null;
+    send("tool_job", { ...jobProps(job), next: "leave" });
+  });
+}
+
+function jobProps(job: PendingJob): EventProps {
+  return {
+    tool: job.tool,
+    outcome: job.outcome,
+    ...(job.reason ? { reason: job.reason } : {}),
+    ms: job.ms,
+    lane: job.lane,
+    ...job.traits,
+  };
+}
+
+export function endToolJob(
+  tool: string,
+  outcome: "success" | "error",
+  detail: { reason?: string; ms?: number; lane?: string; traits?: EventProps } = {},
+) {
+  pendingJob = {
+    tool,
+    outcome,
+    ...(detail.reason ? { reason: detail.reason } : {}),
+    ms: Math.max(0, Math.round(detail.ms ?? 0)),
+    lane: detail.lane ?? "browser",
+    traits: detail.traits ?? {},
+  };
+  wirePageleave();
+}
+
+export function flushToolJob(next?: "play" | "download" | "adjust" | "retry" | "another" | "leave") {
+  if (!pendingJob) return;
+  const job = pendingJob;
+  pendingJob = null;
+  send("tool_job", { ...jobProps(job), next: next ?? (job.outcome === "error" ? "retry" : "another") });
+}
+
 // page_view: entrance on this site's first view of the visit (the first view
 // of this tab or a referrer from another host); returning when this browser
 // opened the site on an earlier day, false on its first day; no returning

@@ -83,7 +83,7 @@ function salvageProgressMap(text: string): Record<string, boolean> {
   }
   return recovered;
 }
-import { toolEvent, trackEvent } from "@/lib/analytics";
+import { toolEvent, trackEvent, taskError, endToolJob, flushToolJob } from "@/lib/analytics";
 import { guideForItemId, guidePath } from "@/lib/missions";
 import { TRACKER_EXAMPLE_JSON } from "@/lib/tracker-example";
 
@@ -183,6 +183,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [view, setView] = useState<ViewBox>({ ...MAP_VIEW });
   const [status, setStatus] = useState<{ tone: "ok" | "bad"; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -252,6 +253,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   };
 
   function toggleItem(id: string) {
+    const ticks = doneCount + (done[id] ? -1 : 1);
     setDone((current) => {
       const next = { ...current };
       if (next[id]) delete next[id];
@@ -259,6 +261,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
       return next;
     });
     toolEvent("progress-tracker", "complete");
+    endToolJob("progress-tracker", "success", { ms: 0, traits: { ticks } });
   }
 
   function onPointerDown(event: ReactPointerEvent<SVGSVGElement>) {
@@ -315,6 +318,8 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
     const file = event.target.files?.[0];
     event.target.value = ""; // choosing the same file again must still fire change
     if (!file) return;
+    flushToolJob();
+    const startedAt = performance.now();
     void file.text().then((text) => {
       let map: Record<string, boolean> | null = null;
       let salvaged = false;
@@ -329,9 +334,11 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
       }
       if (!map) {
         setStatus({ tone: "bad", text: strings.tracker.importBadFile });
+        taskError("progress-tracker", "bad_file");
+        endToolJob("progress-tracker", "error", { reason: "bad_file", ms: performance.now() - startedAt });
         return;
       }
-      applyProgressMap(map, salvaged);
+      applyProgressMap(map, salvaged, performance.now() - startedAt);
     });
   }
 
@@ -340,7 +347,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   // salvage line counts the ticks the damaged file held — a tick the visitor
   // had already made still came out of that file, so it counts as recovered,
   // not as 0.
-  function applyProgressMap(map: Record<string, boolean>, salvaged: boolean) {
+  function applyProgressMap(map: Record<string, boolean>, salvaged: boolean, ms = 0) {
     let known = false;
     let applied = 0;
     let recoveredFromFile = 0;
@@ -357,10 +364,13 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
     }
     if (!known) {
       setStatus({ tone: "bad", text: strings.tracker.importBadFile });
+      taskError("progress-tracker", "bad_file");
+      endToolJob("progress-tracker", "error", { reason: "bad_file", ms });
       return;
     }
     setDone(next);
     toolEvent("progress-tracker", "complete");
+    endToolJob("progress-tracker", "success", { ms, traits: { ticks: recoveredFromFile } });
     setStatus({
       tone: "ok",
       text: salvaged
@@ -385,6 +395,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   }
 
   function exportProgress() {
+    flushToolJob("download");
     trackEvent("export", { format: "json" });
     const payload = JSON.stringify({ tool: "gta6-progress", version: 1, progress: done }, null, 2);
     const blob = new Blob([payload], { type: "application/json" });
@@ -406,15 +417,32 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
 
 
   function findNextMarker() {
+    if (busy) return;
     const list = visibleItems;
-    if (!list.length) return;
-    const currentIndex = list.findIndex((item) => item.id === selectedId);
-    const next = list[(currentIndex + 1) % list.length];
-    setSelectedId(next.id);
-    toolEvent("leonida-map", "complete");
-    setView((current) =>
-      clampView({ x: next.x - current.w / 2, y: next.y - current.h / 2, w: current.w, h: current.h })
-    );
+    if (!list.length) {
+      // With every marker filtered out the core action cannot run; say so
+      // through the same event pipeline as the successful scans.
+      taskError("leonida-map", "no_visible_markers");
+      endToolJob("leonida-map", "error", { reason: "no_visible_markers", ms: 0 });
+      return;
+    }
+    flushToolJob();
+    setBusy(true);
+    // The scan itself answers at once, so the press holds a visible busy beat:
+    // the button and the status line show the work while it runs, and only
+    // then does the marker, the halo and the panel carry the result.
+    const startedAt = performance.now();
+    window.setTimeout(() => {
+      const currentIndex = list.findIndex((item) => item.id === selectedId);
+      const next = list[(currentIndex + 1) % list.length];
+      setSelectedId(next.id);
+      toolEvent("leonida-map", "complete");
+      setView((current) =>
+        clampView({ x: next.x - current.w / 2, y: next.y - current.h / 2, w: current.w, h: current.h })
+      );
+      endToolJob("leonida-map", "success", { ms: performance.now() - startedAt, traits: { markers: list.length } });
+      setBusy(false);
+    }, 900);
   }
 
   const mapCard = (
@@ -438,6 +466,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
               value={filter}
               onChange={(event) => {
                 toolEvent("leonida-map", "start");
+                flushToolJob("adjust");
                 setFilter(event.target.value as Filter);
               }}
             >
@@ -452,23 +481,30 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
           </p>
           <button
             type="button"
-            className="button-primary map-next"
+            className={busy ? "button-primary map-next is-busy" : "button-primary map-next"}
             data-jtbd-action
+            aria-busy={busy || undefined}
             onClick={findNextMarker}
           >
-            {strings.map.findNext}
+            {busy ? strings.map.findNextBusyLabel : strings.map.findNext}
           </button>
           <div className="map-zoom">
             <button
               type="button"
-              onClick={() => setView((v) => zoomAround(v, v.x + v.w / 2, v.y + v.h / 2, 1 / 1.45))}
+              onClick={() => {
+                flushToolJob("adjust");
+                setView((v) => zoomAround(v, v.x + v.w / 2, v.y + v.h / 2, 1 / 1.45));
+              }}
               aria-label={strings.map.zoomOut}
             >
               −
             </button>
             <button
               type="button"
-              onClick={() => setView((v) => zoomAround(v, v.x + v.w / 2, v.y + v.h / 2, 1.45))}
+              onClick={() => {
+                flushToolJob("adjust");
+                setView((v) => zoomAround(v, v.x + v.w / 2, v.y + v.h / 2, 1.45));
+              }}
               aria-label={strings.map.zoomIn}
             >
               +
@@ -483,6 +519,11 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
             </button>
           </div>
         </div>
+        {busy ? (
+          <p className="map-status" role="status" aria-live="polite">
+            {strings.map.findNextBusy}
+          </p>
+        ) : null}
         <p className="map-hint">{strings.map.hintLine}</p>
         <div className={dragging ? "map-pane is-dragging" : "map-pane"}>
           <svg

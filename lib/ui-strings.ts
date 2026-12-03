@@ -37,6 +37,8 @@ export type UiStrings = {
     zoomOut: string;
     resetView: string;
     findNext: string;
+    findNextBusy: string;
+    findNextBusyLabel: string;
     paneLabel: string;
     walkthroughLink: string;
   };
@@ -115,6 +117,8 @@ const en: UiStrings = {
     zoomOut: "Zoom out",
     resetView: "Reset view",
     findNext: "Find my next marker",
+    findNextBusy: "Scanning Leonida for your next marker…",
+    findNextBusyLabel: "Finding…",
     paneLabel: "Interactive Leonida map",
     walkthroughLink: "Step-by-step walkthrough",
   },

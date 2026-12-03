@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent as ReactFormEvent } from "react";
+import { taskError } from "@/lib/analytics";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 // The site's own contact form: posts to the site's Worker (/api/_site/contact),
@@ -38,11 +39,14 @@ export default function ContactForm({ language }: { language?: string }) {
       } else if (out.error === "storage_unavailable") {
         // The site's database is not connected yet: say so in words, never
         // as a raw error code.
+        taskError("contact-form", "storage_unavailable");
         setStatus({ tone: "bad", text: strings.contact.errorStorage });
       } else {
+        taskError("contact-form", "send_failed");
         setStatus({ tone: "bad", text: strings.contact.errorServer });
       }
     } catch {
+      taskError("contact-form", "network_failed");
       setStatus({ tone: "bad", text: strings.contact.errorNetwork });
     } finally {
       setSending(false);
