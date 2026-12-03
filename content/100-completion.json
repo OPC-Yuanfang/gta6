@@ -82,5 +82,10 @@
       "question": "What happens to my tracker after a patch?",
       "answer": "The checklist data is re-checked against its sources after every patch and each item carries a check date, so you can see how current it is. Your own progress stays in your browser untouched; if a patch adds or moves items, the checklist updates around it."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "dateModified": "2026-11-29"
+  }
 }
