@@ -266,39 +266,15 @@ main:focus { outline: none; }
 .site-header-row .site-nav { margin-left: auto; }
 .brand-logo { width: 26px; height: 26px; flex: none; }
 
-/* Mobile nav drawer: the Menu toggle shows on phones only; the desktop
-   header keeps its inline row. */
-.nav-toggle {
-  display: none;
-  margin-left: auto;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 6px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-inner);
-  background: var(--surface-raised);
-  color: var(--text);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.nav-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.nav-toggle-mark { font-size: 16px; line-height: 1; transition: transform 0.15s ease; }
-.nav-toggle[aria-expanded="true"] .nav-toggle-mark { transform: rotate(45deg); }
+/* Phones: the nav keeps its own short row of links (labels are short), so
+   no Menu toggle or drawer is needed on any width. */
 
 @media (max-width: 720px) {
-  .nav-toggle { display: inline-flex; }
-  .site-header-row .site-nav { display: none; flex-basis: 100%; margin-left: 0; }
-  .site-header-row .site-nav.is-open { display: block; }
-  .site-nav.is-open ul {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-bottom: 8px;
-  }
-  .site-nav.is-open a { width: 100%; justify-content: flex-start; }
+  .brand-name { font-size: 19px; }
+  .site-header-row { gap: 4px 10px; }
+  /* One short row of nav links beside the brand; no drawer, no toggle. */
+  .site-nav ul { flex-wrap: nowrap; gap: 0 2px; }
+  .site-nav a { padding: 6px 7px; font-size: 12.5px; }
 }
 
 /* --- footer -------------------------------------------------------------- */

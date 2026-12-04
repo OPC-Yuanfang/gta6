@@ -2,7 +2,7 @@
   "title": "GTA 6 100% Completion Guide — Track Yours Free",
   "description": "What 100% completion takes in GTA 6 and how to track it free: no sign-up, progress saved in your browser. Check off missions and collectibles on our Leonida map.",
   "h1": "GTA 6 100% Completion: What It Takes and How to Track It",
-  "heroText": "100% completion in GTA 6 comes down to two checklists: every story mission finished and every collectible found. Our tracker on the home map counts both for you — open it, check off what you've done, and your completion percentage updates on the spot. There's no sign-up and nothing to install; your progress is saved locally in your browser and waits for you next visit.",
+  "heroText": "100% completion in GTA 6 comes down to two checklists: every story mission finished and every collectible found. Our tracker on the home map counts both for you — open it, check off what you've done, and your ticked count updates on the spot. There's no sign-up and nothing to install; your progress is saved locally in your browser and waits for you next visit.",
   "ctas": [
     {
       "label": "Open the tracker",
@@ -29,30 +29,40 @@
           "body": "Tap each mission and collectible you have completed as you go, on your phone or desktop, right where you're playing."
         },
         {
-          "title": "Watch your percentage move",
-          "body": "Your completion percentage and the list of what's still missing update the instant you check an item, and the change saves automatically."
+          "title": "Watch your count move",
+          "body": "The tracker's counter reads N / 14 ticked and updates the instant you check an item, each category list carries its own running count, and every check saves automatically."
         }
       ]
     },
     {
       "id": "before-and-after",
-      "title": "What it looks like: zero to partway",
-      "body": "Below is the tracker's own output. On the left, a fresh checklist at zero. On the right, the same checklist after a session: the confirmed story-mission starts — Landing Bad, Cash & Carry and Alligator Alley — are checked off, and the completion gap view has isolated exactly which items remain.",
+      "title": "What the tracker shows",
+      "body": "The tracker stays deliberately plain: one ticked count for the whole checklist and a running count on each category list, always in the same fixed order. It never invents a percentage — until Rockstar confirms the final tally in-game, the number of items you have ticked is the honest figure.",
       "items": [
         {
-          "title": "Before: the checklist at zero",
-          "body": "Every row unchecked, completion at zero percent. The gap view has nothing to separate yet, so it simply mirrors the full list — a blank slate, ready for your first checkmark."
+          "title": "The ticked count",
+          "body": "A fresh checklist reads 0 / 14 ticked. Story missions, collectibles and activities all feed the same counter, and it updates the moment you check a box."
         },
         {
-          "title": "After: a partly completed checklist",
-          "body": "Landing Bad, Cash & Carry and Alligator Alley are checked. The gap view now shows only the unchecked remainder — the collectibles and missions you haven't reached — instead of mixing them back into everything you've done."
+          "title": "Per-category counts",
+          "body": "Each category list — collectibles, missions and activities — carries its own count, so you can see at a glance which half of the hunt is lagging."
         }
       ]
     },
     {
       "id": "gap-view",
-      "title": "Why the gap view beats a plain list",
-      "body": "A flat checklist makes you rescann everything you've already done to find the one thing left. The completion gap view inverts it: what remains is the list, sorted to the top, so the next objective is visible at a glance. And because your checks are stored in your browser, the gap you closed last session is still closed when you come back — you pick up exactly where you stopped, with no account holding it together."
+      "title": "Your progress is saved, and you can carry it",
+      "body": "Every checkmark is written to your browser's local storage the moment you make it, so closing the tab loses nothing — come back tomorrow and your ticks are still there, on your device, with no account holding it together. And your progress doesn't have to stay in one browser: the tracker writes it to a JSON file you can export, and reads that same file back in on import.",
+      "items": [
+        {
+          "title": "Export progress (JSON)",
+          "body": "One button downloads your progress as a small JSON file in the site's own gta6-progress format — written by your browser, never uploaded."
+        },
+        {
+          "title": "Import and repair",
+          "body": "Import that file on any browser to restore your ticks. If a file arrives damaged — a truncated download, a bad hand edit — the importer repairs what it can read and keeps every check it recovers instead of failing outright."
+        }
+      ]
     },
     {
       "id": "guide-pages",
@@ -62,7 +72,7 @@
     {
       "id": "pick-up",
       "title": "Pick up your checklist",
-      "body": "Open the home map, check your next item, and watch your completion move. If you play across a console and a phone, Pro sync keeps your progress matched on every device instead of just the one browser — that's the one thing the free tracker doesn't do, and the upgrade exists for players who want it. Everyone else tracks for free, indefinitely."
+      "body": "Open the home map, check your next item, and watch your ticked count move. If you play across a console and a phone, Pro sync keeps your progress matched on every device instead of just the one browser — that's the one thing the free tracker doesn't do, and the upgrade exists for players who want it. Everyone else tracks for free, indefinitely."
     }
   ],
   "faq": [
@@ -86,6 +96,6 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "dateModified": "2026-11-29"
+    "dateModified": "2026-12-03"
   }
 }

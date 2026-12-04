@@ -14,7 +14,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick the plan that matches how you play. Billing opens on yearly because most players work through a collection season that lasts months.",
+      "body": "Pick the plan that matches how you play. Pro has not opened yet — the prices below are what each plan will cost when it launches. The yearly tab opens first because most players work through a collection season that lasts months.",
       "items": [
         {
           "title": "Free",
@@ -22,11 +22,11 @@
         },
         {
           "title": "Pro — monthly",
-          "body": "$2.99 a month. Everything in Free, ad-free. Cloud sync: your checklist progress follows you across up to 10 devices. One account for all your devices."
+          "body": "Coming soon — $2.99 a month once Pro opens. Everything in Free, ad-free. Cloud sync: your checklist progress follows you across up to 10 devices. One account for all your devices."
         },
         {
           "title": "Pro — yearly",
-          "body": "$2.50 a month, billed $29.99 yearly ($35.88 if paid monthly over a year — save 16%). Same features as Pro monthly, for players in it for the whole collection season."
+          "body": "Coming soon — $2.50 a month, billed $29.99 yearly ($35.88 if paid monthly over a year — save 16%). Same features as Pro monthly, for players in it for the whole collection season."
         }
       ]
     },
@@ -42,40 +42,44 @@
         ],
         "rows": [
           {
+            "label": "Price",
             "cells": [
-              "Price",
-              "$0"
+              "$0",
+              "$2.99/mo, or $29.99/yr"
             ],
             "status": "working",
             "recordKey": "pricing-free-vs-pro",
-            "observedAt": "2026-11-28"
+            "observedAt": "2026-12-03"
           },
           {
+            "label": "Ads",
             "cells": [
-              "Ads",
-              "Ad-supported pages"
+              "Ad-supported pages",
+              "Ad-free"
             ],
             "status": "working",
             "recordKey": "pricing-ads",
-            "observedAt": "2026-11-28"
+            "observedAt": "2026-12-03"
           },
           {
+            "label": "Progress storage",
             "cells": [
-              "Progress storage",
-              "This browser only"
+              "This browser only",
+              "Cloud sync (up to 10 devices)"
             ],
             "status": "working",
             "recordKey": "pricing-storage",
-            "observedAt": "2026-11-28"
+            "observedAt": "2026-12-03"
           },
           {
+            "label": "Map and checklists",
             "cells": [
-              "Map and checklists",
+              "Full",
               "Full"
             ],
             "status": "working",
             "recordKey": "pricing-map",
-            "observedAt": "2026-11-28"
+            "observedAt": "2026-12-03"
           }
         ]
       }
@@ -83,20 +87,20 @@
   ],
   "faq": [
     {
-      "question": "How am I charged?",
-      "answer": "Through Stripe, by card. Pro monthly charges $2.99 on the day you subscribe and each month after; Pro yearly charges $29.99 once a year. There is no trial, no coupon code, and no other price."
+      "question": "How will Pro be charged?",
+      "answer": "Through Stripe, by card, once Pro opens. Pro monthly starts at $2.99 on the day you subscribe and each month after; Pro yearly at $29.99 once a year. There is no trial, no coupon code, and no other price. Until Pro opens there is nothing to buy, and no card is ever charged."
     },
     {
       "question": "Can I cancel?",
-      "answer": "Yes, any time. Cancelling stops the next charge; you keep what you already paid for until that period ends. Your plan can be managed from your account, and you can also write to us through the contact page."
+      "answer": "Yes — once Pro opens, you can cancel any time. Cancelling stops the next charge; you keep what you already paid for until that period ends. Your plan can be managed from your account, and you can also write to us through the contact page."
     },
     {
       "question": "Do you refund?",
-      "answer": "Subscriptions can be cancelled at any time, and we will look at refund requests made through the contact form within 14 days of a charge, case by case. We would rather fix a mistaken subscription quickly than argue about it."
+      "answer": "Once Pro is live: subscriptions can be cancelled at any time, and refund requests made through the contact form within 14 days of a charge are looked at case by case. We would rather fix a mistaken subscription quickly than argue about it."
     },
     {
       "question": "What happens to my progress if I cancel?",
-      "answer": "Your progress stays in the browser on each device you used, and you can export it as a JSON file at any time. Cloud syncing stops when the paid period ends, but nothing you checked off is deleted."
+      "answer": "If you ever cancel: your progress stays in the browser on each device you used, and you can export it as a JSON file at any time. Cloud syncing would stop when the paid period ends, but nothing you checked off is deleted."
     }
   ],
   "schema": {

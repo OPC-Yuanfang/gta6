@@ -283,8 +283,8 @@
       "path": "/cheat-codes/",
       "contentKey": "cheat-codes",
       "role": "tool_variant",
-      "title": "GTA 6 Cheat Codes — Confirmed List & How to Enter Them",
-      "description": "Every GTA 6 cheat code confirmed working at launch, how to enter cheats on PS5, Xbox and PC, and what cheats cost your saves, missions and trophies — tracked.",
+      "title": "GTA 6 Cheat Codes — Tracked Statuses & How to Enter Them",
+      "description": "Every GTA 6 cheat code on one checklist with its tracked status — confirmed, unconfirmed or ruled out — how cheats are entered on PS5, Xbox and PC, and what cheats cost your saves, missions and trophies.",
       "index": true,
       "navLabel": "Cheat Codes",
       "lastModified": "2026-11-30",
@@ -304,15 +304,15 @@
   ],
   "nav": [
     {
-      "label": "Interactive Map",
+      "label": "Map",
       "href": "/"
     },
     {
-      "label": "Cheat Codes",
+      "label": "Cheats",
       "href": "/cheat-codes/"
     },
     {
-      "label": "100% Completion",
+      "label": "100%",
       "href": "/100-completion/"
     },
     {
@@ -822,6 +822,100 @@
           {
             "type": "prose",
             "source": "subscriptions",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/missions/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "variant": "one card per confirmed mission start: name, one-line brief, source and Verified date, quiet link to its walkthrough",
+                "source": "missions",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/missions/landing-bad/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "mission-guide",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/missions/cash-and-carry/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "mission-guide",
+            "span": 8
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/missions/alligator-alley/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "mission-guide",
             "span": 8
           },
           {

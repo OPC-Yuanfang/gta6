@@ -11,7 +11,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // comparison table, billing FAQ. Each billing period's call to action is its
 // own checkout link; both links render in the page's HTML.
 
-type TableLike = { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
+type TableLike = { caption?: string; columns: string[]; rows: { label?: string; cells: string[] }[]; lastCheckedAt?: string };
 type Section = { id: string; title?: string; body?: string; items?: { title: string; body?: string }[]; table?: TableLike };
 type PricingProps = {
   content: { h1?: string; heroText?: string; sections: Section[]; faq?: { question: string; answer: string }[] };
@@ -26,18 +26,14 @@ const FREE_FEATURES = [
   "Ad-supported pages.",
 ];
 const PRO_FEATURES = [
-  "Everything in Free, ad-free.",
+  "Coming soon — everything in Free, ad-free.",
   "Cloud sync: your checklist progress follows you across up to 10 devices.",
   "One account for all your devices.",
 ];
 
-// The Pro column of the comparison table, from the same contract facts.
-const PRO_COLUMN: Record<string, string> = {
-  Price: "$2.99/mo, or $29.99/yr",
-  Ads: "Ad-free",
-  "Progress storage": "Synced across up to 10 devices",
-  "Map and checklists": "Full",
-};
+// Comparison rows come from content/pricing.json as { label, cells }:
+// cells[0] is the Free column's value, cells[1] the Pro column's — the same
+// mapping the pricing contract and the facts check read.
 
 function formatDate(iso: string): string {
   const date = new Date(`${iso}T00:00:00Z`);
@@ -186,10 +182,10 @@ export default function PricingPage({ content, config }: PricingProps) {
                 </thead>
                 <tbody>
                   {table.rows.map((row) => (
-                    <tr key={row.cells[0]}>
-                      <th scope="row">{row.cells[0]}</th>
-                      <td>{row.cells[1]}</td>
-                      <td>{PRO_COLUMN[row.cells[0]] ?? "—"}</td>
+                    <tr key={row.label ?? row.cells[0]}>
+                      <th scope="row">{row.label ?? row.cells[0]}</th>
+                      <td>{row.cells[0]}</td>
+                      <td>{row.cells[1] ?? "—"}</td>
                     </tr>
                   ))}
                 </tbody>
