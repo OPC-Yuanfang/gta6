@@ -77,7 +77,7 @@
       }
     },
     {
-      "id": "group-tallies",
+      "id": "gap-view",
       "title": "Why the group tallies beat a flat list",
       "body": "A flat checklist makes you rescan everything you've already done to find the one thing left. The tracker splits the 14 rows into three groups — story missions, collectibles and side activities — and gives each its own done/total tally, so the bucket that still has work is visible at a glance. And because your checks are stored in your browser, the ticks you made last session are still there when you come back: you pick up exactly where you stopped, with no account holding it together.",
       "image": {

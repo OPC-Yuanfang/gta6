@@ -1344,12 +1344,12 @@
       "kind": "decorative",
       "role": "section-media",
       "route": "/100-completion/",
-      "sectionId": "group-tallies",
+      "sectionId": "gap-view",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Full-width figure under the group-tallies prose",
+      "treatment": "Full-width figure under the gap-view prose",
       "shape": "landscape 2120x920"
     },
     {
