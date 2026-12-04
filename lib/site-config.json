@@ -7,9 +7,6 @@
   "brandLogo": "/brand/logo.svg",
   "ogImage": "/images/leonida-dusk-hero.png",
   "contactEmail": null,
-  "analyticsTags": {
-    "plausible": "gta-6.online"
-  },
   "fontLinks": [
     "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
     "https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
