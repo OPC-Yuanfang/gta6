@@ -35,6 +35,25 @@
       ]
     },
     {
+      "id": "what-counts",
+      "title": "What counts toward 100% completion",
+      "body": "Rockstar has not published the official 100% requirements for GTA 6, so any exact formula someone quotes is a guess. What the game has confirmed so far — and what the tracker counts — breaks into three buckets, and all three feed the same checklist on the home map.",
+      "items": [
+        {
+          "title": "Every story mission finished",
+          "body": "The backbone of a completion file. Each confirmed mission start already has a step-by-step walkthrough on the missions list, and ticking a mission on the home checklist moves the same counter."
+        },
+        {
+          "title": "Every collectible found",
+          "body": "The collectible half of the hunt. The home map's checklist lists collectibles by category, so you can sweep Leonida area by area instead of circling the same spots."
+        },
+        {
+          "title": "Side activities and odd jobs",
+          "body": "Strangers, side jobs and the activities scattered around the map. Until Rockstar confirms the final tally, they ride in the same checklist as missions and collectibles; when the official requirements are confirmed in-game, the checklist updates around them and your ticks carry over."
+        }
+      ]
+    },
+    {
       "id": "before-and-after",
       "title": "What it looks like: zero to partway",
       "body": "Below is the tracker's own output. On the left, a fresh checklist at zero. On the right, the same checklist after a session: the confirmed story-mission starts — Landing Bad, Cash & Carry and Alligator Alley — are checked off, and the completion gap view has isolated exactly which items remain.",
@@ -86,6 +105,6 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "dateModified": "2026-11-29"
+    "dateModified": "2026-12-04"
   }
 }
