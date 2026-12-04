@@ -1,6 +1,6 @@
 {
   "title": "Gta6 Pricing — Free Map & Checklists, Pro Sync",
-  "description": "The map and checklists are free, forever, with progress saved in your browser. Pro adds cloud sync across 10 devices and removes ads, from $2.50 a month billed yearly.",
+  "description": "The map and checklists are free, forever, with progress saved in your browser. Pro — cloud sync across 10 devices and no ads — is coming soon.",
   "h1": "Gta6 pricing",
   "heroText": "The whole map and every checklist are free and need no account. Pro is for players who tick off collectibles on more than one device and would rather not see ads while doing it.",
   "ctas": [
@@ -43,39 +43,43 @@
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0"
+              "$0",
+              "$2.99/mo, or $29.99/yr"
             ],
             "status": "working",
             "recordKey": "pricing-free-vs-pro",
-            "observedAt": "2026-11-28"
+            "observedAt": "2026-11-28",
+            "label": "Price"
           },
           {
             "cells": [
-              "Ads",
-              "Ad-supported pages"
+              "Ad-supported pages",
+              "Ad-free"
             ],
             "status": "working",
             "recordKey": "pricing-ads",
-            "observedAt": "2026-11-28"
+            "observedAt": "2026-11-28",
+            "label": "Ads"
           },
           {
             "cells": [
-              "Progress storage",
-              "This browser only"
+              "This browser only",
+              "Synced across up to 10 devices"
             ],
             "status": "working",
             "recordKey": "pricing-storage",
-            "observedAt": "2026-11-28"
+            "observedAt": "2026-11-28",
+            "label": "Progress storage"
           },
           {
             "cells": [
-              "Map and checklists",
+              "Full",
               "Full"
             ],
             "status": "working",
             "recordKey": "pricing-map",
-            "observedAt": "2026-11-28"
+            "observedAt": "2026-11-28",
+            "label": "Map and checklists"
           }
         ]
       }

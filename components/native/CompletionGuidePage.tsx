@@ -1,3 +1,4 @@
+import type { PageImage } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { richParagraphs, richText } from "@/lib/markdown";
@@ -10,7 +11,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // tracker and the mission walkthroughs, and the close links back to both.
 
 type SectionItem = { title: string; body?: string };
-type Section = { id: string; title: string; body?: string; items?: SectionItem[] };
+type Section = { id: string; title: string; body?: string; items?: SectionItem[]; image?: PageImage };
 type Cta = { label: string; href: string; primary?: boolean };
 type FaqEntry = { question: string; answer: string };
 type CompletionProps = {
@@ -49,6 +50,23 @@ export default function CompletionGuidePage({ content, config }: CompletionProps
             <div className="container">
               <h2>{section.title}</h2>
               {section.body ? <div className="prose-body">{richParagraphs(section.body)}</div> : null}
+              {section.image ? (
+                <figure className="prose-figure">
+                  <img
+                    src={section.image.src}
+                    alt={section.image.alt}
+                    width={section.image.width}
+                    height={section.image.height}
+                    loading="lazy"
+                  />
+                  {section.image.caption ? (
+                    <figcaption>
+                      {section.image.caption}
+                      {section.image.credit ? <span className="image-credit">{section.image.credit}</span> : null}
+                    </figcaption>
+                  ) : null}
+                </figure>
+              ) : null}
               {section.items?.length ? (
                 <div className="feature-grid">
                   {section.items.map((item) => (

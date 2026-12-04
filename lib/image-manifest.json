@@ -1,4 +1,40 @@
 {
+  "/images/charts/marker-mix.png": {
+    "width": 2120,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/images/derived/charts/marker-mix.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/charts/marker-mix.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/charts/marker-mix.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/charts/marker-mix.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/charts/marker-mix.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/charts/marker-mix.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/checklist-paper.png": {
     "width": 1880,
     "height": 1058,
@@ -51,6 +87,114 @@
       }
     ]
   },
+  "/images/diagrams/alligator-alley-route.png": {
+    "width": 2120,
+    "height": 1040,
+    "variants": [
+      {
+        "src": "/images/derived/diagrams/alligator-alley-route.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/alligator-alley-route.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/alligator-alley-route.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/alligator-alley-route.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/diagrams/alligator-alley-route.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/diagrams/alligator-alley-route.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/diagrams/cash-and-carry-route.png": {
+    "width": 2120,
+    "height": 1040,
+    "variants": [
+      {
+        "src": "/images/derived/diagrams/cash-and-carry-route.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/cash-and-carry-route.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/cash-and-carry-route.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/cash-and-carry-route.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/diagrams/cash-and-carry-route.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/diagrams/cash-and-carry-route.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/diagrams/landing-bad-route.png": {
+    "width": 2120,
+    "height": 1040,
+    "variants": [
+      {
+        "src": "/images/derived/diagrams/landing-bad-route.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/landing-bad-route.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/landing-bad-route.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/diagrams/landing-bad-route.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/diagrams/landing-bad-route.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/diagrams/landing-bad-route.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/folded-street-map.png": {
     "width": 1880,
     "height": 1253,
@@ -82,6 +226,42 @@
       },
       {
         "src": "/images/derived/folded-street-map.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/infographics/checklist-groups.png": {
+    "width": 2120,
+    "height": 920,
+    "variants": [
+      {
+        "src": "/images/derived/infographics/checklist-groups.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/infographics/checklist-groups.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/infographics/checklist-groups.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/infographics/checklist-groups.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/infographics/checklist-groups.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/infographics/checklist-groups.w1440.webp",
         "width": 1440,
         "format": "webp"
       }
@@ -154,6 +334,42 @@
       },
       {
         "src": "/images/derived/night-drive-palms.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/screens/tracker-3-of-14.png": {
+    "width": 2272,
+    "height": 1324,
+    "variants": [
+      {
+        "src": "/images/derived/screens/tracker-3-of-14.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/screens/tracker-3-of-14.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/screens/tracker-3-of-14.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/screens/tracker-3-of-14.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/screens/tracker-3-of-14.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/screens/tracker-3-of-14.w1440.webp",
         "width": 1440,
         "format": "webp"
       }

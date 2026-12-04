@@ -73,6 +73,19 @@ export default function MissionsIndexPage({ content, config }: MissionsProps) {
                 "Guides are re-checked against each patch and against new official footage, and the date on each page is the date its facts were last checked. Location evidence starts from Rockstar's own GTA VI material: the trailers, screenshots and gameplay reveals on [rockstargames.com/VI](https://www.rockstargames.com/VI). Community finds are only listed once they hold up against that baseline.",
               )}
             </p>
+            <figure className="prose-figure">
+              <img
+                src="/images/charts/marker-mix.png"
+                alt="Bar chart of the checklist's 14 rows by kind: 3 story missions, 2 each of signal antennas, hidden packages, wildlife photos and peyote plants, 1 each of beach club, air race and nightlife"
+                width={2120}
+                height={1080}
+                loading="lazy"
+              />
+              <figcaption>
+                What the checklist counts today: 14 rows across 8 kinds — every one sourced and dated on the map.
+                <span className="image-credit">Chart: drawn from this site&apos;s own marker dataset.</span>
+              </figcaption>
+            </figure>
           </section>
         </div>
       </main>

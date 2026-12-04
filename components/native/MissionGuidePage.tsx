@@ -67,6 +67,19 @@ export default function MissionGuidePage({ route, content, config }: GuideProps)
                   </li>
                 ))}
               </ol>
+              <figure className="prose-figure">
+                <img
+                  src={`/images/diagrams/${guide.slug}-route.png`}
+                  alt={`Route diagram: the six steps of the GTA 6 ${missionName(item)} walkthrough in numbered order`}
+                  width={2120}
+                  height={1040}
+                  loading="lazy"
+                />
+                <figcaption>
+                  The six steps in order, as this walkthrough plays them — full detail and the stuck-list below.
+                  <span className="image-credit">Diagram: drawn from this walkthrough&apos;s own steps.</span>
+                </figcaption>
+              </figure>
             </section>
             <section id="stuck">
               <h2>Stuck? Work down this list</h2>

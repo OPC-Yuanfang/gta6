@@ -191,6 +191,40 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   const dragRef = useRef<{ lastX: number; lastY: number; startX: number; startY: number; base: ViewBox; matrix: DOMMatrix; moved: number } | null>(null);
   const suppressClickRef = useRef(false);
 
+  // One tool_job per import job, reported at the visitor's first action after
+  // the job's result (a tick, an export, another import, or leave on pagehide);
+  // task_error the moment the core action fails. Counts only — never a file's
+  // name or its contents.
+  const jobRef = useRef<null | {
+    outcome: "success" | "error";
+    reason?: string;
+    ms: number;
+    items?: number;
+    done?: number;
+  }>(null);
+
+  function flushToolJob(next: "adjust" | "download" | "another" | "leave") {
+    const job = jobRef.current;
+    if (!job || typeof window === "undefined") return;
+    jobRef.current = null;
+    trackEvent("tool_job", {
+      tool: "progress-tracker",
+      outcome: job.outcome,
+      reason: job.reason,
+      ms: job.ms,
+      items: job.items,
+      done: job.done,
+      lane: "browser",
+      next,
+    });
+  }
+
+  useEffect(() => {
+    const onLeave = () => flushToolJob("leave");
+    window.addEventListener("pagehide", onLeave);
+    return () => window.removeEventListener("pagehide", onLeave);
+  }, []);
+
   // Restore the ticks this browser saved.
   useEffect(() => {
     try {
@@ -252,6 +286,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   };
 
   function toggleItem(id: string) {
+    flushToolJob("adjust");
     setDone((current) => {
       const next = { ...current };
       if (next[id]) delete next[id];
@@ -315,7 +350,9 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
     const file = event.target.files?.[0];
     event.target.value = ""; // choosing the same file again must still fire change
     if (!file) return;
-    void file.text().then((text) => {
+    flushToolJob("another");
+    const started = performance.now();
+    const read = file.text().then((text) => {
       let map: Record<string, boolean> | null = null;
       let salvaged = false;
       try {
@@ -328,10 +365,17 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
         }
       }
       if (!map) {
+        trackEvent("task_error", { tool: "progress-tracker", reason: "import_parse" });
+        jobRef.current = { outcome: "error", reason: "import_parse", ms: Math.round(performance.now() - started) };
         setStatus({ tone: "bad", text: strings.tracker.importBadFile });
         return;
       }
-      applyProgressMap(map, salvaged);
+      applyProgressMap(map, salvaged, { ms: Math.round(performance.now() - started) });
+    });
+    read.catch(() => {
+      trackEvent("task_error", { tool: "progress-tracker", reason: "import_read_error" });
+      jobRef.current = { outcome: "error", reason: "import_read_error", ms: Math.round(performance.now() - started) };
+      setStatus({ tone: "bad", text: strings.tracker.importReadError });
     });
   }
 
@@ -340,7 +384,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   // salvage line counts the ticks the damaged file held — a tick the visitor
   // had already made still came out of that file, so it counts as recovered,
   // not as 0.
-  function applyProgressMap(map: Record<string, boolean>, salvaged: boolean) {
+  function applyProgressMap(map: Record<string, boolean>, salvaged: boolean, job?: { ms: number }) {
     let known = false;
     let applied = 0;
     let recoveredFromFile = 0;
@@ -356,11 +400,19 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
       }
     }
     if (!known) {
+      trackEvent("task_error", { tool: "progress-tracker", reason: "import_unknown_items" });
+      jobRef.current = { outcome: "error", reason: "import_unknown_items", ms: job?.ms ?? 0 };
       setStatus({ tone: "bad", text: strings.tracker.importBadFile });
       return;
     }
     setDone(next);
     toolEvent("progress-tracker", "complete");
+    jobRef.current = {
+      outcome: "success",
+      ms: job?.ms ?? 0,
+      items: recoveredFromFile,
+      done: Object.keys(next).length,
+    };
     setStatus({
       tone: "ok",
       text: salvaged
@@ -370,6 +422,7 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   }
 
   function loadExample() {
+    flushToolJob("another");
     trackEvent("example", { tool: "progress-tracker" });
     let map: Record<string, boolean> | null = null;
     try {
@@ -378,13 +431,16 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
       map = null;
     }
     if (!map) {
+      trackEvent("task_error", { tool: "progress-tracker", reason: "example_parse" });
+      jobRef.current = { outcome: "error", reason: "example_parse", ms: 0 };
       setStatus({ tone: "bad", text: strings.tracker.importReadError });
       return;
     }
-    applyProgressMap(map, false);
+    applyProgressMap(map, false, { ms: 0 });
   }
 
   function exportProgress() {
+    flushToolJob("download");
     trackEvent("export", { format: "json" });
     const payload = JSON.stringify({ tool: "gta6-progress", version: 1, progress: done }, null, 2);
     const blob = new Blob([payload], { type: "application/json" });
@@ -400,12 +456,14 @@ export default function LeonidaCard({ strings }: { strings: UiStrings }) {
   }
 
   function resetProgress() {
+    flushToolJob("adjust");
     setDone({});
     setStatus({ tone: "ok", text: strings.tracker.resetDone });
   }
 
 
   function findNextMarker() {
+    flushToolJob("adjust");
     const list = visibleItems;
     if (!list.length) return;
     const currentIndex = list.findIndex((item) => item.id === selectedId);

@@ -11,7 +11,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 // comparison table, billing FAQ. Each billing period's call to action is its
 // own checkout link; both links render in the page's HTML.
 
-type TableLike = { caption?: string; columns: string[]; rows: { cells: string[] }[]; lastCheckedAt?: string };
+type TableLike = { caption?: string; columns: string[]; rows: { label?: string; cells: string[] }[]; lastCheckedAt?: string };
 type Section = { id: string; title?: string; body?: string; items?: { title: string; body?: string }[]; table?: TableLike };
 type PricingProps = {
   content: { h1?: string; heroText?: string; sections: Section[]; faq?: { question: string; answer: string }[] };
@@ -185,13 +185,16 @@ export default function PricingPage({ content, config }: PricingProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {table.rows.map((row) => (
-                    <tr key={row.cells[0]}>
-                      <th scope="row">{row.cells[0]}</th>
-                      <td>{row.cells[1]}</td>
-                      <td>{PRO_COLUMN[row.cells[0]] ?? "—"}</td>
-                    </tr>
-                  ))}
+                  {table.rows.map((row) => {
+                    const label = row.label ?? "";
+                    return (
+                      <tr key={label}>
+                        <th scope="row">{label}</th>
+                        <td>{row.cells[0]}</td>
+                        <td>{row.cells[1] ?? PRO_COLUMN[label] ?? "—"}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

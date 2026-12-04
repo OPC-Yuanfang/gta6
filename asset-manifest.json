@@ -10,7 +10,13 @@
     "/images/entities/pricing-free-vs-pro.svg",
     "/images/entities/pricing-ads.svg",
     "/images/entities/pricing-storage.svg",
-    "/images/entities/pricing-map.svg"
+    "/images/entities/pricing-map.svg",
+    "/images/charts/marker-mix.png",
+    "/images/screens/tracker-3-of-14.png",
+    "/images/infographics/checklist-groups.png",
+    "/images/diagrams/landing-bad-route.png",
+    "/images/diagrams/cash-and-carry-route.png",
+    "/images/diagrams/alligator-alley-route.png"
   ],
   "missing": []
 }

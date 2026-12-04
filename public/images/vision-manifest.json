@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-28T14:49:33.563Z",
+  "updatedAt": "2026-12-04T08:34:59.656Z",
   "assets": {
     "/images/checklist-paper.png": {
       "path": "/images/checklist-paper.png",
@@ -169,6 +169,148 @@
       "annotator": "vlm",
       "annotatedAt": "2026-11-28T14:49:33.563Z",
       "sourceEtag": "058c1fc5a67aab99bf3b915eac9d0341"
+    },
+    "/images/screens/tracker-3-of-14.png": {
+      "path": "/images/screens/tracker-3-of-14.png",
+      "width": 2272,
+      "height": 1324,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Screenshot of the site's own tracker card on the dark warm palette: a '3 / 14 ticked' counter, a part-full progress bar, import/export/example/reset controls, and grouped checklist rows with tallies 0 / 8 for collectibles, 3 / 3 for story missions (Landing Bad, Cash & Carry, Alligator Alley ticked) and 0 / 3 for side activities.",
+      "subjectTags": [
+        "tracker",
+        "checklist",
+        "progress bar",
+        "ui screenshot",
+        "checkboxes"
+      ],
+      "composition": "interface-screenshot",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-04T08:34:59.656Z",
+      "sourceEtag": "8dbdcf0b77992616df660e7e2b030754"
+    },
+    "/images/charts/marker-mix.png": {
+      "path": "/images/charts/marker-mix.png",
+      "width": 2120,
+      "height": 1080,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Horizontal bar chart titled 'WHAT THE CHECKLIST COUNTS': story mission 3; signal antenna, hidden package, wildlife photo and peyote plant 2 each; beach club, air race and nightlife 1 each — 14 sourced rows in total.",
+      "subjectTags": [
+        "bar chart",
+        "data",
+        "marker kinds",
+        "counts"
+      ],
+      "composition": "data-chart",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-04T08:34:59.656Z",
+      "sourceEtag": "22cddd48d6828b5c0c4451ab11859355"
+    },
+    "/images/infographics/checklist-groups.png": {
+      "path": "/images/infographics/checklist-groups.png",
+      "width": 2120,
+      "height": 920,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Infographic titled 'ONE CHECKLIST, 14 ROWS' with three cards — 3 story missions, 8 collectibles (four kinds, two each), 3 side activities (beach club, air race, nightlife) — and a strip reading '3 + 8 + 3 = 14'.",
+      "subjectTags": [
+        "infographic",
+        "groups",
+        "counts",
+        "checklist"
+      ],
+      "composition": "infographic",
+      "textDensity": "some",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-04T08:34:59.656Z",
+      "sourceEtag": "50d6a429be4b02d424cdfddc8946f9a5"
+    },
+    "/images/diagrams/landing-bad-route.png": {
+      "path": "/images/diagrams/landing-bad-route.png",
+      "width": 2120,
+      "height": 1040,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Numbered six-step route diagram titled 'LANDING BAD — SIX STEPS, IN ORDER' with a 'MISSION WALKTHROUGH · LEONIDA KEYS' kicker: 1 Reach the airstrip; 2 Start the mission on foot; 3 Play one objective marker at a time; 4 Keep your exit parked facing out; 5 Finish the exit leg; 6 Tick the checklist row.",
+      "subjectTags": [
+        "route diagram",
+        "walkthrough",
+        "steps"
+      ],
+      "composition": "process-diagram",
+      "textDensity": "some",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-04T08:34:59.656Z",
+      "sourceEtag": "56b4dfb6c09941fa76cfae5ad86978f3"
+    },
+    "/images/diagrams/cash-and-carry-route.png": {
+      "path": "/images/diagrams/cash-and-carry-route.png",
+      "width": 2120,
+      "height": 1040,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Numbered six-step route diagram titled 'CASH & CARRY — SIX STEPS, IN ORDER' with a 'MISSION WALKTHROUGH · VICE CITY' kicker: 1 Get to the retail strip; 2 Start on foot; 3 Work the objectives in order; 4 Stage your exit; 5 Finish the escape leg; 6 Tick the checklist row.",
+      "subjectTags": [
+        "route diagram",
+        "walkthrough",
+        "steps"
+      ],
+      "composition": "process-diagram",
+      "textDensity": "some",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-04T08:34:59.656Z",
+      "sourceEtag": "850db595627704224085e626bdad4d7f"
+    },
+    "/images/diagrams/alligator-alley-route.png": {
+      "path": "/images/diagrams/alligator-alley-route.png",
+      "width": 2120,
+      "height": 1040,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Numbered six-step route diagram titled 'ALLIGATOR ALLEY — SIX STEPS, IN ORDER' with a 'MISSION WALKTHROUGH · GRASSRIVERS' kicker: 1 Reach the causeway; 2 Start the run; 3 Read the track, not the map; 4 Give the wildlife the right of way; 5 Keep momentum through the soft stretches; 6 Tick the checklist row.",
+      "subjectTags": [
+        "route diagram",
+        "walkthrough",
+        "steps"
+      ],
+      "composition": "process-diagram",
+      "textDensity": "some",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "author",
+      "annotatedAt": "2026-12-04T08:34:59.656Z",
+      "sourceEtag": "3e73fd89256fe7afb962f49a6e4e4bf9"
     }
   },
   "vision": {
