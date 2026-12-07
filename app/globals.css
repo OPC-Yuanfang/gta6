@@ -382,7 +382,7 @@ main:focus { outline: none; }
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: clamp(24px, 4vw, 56px);
   align-items: center;
   padding-block: clamp(24px, 4vh, 44px) clamp(28px, 5vh, 56px);
@@ -455,7 +455,7 @@ main:focus { outline: none; }
 .map-hint { margin: 0 0 8px; color: var(--text-quiet); font-size: 13px; }
 .map-pane {
   position: relative;
-  height: clamp(280px, 36vh, 360px);
+  height: clamp(280px, 42vh, 400px);
   border-radius: var(--radius-inner);
   overflow: hidden;
   background: var(--water);
@@ -823,27 +823,40 @@ main:focus { outline: none; }
 .home-figure { margin: 0; }
 .home-figure img { width: 100%; border-radius: var(--radius); object-fit: cover; }
 .home-figure figcaption { margin-top: 10px; color: var(--text-quiet); font-size: 14px; line-height: 1.5; }
+.home-figure-crop img { aspect-ratio: 4 / 3; }
 .image-credit { display: block; margin-top: 2px; color: #a5977f; font-size: 13px; }
 .home-band { margin: 0; padding-block: clamp(6px, 1.5vh, 16px); }
 .home-band img {
   width: 100%;
-  aspect-ratio: 21 / 9;
+  aspect-ratio: 32 / 9;
   object-fit: cover;
   border-radius: var(--radius);
 }
+
+/* --- home: closing entry back to the tool -------------------------------- */
+
+.home-closing {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+  padding-block: 4px 40px;
+}
+.home-closing p { margin: 0; max-width: 60ch; }
+.home-closing .button-primary { text-decoration: none; }
 
 /* --- FAQ (details list, no invented heading) ------------------------------- */
 
 .faq-col { max-width: 72ch; margin-inline: 0; display: grid; gap: 12px; }
 .faq-band-grid {
   display: grid;
-  grid-template-columns: minmax(0, 30ch) minmax(0, 1fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: start;
+  gap: 18px;
 }
 .faq-heading { margin: 0; }
-@media (max-width: 900px) {
-  .faq-band-grid { grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 901px) {
+  /* Heading leads on its own line; the questions themselves flow in two
+     columns instead of a short heading stranded beside an empty column. */
+  .faq-col { grid-template-columns: 1fr 1fr; max-width: none; }
 }
 .faq-item {
   background: var(--surface);

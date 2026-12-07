@@ -101,7 +101,7 @@ export default function HomePage({ content, config }: HomeProps) {
                   </p>
                 ) : null}
               </div>
-              <figure className="home-figure">
+              <figure className="home-figure home-figure-crop">
                 <img
                   src={INTRO_IMAGE.src}
                   alt={INTRO_IMAGE.alt}
@@ -197,6 +197,10 @@ export default function HomePage({ content, config }: HomeProps) {
             </div>
           </section>
         ) : null}
+        <section className="container home-closing">
+          <p>The map is open at the top of this page — every marker sourced and dated.</p>
+          <a className="button-primary" href="#tool">Find my next marker</a>
+        </section>
       </main>
       <SiteFooter config={config} />
     </>
