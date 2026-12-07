@@ -34,6 +34,9 @@ export default function MissionsIndexPage({ content, config }: MissionsProps) {
               <a className="quiet-link" href="/100-completion/">
                 100% completion: how to track it
               </a>
+              <a className="quiet-link" href="/beginners-guide/">
+                New to GTA 6? Start with the beginner&apos;s guide
+              </a>
             </div>
           </section>
           <div className="mission-list">

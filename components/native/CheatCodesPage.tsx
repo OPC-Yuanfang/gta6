@@ -97,6 +97,9 @@ export default function CheatCodesPage({ content, config }: CheatProps) {
             <a className="quiet-link" href="/missions/">
               Browse the mission walkthroughs
             </a>
+            <a className="quiet-link" href="/beginners-guide/">
+              New to GTA 6? Start with the beginner&apos;s guide
+            </a>
           </div>
         </div>
       </main>
