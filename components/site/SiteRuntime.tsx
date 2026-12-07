@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect } from "react";
+import { siteConfig } from "@/lib/site-config";
 import { trackPageView, wireCheckoutTracking } from "@/lib/analytics";
 
-// The site's own data layer, rendered by SiteFooter on every page. It fires
+// The site's own data layer, mounted once in app/layout.tsx so it runs on
+// every page. It fires
 // page_view and wires the checkout links' tracking for the site's event log
 // (/api/_site/events — kept in the site's own D1 database), and, on the
 // production site only, appends each analytics tag the owner connected in
 // lib/site-config.json analyticsTags (each key only when that platform is
-// present). It renders nothing.
+// present). It renders nothing. It reads siteConfig.analyticsTags itself —
+// never via props — so a tag change in the owner's settings needs no code
+// change anywhere.
 
 const PRODUCTION = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
 
@@ -54,13 +58,14 @@ function appendScript(src: string, attrs: Record<string, string> = {}, added: HT
   added.push(script);
 }
 
-export default function SiteRuntime({ analyticsTags }: { analyticsTags?: AnalyticsTags }) {
+export default function SiteRuntime() {
   useEffect(() => {
     trackPageView();
     return wireCheckoutTracking();
   }, []);
 
   useEffect(() => {
+    const analyticsTags = siteConfig.analyticsTags;
     if (!PRODUCTION || !analyticsTags) return;
     const added: HTMLScriptElement[] = [];
     // GA4: define gtag before the loader script is appended, the way its
@@ -125,7 +130,7 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
     return () => {
       for (const script of added) script.remove();
     };
-  }, [analyticsTags]);
+  }, []);
 
   return null;
 }

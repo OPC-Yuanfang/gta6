@@ -5,7 +5,6 @@ import { useState } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import { normalizeRoutePath } from "@/lib/site-config";
 import { usePathname } from "next/navigation";
-import SiteRuntime from "@/components/site/SiteRuntime";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 // The site's shared chrome: header (skip link, brand, nav) and footer
@@ -128,7 +127,6 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           <a href="https://shipsite.ai" rel="noopener">Made with ShipSite.ai</a>
         </p>
       </div>
-      <SiteRuntime analyticsTags={config.analyticsTags} />
     </footer>
   );
 }

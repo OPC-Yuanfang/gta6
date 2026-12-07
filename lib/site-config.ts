@@ -141,7 +141,9 @@ export type SiteConfig = {
   title: string;
   description: string;
   brandName: string;
-  analyticsTags?: Record<string, string>;
+  /** Each tag's value is the plain identifier string, or an object carrying
+   * that identifier plus the loader's own src (Plausible: {src, domain}). */
+  analyticsTags?: Record<string, string | { [key: string]: string | undefined }>;
   domain: string;
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
