@@ -182,6 +182,11 @@ export default function HomePage({ content, config }: HomeProps) {
           </section>
         ) : null}
 
+        <section className="container home-closing">
+          <p>The map is open at the top of this page — every marker sourced and dated.</p>
+          <a className="button-primary" href="#tool">Find my next marker</a>
+        </section>
+
         {content.faq?.length ? (
           <section className="container home-section faq-band">
             <div className="faq-band-grid">
@@ -197,10 +202,6 @@ export default function HomePage({ content, config }: HomeProps) {
             </div>
           </section>
         ) : null}
-        <section className="container home-closing">
-          <p>The map is open at the top of this page — every marker sourced and dated.</p>
-          <a className="button-primary" href="#tool">Find my next marker</a>
-        </section>
       </main>
       <SiteFooter config={config} />
     </>

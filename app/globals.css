@@ -1218,3 +1218,65 @@ main:focus { outline: none; }
   .cheat-row-body { flex: 1 1 38%; margin: 0; }
 }
 .cheat-related { margin: 30px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+
+/* Repair: one reading measure across every content page, spaced paragraphs,
+   balanced headings and leads, and scannable mission steps. */
+:root { --measure: 620px; }
+.prose-body, .legal-body { max-width: var(--measure); }
+.prose-body p + p, .legal-body p + p, .home-prose p + p { margin-top: 14px; }
+h1, h2, h3 { text-wrap: balance; }
+.lead { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* Mission-guide two-column layout: article left, at-a-glance facts right. */
+.guide-grid { display: block; }
+.guide-facts {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-inner);
+  padding: 20px;
+  margin-top: 24px;
+}
+.guide-facts h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.guide-facts dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 0.95rem; }
+.guide-facts dt { color: rgba(255, 255, 255, 0.62); }
+.guide-facts dd { margin: 0; }
+@media (min-width: 980px) {
+  .guide-grid { display: grid; grid-template-columns: minmax(0, 620px) 300px; gap: 48px; align-items: start; }
+  .guide-facts { position: sticky; top: 24px; margin-top: 0; }
+}
+
+/* Mission steps as scannable numbered cards instead of a wall of bold-led items. */
+ol.mission-steps {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  counter-reset: mission-step;
+}
+ol.mission-steps > li {
+  counter-increment: mission-step;
+  position: relative;
+  padding: 14px 16px 14px 56px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-inner);
+}
+ol.mission-steps > li::before {
+  content: counter(mission-step);
+  position: absolute;
+  left: 16px;
+  top: 15px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+ol.mission-steps > li strong { display: block; margin-bottom: 4px; }
+ol.mission-steps > li > p:last-child { margin-bottom: 0; }

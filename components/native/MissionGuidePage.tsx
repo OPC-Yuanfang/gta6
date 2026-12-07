@@ -39,17 +39,17 @@ export default function MissionGuidePage({ route, content, config }: GuideProps)
           <section className="page-hero">
             <h1>{content.h1}</h1>
             <p className="lead">{guide.summary}</p>
-            <p className="mission-identity">
-              {item.category}, {item.region} · {strings.map.sourceLabel}: {item.source} · Verified{" "}
-              <time dateTime={item.verified}>{formatLongDate(item.verified)}</time>
-            </p>
             <div className="page-hero-ctas">
               <a className="quiet-link" href="/">
                 Track it on the interactive map
               </a>
             </div>
+            {/* Mission identity (type, region, source, verified) renders once,
+                in the aside beside the walkthrough body — see guide-facts. */}
+
           </section>
-          <article className="legal-body mission-guide-body">
+          <div className="guide-grid">
+            <article className="legal-body mission-guide-body">
             <section id="before">
               <h2>Before you start</h2>
               <ul>
@@ -80,11 +80,6 @@ export default function MissionGuidePage({ route, content, config }: GuideProps)
               <h2>Source and verification</h2>
               <p>
                 {richText(
-                  `This guide pairs with the \u201c${item.name}\u201d row on the checklist, and its facts carry the same source and verification date as that row and the map marker: ${item.source}, verified ${formatLongDate(item.verified)}.`,
-                )}
-              </p>
-              <p>
-                {richText(
                   "Location evidence starts from Rockstar's own GTA VI material: the trailers, screenshots and gameplay reveals on [rockstargames.com/VI](https://www.rockstargames.com/VI). Guides are re-checked against patches and new official footage, and the date above is the date this mission's facts were last checked.",
                 )}
               </p>
@@ -103,6 +98,23 @@ export default function MissionGuidePage({ route, content, config }: GuideProps)
               </ul>
             </section>
           </article>
+            <aside className="guide-facts" aria-labelledby="guide-facts-heading">
+              <h2 id="guide-facts-heading">At a glance</h2>
+              <dl>
+                <dt>Type</dt>
+                <dd>{item.category}</dd>
+                <dt>Region</dt>
+                <dd>{item.region}</dd>
+                <dt>{strings.map.sourceLabel}</dt>
+                <dd>{item.source}</dd>
+                <dt>Verified</dt>
+                <dd>
+                  <time dateTime={item.verified}>{formatLongDate(item.verified)}</time>
+                </dd>
+              </dl>
+              <a className="quiet-link" href="/">Track it on the interactive map</a>
+            </aside>
+          </div>
         </div>
       </main>
       <SiteFooter config={config} />

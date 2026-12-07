@@ -23,7 +23,7 @@ _(none yet)_
 - 2026-11-29 · 任务攻略页 /missions/ 和 /missions/{slug}/ 属于首版必建（需求交付 s4，冻结验收 D18）：清单里每个任务都要有带来源和核对日期的逐步打法页，并从清单的任务行链接过去；3 个任务数据点不足 30，{slug} 页按反垃圾规则先 noindex。进度追踪器导入框必须带真实示例文件（data-shipsite-example，站点自己的 14 项导出 schema，data-shipsite-example- — why: 首版 PRD 路由表曾把这两条路由排到 post_launch，与冻结的 D18 自相矛盾，质检 run_45cb044e-a2d-infra-qa 据此拦下上线；home.json FAQ 曾自己承认攻略不在首版，已随重规划删除。 (from run_45cb044e-a2d-infra-qa)
 
 ## Open issues
-- 2026-12-04 · QA keeps finding: semantic:route:100-completion:cta:/missions/:CTA target /missions/ is not a configured route — why: it blocked 7 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 7×] (from run_126b66bb-2d7-infra-qa)
+- 2026-12-07 · QA keeps finding: semantic:route:100-completion:cta:/missions/:CTA target /missions/ is not a configured route — why: it blocked 8 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 8×] (from run_73d2d646-936-infra-qa)
 - 2026-12-03 · checks/verify-live.mjs was missing, so the site's own real-path step errored (VERIFY_LIVE ERROR, run_041c683d-37c); the current repair writes it to crawl every built page and fail on any internal href whose target is not — why: An unconfigured internal href (the /missions/ CTA) slipped through three QA rounds because no pre-ship check compared internal links against the route registry. (from run_041c683d-37c-infra-qa)
 
 ## Lessons
