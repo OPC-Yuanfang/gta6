@@ -104,7 +104,16 @@
     {
       "id": "classic-categories",
       "title": "The Categories Everyone Searches For",
-      "body": "Weapons, vehicles, health, and wanted-level cheats have appeared in every modern GTA, which is why they're on the checklist above even before verification. Money is the honest exception: the series has gone three console generations without a money cheat, and GTA 6 breaks that pattern only when the game itself does.\n\nThat's also why every fake 'GTA 6 money cheat' video is inventing a code — and why this page would rather show you a ruled-out status than a fabricated one. If you're here looking for cash instead, the practical answer is in-game earning, not a phone number."
+      "items": [
+        {
+          "title": "On the checklist before verification",
+          "body": "Weapons, vehicles, health, and wanted-level cheats have appeared in every modern GTA, which is why they're on the checklist above even before verification."
+        },
+        {
+          "title": "Money: the honest exception",
+          "body": "The series has gone three console generations without a money cheat, and GTA 6 breaks that pattern only when the game itself does. That's also why every fake 'GTA 6 money cheat' video is inventing a code — and why this page would rather show you a ruled-out status than a fabricated one. If you're here looking for cash instead, the practical answer is in-game earning, not a phone number."
+        }
+      ]
     },
     {
       "id": "completion-companion",

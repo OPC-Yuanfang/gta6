@@ -112,7 +112,6 @@ export default function MissionGuidePage({ route, content, config }: GuideProps)
                   <time dateTime={item.verified}>{formatLongDate(item.verified)}</time>
                 </dd>
               </dl>
-              <a className="quiet-link" href="/">Track it on the interactive map</a>
             </aside>
           </div>
         </div>
