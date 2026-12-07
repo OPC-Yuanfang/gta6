@@ -73,8 +73,10 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
       const w = window as Window & { dataLayer?: unknown[] };
       w.dataLayer = w.dataLayer ?? [];
       if (typeof w.gtag !== "function") {
-        w.gtag = function gtag(...args: unknown[]) {
-          w.dataLayer?.push(args);
+        // The vendor's own bootstrap shape: each call pushes its arguments
+        // object onto dataLayer, not an array.
+        w.gtag = function gtag() {
+          (w.dataLayer as unknown[]).push(arguments);
         };
       }
       w.gtag("js", new Date());
@@ -88,6 +90,15 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
     const plausibleDomain = plausibleTag ? tagId(plausibleTag, ["domain"]) : undefined;
     if (plausibleTag && plausibleDomain) {
       appendScript(tagSrc(plausibleTag, "https://plausible.io/js/script.js"), { "data-domain": plausibleDomain }, added);
+    }
+    // Google Tag Manager: the dataLayer's gtm.start event, then its loader.
+    const gtmTag = analyticsTags.gtm;
+    const gtmId = gtmTag ? tagId(gtmTag, ["id"]) : undefined;
+    if (gtmTag && gtmId) {
+      const w = window as Window & { dataLayer?: unknown[] };
+      w.dataLayer = w.dataLayer ?? [];
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      appendScript(tagSrc(gtmTag, `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`), {}, added);
     }
     // Clarity: a function with a q queue, then the loader, as its snippet does.
     const clarityTag = analyticsTags.clarity;
@@ -103,8 +114,10 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
       }
       appendScript(tagSrc(clarityTag, `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`), {}, added);
     }
-    // The Cloudflare beacon carries its token in a data attribute.
-    const beaconTag = analyticsTags.cloudflareBeacon ?? analyticsTags.cfBeacon;
+    // The Cloudflare beacon carries its token in a data attribute. The
+    // config key is the vendor's own name (analyticsTags.cloudflare); the
+    // older aliases stay readable for a config that still carries one.
+    const beaconTag = analyticsTags.cloudflare ?? analyticsTags.cloudflareBeacon ?? analyticsTags.cfBeacon;
     const beaconToken = beaconTag ? tagId(beaconTag, ["token"]) : undefined;
     if (beaconTag && beaconToken) {
       appendScript(tagSrc(beaconTag, "https://static.cloudflareinsights.com/beacon.min.js"), { "data-cf-beacon": JSON.stringify({ token: beaconToken }) }, added);
