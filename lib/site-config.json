@@ -297,6 +297,17 @@
       "navLabel": "100% Completion",
       "lastModified": "2026-12-01",
       "canonical": "/100-completion/"
+    },
+    {
+      "path": "/beginners-guide/",
+      "contentKey": "beginners-guide",
+      "role": "guide",
+      "title": "GTA 6 Beginners Guide — First Steps, Map & Money Basics",
+      "description": "New to GTA 6? Learn the first steps in the story, getting around Leonida, early collectibles, money basics and cheat codes — then track progress free, no sign-up.",
+      "index": true,
+      "navLabel": "Beginner's Guide",
+      "lastModified": "2026-12-07",
+      "canonical": "/beginners-guide/"
     }
   ],
   "nav": [
@@ -311,6 +322,10 @@
     {
       "label": "100% Completion",
       "href": "/100-completion/"
+    },
+    {
+      "label": "Beginner's Guide",
+      "href": "/beginners-guide/"
     },
     {
       "label": "Pricing",
@@ -342,6 +357,10 @@
         {
           "label": "100% Completion",
           "href": "/100-completion/"
+        },
+        {
+          "label": "Beginner's Guide",
+          "href": "/beginners-guide/"
         }
       ]
     },
@@ -1306,11 +1325,17 @@
     "backendMode": "WORKER_REQUIRED"
   },
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "payment_platform"
     ]
+  },
+  "analyticsTags": {
+    "cloudflare": "7c8e8c8404cb4634a185b7d3dd456484",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "gta-6.online"
+    }
   }
 }

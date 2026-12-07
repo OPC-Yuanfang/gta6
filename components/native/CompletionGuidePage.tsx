@@ -82,8 +82,11 @@ export default function CompletionGuidePage({ content, config }: CompletionProps
             <a className="quiet-link" href="/">
               Open the tracker on the home map
             </a>
-            <a className="quiet-link" href="/missions/">
+            <a className="quiet-link" href="/missions/landing-bad/">
               Browse the mission walkthroughs
+            </a>
+            <a className="quiet-link" href="/beginners-guide/">
+              New to GTA 6? Start with the beginner&apos;s guide
             </a>
           </div>
         </div>

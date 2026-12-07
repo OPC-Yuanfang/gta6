@@ -1,0 +1,143 @@
+{
+  "title": "GTA 6 Beginners Guide — First Steps, Map & Money Basics — Gta6",
+  "description": "New to GTA 6? Learn the first steps in the story, getting around Leonida, early collectibles, money basics and cheat codes — then track progress free, no sign-up.",
+  "h1": "GTA 6 Beginners Guide — Your First Hours in Leonida",
+  "heroText": "Your first job in GTA 6 is simple: play the story intro. It puts you in control of Jason and Lucia, walks you through movement, driving and shooting, and opens up the first missions in Leonida. Everything else — collectibles, money habits, cheat codes — layers on top of that base. This page walks you through those layers in order, and the [mission walkthroughs list](/missions/) is there whenever you want the step-by-step for a specific mission.",
+  "ctas": [
+    {
+      "label": "Open the interactive map",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "first-steps",
+      "title": "What to do first",
+      "body": "Start with the story. The intro mission introduces Jason and Lucia and teaches the controls one at a time, so resist the urge to wander off before it's done. After that, follow the early missions as they unlock — they're how the map opens up, how you earn your first money, and how you meet the characters who hand out later content. If a mission stalls you, the [GTA 6 missions list](/missions/) has a walkthrough for every mission covered so far. Don't chase 100% on your first visit to an area: you'll come back to most regions later in the story with better vehicles and access, and sweeping a district early usually means sweeping it again.",
+      "items": [
+        {
+          "title": "Finish the intro before exploring",
+          "body": "It teaches movement, driving and shooting, and it unlocks the loop the rest of the game runs on."
+        },
+        {
+          "title": "Follow one mission chain at a time",
+          "body": "Early missions unlock travel, shops and characters. Stacking side activities before the map opens just means backtracking."
+        },
+        {
+          "title": "Learn the map by driving, not by guide",
+          "body": "Leonida is big and its regions unlock in stages. Let the story introduce you to each area first; use the map to fill gaps."
+        }
+      ]
+    },
+    {
+      "id": "using-this-site",
+      "title": "Use this site from day one",
+      "body": "The interactive map on the homepage is the tool, and it's built for a second screen while you play. Open it, filter to one collectible type so you're only seeing what you're hunting right now, and tick each marker as you find it in game. Your ticks save in your browser automatically — no account, no sign-up, nothing to remember. Come back tomorrow on the same device and your progress is still there. That's the whole workflow, and it's free with no registration wall at any step.",
+      "items": [
+        {
+          "title": "Filter to one collectible type",
+          "body": "One hunt at a time keeps a session focused and stops the map becoming noise."
+        },
+        {
+          "title": "Tick as you go",
+          "body": "Every tick is saved locally in your browser instantly, so progress survives closing the tab."
+        },
+        {
+          "title": "No account needed",
+          "body": "Nothing on this site asks you to register. The map, the checklists and the guides are all open."
+        }
+      ]
+    },
+    {
+      "id": "early-collectibles",
+      "title": "Early collectibles, explained",
+      "body": "A few collectible types start appearing in the early hours, once the map begins to open — they're the ones worth ticking from day one, because finding them as you pass is far cheaper than sweeping for them later. Every one you tick off on the map's checklist counts toward 100% completion, and the checklist is also how you see what's left in a region at a glance. For the full picture — every category the game tracks, what each contributes, and how to read your completion gap — see the [GTA 6 100% completion guide](/100-completion/).",
+      "items": [
+        {
+          "title": "Grab what's on your route",
+          "body": "Collectibles near your mission path cost almost nothing to pick up; detours cost real time."
+        },
+        {
+          "title": "Ticks feed 100%",
+          "body": "Each collected marker you tick on the checklist is one the 100% tracker no longer counts against you."
+        },
+        {
+          "title": "Save the full sweep for later",
+          "body": "Endgame has better access and faster travel. Collect as you play now, sweep the gaps at the end."
+        }
+      ]
+    },
+    {
+      "id": "money-basics",
+      "title": "Money basics for new players",
+      "body": "Early in the story, cash comes almost entirely from missions, and it goes almost entirely to essentials — so for your first hours, the habits matter more than the amounts. Pick up the money missions offer rather than skipping cutscenes past your pay; don't spend on anything that isn't keeping you mobile and armed; and don't stress about a big balance yet, because the story's later opens are where earning scales up. The serious methods — repeatable jobs, the best sources per hour, when to spend versus bank — live in the site's money guide, coming soon. Until then, spend slow and it's very hard to hurt your save.",
+      "items": [
+        {
+          "title": "Take the mission payout every time",
+          "body": "Early cash is mission cash. It adds up faster than it feels like it does."
+        },
+        {
+          "title": "Spend on mobility and capability first",
+          "body": "Getting around Leonida and handling what missions throw at you is the only early spending that pays back."
+        },
+        {
+          "title": "Ignore the big-money methods for now",
+          "body": "They need unlocks and map access you don't have yet. The dedicated money guide will cover them in depth."
+        }
+      ]
+    },
+    {
+      "id": "cheat-codes",
+      "title": "Cheat codes: what they are and how to enter them",
+      "body": "Cheat codes are shortcuts the game itself offers — entered with a button sequence or phone input while playing, they hand you a vehicle, a weapon, a change to the world. Two things beginners should know: entering a cheat in GTA games typically disables achievements and autosave trophies for that session, so save first and treat cheats as a way to have fun, not to progress; and cheats don't earn you money or completion credit, so they don't shortcut the grind. The full, formatted list of every code lives on the [GTA 6 cheat codes page](/cheat-codes/) — this guide won't repeat it.",
+      "items": [
+        {
+          "title": "Save before you cheat",
+          "body": "Cheat effects stick to your session and can affect what the game records. A save file from before is your undo button."
+        },
+        {
+          "title": "Cheats are for fun, not progress",
+          "body": "They don't pay out cash and don't count toward completion. Use them to mess around, then reload."
+        }
+      ]
+    },
+    {
+      "id": "where-to-next",
+      "title": "Where to go next",
+      "body": "That's the first-hours loop: play the story, tick collectibles as you pass them, spend slow, cheat responsibly. Everything this page described is one click away, and each tool below does one job.",
+      "items": [
+        {
+          "title": "Track collectibles on the interactive map",
+          "body": "Filter, tick, and your progress saves in your browser — free, no sign-up."
+        },
+        {
+          "title": "Follow the missions list",
+          "body": "Every mission covered so far has a step-by-step walkthrough with sources and check dates."
+        },
+        {
+          "title": "Watch your 100% gap",
+          "body": "The completion guide shows every category the game tracks and how to close the gap."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What should I do first in GTA 6?",
+      "answer": "Play the story intro with Jason and Lucia, then follow the early missions as they unlock. They teach the controls, open up the Leonida map and start the money flow — everything else in the game sits on top of that. The missions list has a walkthrough for each one if you get stuck."
+    },
+    {
+      "question": "Do I need an account to track my progress here?",
+      "answer": "No. Ticking collectibles on the map saves your progress in your own browser automatically, with no sign-up or registration at any step of the site."
+    },
+    {
+      "question": "How do collectibles affect 100% completion?",
+      "answer": "Every collectible you find counts toward 100%, and each one you tick on the checklist is one the tracker no longer counts against you. The 100% completion guide breaks down every category and what it contributes."
+    },
+    {
+      "question": "When is it safe to use cheat codes?",
+      "answer": "Save first — cheats can disable achievements and autosave for the session, and they don't earn money or completion credit. So use them when you're playing around, not when you're working toward 100%, and keep a clean save from before."
+    }
+  ]
+}

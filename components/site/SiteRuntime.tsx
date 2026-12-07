@@ -1,14 +1,18 @@
 "use client";
 
 import { useEffect } from "react";
+import { siteConfig } from "@/lib/site-config";
 import { trackPageView, wireCheckoutTracking } from "@/lib/analytics";
 
-// The site's own data layer, rendered by SiteFooter on every page. It fires
+// The site's own data layer, mounted once in app/layout.tsx so it runs on
+// every page. It fires
 // page_view and wires the checkout links' tracking for the site's event log
 // (/api/_site/events — kept in the site's own D1 database), and, on the
 // production site only, appends each analytics tag the owner connected in
 // lib/site-config.json analyticsTags (each key only when that platform is
-// present). It renders nothing.
+// present). It renders nothing. It reads siteConfig.analyticsTags itself —
+// never via props — so a tag change in the owner's settings needs no code
+// change anywhere.
 
 const PRODUCTION = process.env.NEXT_PUBLIC_BUILD_ENV === "production";
 
@@ -54,13 +58,14 @@ function appendScript(src: string, attrs: Record<string, string> = {}, added: HT
   added.push(script);
 }
 
-export default function SiteRuntime({ analyticsTags }: { analyticsTags?: AnalyticsTags }) {
+export default function SiteRuntime() {
   useEffect(() => {
     trackPageView();
     return wireCheckoutTracking();
   }, []);
 
   useEffect(() => {
+    const analyticsTags = siteConfig.analyticsTags;
     if (!PRODUCTION || !analyticsTags) return;
     const added: HTMLScriptElement[] = [];
     // GA4: define gtag before the loader script is appended, the way its
@@ -73,8 +78,10 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
       const w = window as Window & { dataLayer?: unknown[] };
       w.dataLayer = w.dataLayer ?? [];
       if (typeof w.gtag !== "function") {
-        w.gtag = function gtag(...args: unknown[]) {
-          w.dataLayer?.push(args);
+        // The vendor's own bootstrap shape: each call pushes its arguments
+        // object onto dataLayer, not an array.
+        w.gtag = function gtag() {
+          (w.dataLayer as unknown[]).push(arguments);
         };
       }
       w.gtag("js", new Date());
@@ -88,6 +95,15 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
     const plausibleDomain = plausibleTag ? tagId(plausibleTag, ["domain"]) : undefined;
     if (plausibleTag && plausibleDomain) {
       appendScript(tagSrc(plausibleTag, "https://plausible.io/js/script.js"), { "data-domain": plausibleDomain }, added);
+    }
+    // Google Tag Manager: the dataLayer's gtm.start event, then its loader.
+    const gtmTag = analyticsTags.gtm;
+    const gtmId = gtmTag ? tagId(gtmTag, ["id"]) : undefined;
+    if (gtmTag && gtmId) {
+      const w = window as Window & { dataLayer?: unknown[] };
+      w.dataLayer = w.dataLayer ?? [];
+      w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+      appendScript(tagSrc(gtmTag, `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtmId)}`), {}, added);
     }
     // Clarity: a function with a q queue, then the loader, as its snippet does.
     const clarityTag = analyticsTags.clarity;
@@ -103,8 +119,10 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
       }
       appendScript(tagSrc(clarityTag, `https://www.clarity.ms/tag/${encodeURIComponent(clarityId)}`), {}, added);
     }
-    // The Cloudflare beacon carries its token in a data attribute.
-    const beaconTag = analyticsTags.cloudflareBeacon ?? analyticsTags.cfBeacon;
+    // The Cloudflare beacon carries its token in a data attribute. The
+    // config key is the vendor's own name (analyticsTags.cloudflare); the
+    // older aliases stay readable for a config that still carries one.
+    const beaconTag = analyticsTags.cloudflare ?? analyticsTags.cloudflareBeacon ?? analyticsTags.cfBeacon;
     const beaconToken = beaconTag ? tagId(beaconTag, ["token"]) : undefined;
     if (beaconTag && beaconToken) {
       appendScript(tagSrc(beaconTag, "https://static.cloudflareinsights.com/beacon.min.js"), { "data-cf-beacon": JSON.stringify({ token: beaconToken }) }, added);
@@ -112,7 +130,7 @@ export default function SiteRuntime({ analyticsTags }: { analyticsTags?: Analyti
     return () => {
       for (const script of added) script.remove();
     };
-  }, [analyticsTags]);
+  }, []);
 
   return null;
 }
