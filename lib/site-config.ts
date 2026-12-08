@@ -141,9 +141,6 @@ export type SiteConfig = {
   title: string;
   description: string;
   brandName: string;
-  /** Each tag's value is the plain identifier string, or an object carrying
-   * that identifier plus the loader's own src (Plausible: {src, domain}). */
-  analyticsTags?: Record<string, string | { [key: string]: string | undefined }>;
   domain: string;
   language: string;
   /** Secondary languages under `/{code}/`; absent or [] renders the exact
@@ -202,6 +199,10 @@ export type SiteConfig = {
   footerNote?: string | null;
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
+  /** Analytics ids the platform keeps from the owner's settings (Plausible src + domain). */
+  analyticsTags?: { plausible?: { src: string; domain: string } } | null;
+  /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
+  googleSiteVerification?: string | null;
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;

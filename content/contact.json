@@ -1,51 +1,69 @@
 {
-  "title": "Contact Gta6 — Report a Map Error",
-  "description": "Found a wrong or missing marker, lost your checklist progress, or have a billing question? Write through the form on this page.",
+  "title": "Contact Gta6",
+  "description": "Write to the people behind the Gta6 map and checklists. Report a wrong marker, a missing collectible, a billing question or a privacy request, and see what to include.",
   "h1": "Contact Gta6",
-  "heroText": "Use the form below — it reaches the site's owner directly. Tell us what you were doing and what you expected, and we will get back to you.",
+  "heroText": "This site is an independent fan site run by its owner. The message form below goes straight to that owner, who reads every message and replies to the ones this site can act on.",
   "ctas": [
     {
-      "label": "Home",
+      "label": "Back to the GTA 6 map",
       "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Privacy",
-      "href": "/privacy/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "Most messages fall into one of these:",
+      "body": "Each message gets answered faster when it arrives with the details needed to check it. Pick the kind that fits.",
       "items": [
         {
-          "title": "A map error",
-          "body": "A marker is wrong, misplaced, or something is missing. Include the collectible type, the in-game location you believe is correct, and what the marker currently shows. Screenshot helps."
+          "title": "A marker or result that looks wrong",
+          "body": "Say which Leonida map marker or checklist entry is wrong, what the game shows instead, and what you expected. If you can, name the platform you play on and the date you checked."
         },
         {
-          "title": "Lost progress",
-          "body": "Your checklist came back empty. Tell us the browser you use and whether you cleared site data, reinstalled the browser, or switched devices — that decides whether the checkmarks are recoverable."
+          "title": "A missing collectible or feature",
+          "body": "Tell us the collectible type, mission or checklist you expected to find, and where in the game it sits. Requests are noted and the clearest ones shape the next map update."
         },
         {
-          "title": "Billing or privacy",
-          "body": "A question about a Pro subscription or a request about your data. Include the email address on the subscription so we can find it."
+          "title": "A Gta6 Pro or billing question",
+          "body": "Include the email address on the account and roughly when the charge appeared. For refunds and cancellation steps, see the FAQ on the [Pro pricing](/pricing/) page first."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted. Progress lives in your own browser storage; see the [privacy policy](/privacy/) for what the site itself keeps."
         }
       ]
     },
     {
-      "id": "not-covered",
-      "title": "What we cannot help with",
-      "body": "We run a map and checklist site, not game support. We cannot help with in-game problems, account bans, purchases inside GTA 6, or anything involving leaked or pirated material — those messages get no reply."
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The site publishes guides, checklists and maps. It is not a support line for the game itself.",
+      "items": [
+        {
+          "title": "Game support",
+          "body": "Crashes, account bans, purchases inside the game and technical faults belong with Rockstar Support, not here."
+        },
+        {
+          "title": "Money guide and gameplay coaching",
+          "body": "We write about earning money in Leonida, but we cannot recover in-game cash, trade items or play on your behalf."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the form works",
+      "body": "Use the form on this page: it saves your message on the site's own backend for the owner to read. No account is needed. Expect a reply within a few days for messages the site can act on."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "dateModified": "2026-11-29",
-
-    "@type": "Article",
-    "headline": "Contact Gta6"
+    "@type": "ContactPage",
+    "name": "Contact Gta6",
+    "url": "https://gta-6.online/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Gta6",
+      "url": "https://gta-6.online/"
+    }
   }
 }

@@ -1,37 +1,103 @@
 {
-  "title": "GTA 6 Cash & Carry Walkthrough — How to Start and Finish It — Gta6",
-  "description": "Step-by-step GTA 6 walkthrough for the Cash & Carry mission: the Vice City retail-strip start, the objectives in order, and what to do when the job goes loud. Source and verification date included.",
-  "h1": "GTA 6 Cash & Carry Walkthrough",
-  "heroText": "How to reach the Cash & Carry start in Vice City's retail blocks, play the job through, and get unstuck — compiled from the same sourced data as the map.",
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "GTA 6 Cash & Carry Walkthrough",
-    "description": "Step-by-step GTA 6 walkthrough for the Cash & Carry mission: the Vice City retail-strip start, the objectives in order, and what to do when the job goes loud.",
-    "datePublished": "2026-11-29",
-    "dateModified": "2026-11-29",
-    "mainEntityOfPage": "https://site.example/missions/cash-and-carry/",
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
+  "title": "GTA 6 Cash and Carry Walkthrough & Checklist | Gta6",
+  "description": "Cash and Carry mission page for GTA 6: a checklist that shares your saved map progress, with the walkthrough being verified against the released game.",
+  "h1": "GTA 6 Cash and Carry Walkthrough & Checklist",
+  "heroText": "This page is the Gta6 checklist for the mission Cash and Carry. The mission-by-mission details are being verified against the released game right now, so this page lists what is confirmed and links IGN's official guide, which publishes step-by-step mission walkthroughs for every mission in GTA 6.",
+  "ctas": [
+    {
+      "label": "Open the interactive map",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See all missions",
+      "href": "/missions/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What is confirmed here",
+      "body": "This page's checklist reads and writes the same saved progress list the interactive map uses: tick a mission or collectible once and your completion count updates across the whole site.",
+      "items": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://site.example/"
+          "title": "Saved in your browser",
+          "body": "Progress is stored locally and can be exported or restored as a JSON file. Nothing is uploaded."
         },
         {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "GTA 6 Missions List",
-          "item": "https://site.example/missions/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "GTA 6 Cash & Carry Walkthrough"
+          "title": "Full walkthrough while we verify",
+          "body": "IGN's [official GTA 6 guide](https://www.ign.com/wikis/gta-6/) keeps the step-by-step walkthrough for this mission."
         }
       ]
+    },
+    {
+      "id": "status",
+      "title": "Verification status",
+      "body": "We publish walkthrough steps only after checking them in the released game, and this mission is still on that list. Every row below is an honest placeholder until then.",
+      "table": {
+        "caption": "Cash and Carry facts, as of 28 Nov 2026",
+        "columns": [
+          "Fact",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Mission objectives and choices",
+              "unconfirmed"
+            ],
+            "recordKey": "cash-and-carry-objectives",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/wikis/gta-6/"
+          },
+          {
+            "cells": [
+              "Rewards and unlocks",
+              "unconfirmed"
+            ],
+            "recordKey": "cash-and-carry-rewards",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/wikis/gta-6/"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "related",
+      "title": "While you wait for this page",
+      "body": "The rest of the site is live and useful today.",
+      "items": [
+        {
+          "title": "Beginner's guide",
+          "body": "Set your save up before grinding missions. [Read the beginner's guide](/beginners-guide/)."
+        },
+        {
+          "title": "100% completion",
+          "body": "Where this mission sits in the full completion list. [Open the 100% checklist](/100-completion/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "When will the full Cash and Carry walkthrough be here?",
+      "answer": "As soon as we verify each objective in the released game. We do not publish unverified steps, so this page stays honest about what is confirmed rather than guessing. IGN's official guide covers it in the meantime."
+    },
+    {
+      "question": "Does this checklist share progress with the map?",
+      "answer": "Yes. Every checklist on Gta6, mission pages included, reads and writes the same saved progress list in your browser, so your completion counts stay in step across the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "GTA 6 Cash and Carry Walkthrough & Checklist",
+    "url": "https://gta-6.online/missions/cash-and-carry/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Gta6"
     }
   }
 }

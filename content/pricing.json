@@ -1,59 +1,69 @@
 {
-  "title": "Gta6 Pricing — Free Map & Checklists, Pro Sync",
-  "description": "The map and checklists are free, forever, with progress saved in your browser. Pro adds cloud sync across 10 devices and removes ads, from $2.50 a month billed yearly.",
-  "h1": "Gta6 pricing",
-  "heroText": "The whole map and every checklist are free and need no account. Pro is for players who tick off collectibles on more than one device and would rather not see ads while doing it.",
+  "title": "Gta6 Pro Pricing — Cloud Sync & Ad-Free | Gta6",
+  "description": "Gta6 Pro keeps your map and checklist progress in sync across your devices and removes ads, at $2.99 a month or $29.99 a year. Cancel anytime.",
+  "h1": "Gta6 Pro pricing",
+  "heroText": "The interactive map, the collectible checklists and every walkthrough on this site are free and stay free. Pro is for players who track their Leonida progress on more than one device and would rather read the site without ads: it syncs your checkmarks automatically and removes ads everywhere.",
   "ctas": [
     {
-      "label": "Keep using it free",
-      "href": "/",
-      "primary": false
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Pick the plan that matches how you play. Billing opens on yearly because most players work through a collection season that lasts months.",
+      "title": "Choose your plan",
+      "body": "Both plans are the same product: automatic cloud sync and an ad-free site. Pick how you would rather pay.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. Full interactive Leonida map with all markers. All collectible checklists with checkboxes. Progress saved in your browser — no account needed. Ad-supported pages."
+          "title": "Pro",
+          "body": "$2.99 per month. For players who want sync and no ads without a longer commitment. Cancel any time and billing stops at the end of the month you have paid for."
         },
         {
-          "title": "Pro — monthly",
-          "body": "$2.99 a month. Everything in Free, ad-free. Cloud sync: your checklist progress follows you across up to 10 devices. One account for all your devices."
-        },
-        {
-          "title": "Pro — yearly",
-          "body": "$2.50 a month, billed $29.99 yearly ($35.88 if paid monthly over a year — save 16%). Same features as Pro monthly, for players in it for the whole collection season."
+          "title": "Pro yearly",
+          "body": "$29.99 per year, which works out at about $2.50 a month — 16% less than paying monthly. Same sync, same ad-free site, one payment a year."
         }
       ]
     },
     {
       "id": "compare",
-      "title": "What separates the plans",
-      "body": "The only differences between Free and Pro are the ones in this table.",
+      "title": "What differs",
+      "body": "The free site and Pro differ in exactly three ways.",
       "table": {
         "caption": "Free vs Pro",
         "columns": [
+          "Feature",
           "Free",
           "Pro"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0"
+              "Progress storage",
+              "In your browser, with JSON export",
+              "Synced automatically across up to 10 devices"
             ],
             "status": "working",
-            "recordKey": "pricing-free-vs-pro",
+            "recordKey": "pricing-sync",
             "observedAt": "2026-11-28"
           },
           {
             "cells": [
               "Ads",
-              "Ad-supported pages"
+              "Shown between sections",
+              "None"
             ],
             "status": "working",
             "recordKey": "pricing-ads",
@@ -61,46 +71,74 @@
           },
           {
             "cells": [
-              "Progress storage",
-              "This browser only"
+              "Billing",
+              "Nothing to bill",
+              "Monthly or yearly, cancel anytime"
             ],
             "status": "working",
-            "recordKey": "pricing-storage",
-            "observedAt": "2026-11-28"
-          },
-          {
-            "cells": [
-              "Map and checklists",
-              "Full"
-            ],
-            "status": "working",
-            "recordKey": "pricing-map",
+            "recordKey": "pricing-billing",
             "observedAt": "2026-11-28"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-11-28"
       }
+    },
+    {
+      "id": "trust",
+      "title": "Payment and cancellation",
+      "body": "Secure checkout through Stripe. Cancel any time from your account; your checkmarks stay yours either way."
     }
   ],
   "faq": [
     {
-      "question": "How am I charged?",
-      "answer": "Through Stripe, by card. Pro monthly charges $2.99 on the day you subscribe and each month after; Pro yearly charges $29.99 once a year. There is no trial, no coupon code, and no other price."
+      "question": "How am I billed for Pro?",
+      "answer": "By card through Stripe at the moment you subscribe: $2.99 monthly, or $29.99 once a year on the yearly plan. The plan renews on the same schedule until you cancel. The big figure on each card is what you pay first."
     },
     {
-      "question": "Can I cancel?",
-      "answer": "Yes, any time. Cancelling stops the next charge; you keep what you already paid for until that period ends. Your plan can be managed from your account, and you can also write to us through the contact page."
+      "question": "What happens when I cancel?",
+      "answer": "Cancellation stops the next renewal; the plan stays active until the end of the period you have already paid for. Your progress is exported back to your browser at that point, so nothing is lost."
     },
     {
-      "question": "Do you refund?",
-      "answer": "Subscriptions can be cancelled at any time, and we will look at refund requests made through the contact form within 14 days of a charge, case by case. We would rather fix a mistaken subscription quickly than argue about it."
+      "question": "Can I get a refund?",
+      "answer": "If a charge went wrong or Pro does not do what this page says, write to the site through the contact form with the email you paid from and what happened, and the case is handled directly."
     },
     {
-      "question": "What happens to my progress if I cancel?",
-      "answer": "Your progress stays in the browser on each device you used, and you can export it as a JSON file at any time. Cloud syncing stops when the paid period ends, but nothing you checked off is deleted."
+      "question": "How many devices does Pro sync?",
+      "answer": "Up to 10 synced devices share the same checklist and map progress. That covers a console companion phone, a laptop and a tablet with room to spare."
+    },
+    {
+      "question": "Do I need Pro to use the map and checklists?",
+      "answer": "No. Everything on the site works free in your browser, including the JSON export. Pro only adds automatic sync and removes ads."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Gta6 Pro",
+        "description": "Cloud sync for GTA 6 map and checklist progress across up to 10 devices, with an ad-free site.",
+        "brand": {
+          "@type": "Organization",
+          "name": "Gta6"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "url": "https://gta-6.online/pricing/"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "29.99",
+            "priceCurrency": "USD",
+            "url": "https://gta-6.online/pricing/"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -1,0 +1,219 @@
+{
+  "title": "GTA 6 100% Completion Checklist & Requirements | Gta6",
+  "description": "Every GTA 6 100% completion requirement in one checklist: missions, collectibles, stunts, illegal operations, businesses and vehicles — tracked on the Gta6 map.",
+  "h1": "GTA 6 100% Completion Checklist",
+  "heroText": "A 100% save in GTA 6 is a long list of missions, collectibles, stunts, illegal operations, businesses and vehicles. This page breaks the list into the categories Rockstar's game tracks, then hands you the Gta6 interactive map and checklist so you can tick each item off as you clear Leonida. The game launched on November 19, 2026, and every category below is one you can work through in free roam between [mission walkthroughs](/missions/).",
+  "ctas": [
+    {
+      "label": "Open the interactive map",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Start a mission checklist",
+      "href": "/missions/landing-bad/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What 100% completion covers",
+      "body": "IGN's official GTA 6 guide tracks 100% across story missions, collectibles and the open-world activities marked on the Leonida map.",
+      "items": [
+        {
+          "title": "Story missions",
+          "body": "Every story mission completed. IGN's [official guide](https://www.ign.com/wikis/gta-6/) keeps step-by-step walkthroughs for the full mission list."
+        },
+        {
+          "title": "Collectibles",
+          "body": "Every collectible type found and handed in. Our [collectible checklist](/) shares one saved progress list with the map."
+        },
+        {
+          "title": "Map activities",
+          "body": "IGN's [Leonida map](https://www.ign.com/maps/gta-6/leonida) carries markers for cool and unique vehicles, stunts, illegal operations, businesses and more — the categories a completion save clears."
+        }
+      ]
+    },
+    {
+      "id": "requirements",
+      "title": "Completion requirements by category",
+      "body": "Work the categories in whatever order fits your save; each row is a block of progress the game tracks separately.",
+      "table": {
+        "caption": "GTA 6 completion categories tracked by IGN's official guide, as of 27 Nov 2026",
+        "columns": [
+          "Category",
+          "What it asks of you",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Missions",
+              "Finish the full story mission list; IGN publishes step-by-step walkthroughs for each",
+              "confirmed"
+            ],
+            "recordKey": "req-missions",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/wikis/gta-6/"
+          },
+          {
+            "cells": [
+              "Collectibles",
+              "Find every collectible; IGN's map filters each type and their checklists track completion",
+              "confirmed"
+            ],
+            "recordKey": "req-collectibles",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/wikis/gta-6/"
+          },
+          {
+            "cells": [
+              "Stunts",
+              "Clear the stunt markers mapped across Leonida",
+              "confirmed"
+            ],
+            "recordKey": "req-stunts",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/maps/gta-6/leonida"
+          },
+          {
+            "cells": [
+              "Illegal operations",
+              "Complete the illegal operation sites IGN marks on the map",
+              "confirmed"
+            ],
+            "recordKey": "req-illegal",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/maps/gta-6/leonida"
+          },
+          {
+            "cells": [
+              "Businesses",
+              "Take over and run the businesses the map tracks",
+              "confirmed"
+            ],
+            "recordKey": "req-businesses",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/maps/gta-6/leonida"
+          },
+          {
+            "cells": [
+              "Unique vehicles",
+              "Collect the cool and unique vehicles IGN maps",
+              "confirmed"
+            ],
+            "recordKey": "req-vehicles",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/maps/gta-6/leonida"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "checklist-links",
+      "title": "Track it on this site",
+      "body": "The Gta6 map and every checklist here share one saved progress list, and it stays in your browser: tick an item, see the completion count update, and export or restore the whole thing as a JSON file whenever you switch device or browser.",
+      "items": [
+        {
+          "title": "Interactive map",
+          "body": "Filter by collectible type, pan and zoom Leonida, and read each marker's source and verification date. [Open the map](/)."
+        },
+        {
+          "title": "Mission checklists",
+          "body": "Per-mission pages with their own checklists share the same saved progress. [See the mission list](/missions/)."
+        },
+        {
+          "title": "New player setup",
+          "body": "Before grinding completion, set your save up right. [Read the beginner's guide](/beginners-guide/)."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Start ticking",
+      "body": "Open the map below and make your first checkmark count."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does 100% completion include multiplayer or online content?",
+      "answer": "No. The completion list covers the single-player story of Jason and Lucia in Leonida: missions, collectibles and the open-world categories above. GTA Online progress and GTA+ membership perks are separate and do not affect your GTA 6 story save."
+    },
+    {
+      "question": "Do I need an account to keep my checklist progress?",
+      "answer": "No. Progress saves in your own browser as you tick items, and the export button writes it to a JSON file you keep. Nothing is uploaded, so there is nothing to sign up for."
+    },
+    {
+      "question": "What is the fastest order to reach 100%?",
+      "answer": "IGN's guide does not publish a mandated order, and the game lets you clear free-roam categories whenever you like. A common approach is to finish story missions first so every area is open, then sweep the map by collectible type."
+    },
+    {
+      "question": "Can Rockstar change what counts toward 100%?",
+      "answer": "Post-launch patch notes may adjust how categories are counted. Check Rockstar's Newswire after each title update, and re-check any page here that names a specific count."
+    },
+    {
+      "question": "How do I restore a checklist on another device?",
+      "answer": "Export your progress as a JSON file from the device you played on, then use the restore option on the new device to load the same file. Your checkmarks and completion counts come back exactly as they were."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "GTA 6 100% Completion Checklist & Requirements",
+        "description": "Every GTA 6 100% completion requirement, tracked on the Gta6 interactive map and checklist.",
+        "author": {
+          "@type": "Organization",
+          "name": "Gta6"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Gta6"
+        },
+        "url": "https://gta-6.online/100-completion/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does 100% completion include multiplayer or online content?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The completion list covers the single-player story of Jason and Lucia in Leonida: missions, collectibles and open-world categories. GTA Online progress and GTA+ membership perks are separate."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to keep my checklist progress?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Progress saves in your own browser, and the export button writes it to a JSON file you keep. Nothing is uploaded."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

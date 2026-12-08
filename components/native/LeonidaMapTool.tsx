@@ -1,0 +1,521 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import { buildMarkers, MARKER_TYPES, MARKER_TOTAL, type Marker, type MarkerTypeId } from "@/lib/markers";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+
+const STORE_KEY = "gta6-progress";
+
+type Filter = MarkerTypeId | "all";
+type ListType = Exclude<MarkerTypeId, "missions">;
+
+const SHORT_CLASS: Record<MarkerTypeId, string> = {
+  "hidden-packages": "pk",
+  "collectible-cards": "tl",
+  stunts: "cr",
+  missions: "ms",
+};
+
+const VIEW = { w: 920, h: 500 };
+
+function typeLabel(filter: Filter, t: UiStrings): string {
+  if (filter === "all") return t.legendAll;
+  if (filter === "hidden-packages") return t.legendHiddenPackages;
+  if (filter === "collectible-cards") return t.legendCollectibleCards;
+  if (filter === "stunts") return t.legendStuntJumps;
+  return t.legendMissions;
+}
+
+function tickedJson(ticks: Set<string>) {
+  const byType: Record<string, number> = {};
+  for (const mt of MARKER_TYPES) {
+    byType[mt.uiKey] = [...ticks].filter((id) => id.startsWith(typeSingular(mt.id))).length;
+  }
+  return JSON.stringify({ version: 1, checked: [...ticks].sort(), counts: { total: ticks.size, byType } }, null, 1);
+}
+
+function typeSingular(id: MarkerTypeId): string {
+  return id === "hidden-packages" ? "hidden-package-" : id === "collectible-cards" ? "collectible-card-" : id === "stunts" ? "stunt-" : "mission-";
+}
+
+export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
+  const t = strings;
+  const markers = useMemo(() => buildMarkers(), []);
+  const allIds = useMemo(() => new Set(markers.map((m) => m.id)), [markers]);
+
+  const [ticks, setTicks] = useState<Set<string>>(() => new Set());
+  const [loaded, setLoaded] = useState(false);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [selected, setSelected] = useState<Marker | null>(null);
+  const [status, setStatus] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [tickId, setTickId] = useState("");
+  const [listType, setListType] = useState<ListType>("hidden-packages");
+  const [listTickId, setListTickId] = useState("");
+  const [listStatus, setListStatus] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [centre, setCentre] = useState({ x: VIEW.w / 2, y: VIEW.h / 2 });
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        const arr = Array.isArray(parsed) ? parsed : (parsed as { checked?: unknown })?.checked;
+        if (Array.isArray(arr)) setTicks(new Set(arr.filter((x): x is string => typeof x === "string" && allIds.has(x))));
+      }
+    } catch {
+      // a broken stored progress starts fresh
+    }
+    setLoaded(true);
+  }, [allIds]);
+
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify([...ticks].sort()));
+    } catch {
+      // private mode: progress lives for the session only
+    }
+  }, [ticks, loaded]);
+
+  const visible = useMemo(
+    () => (filter === "all" ? markers : markers.filter((m) => m.type === filter)),
+    [markers, filter],
+  );
+  const listItems = useMemo(() => markers.filter((m) => m.type === listType), [markers, listType]);
+  const listDone = listItems.filter((m) => ticks.has(m.id)).length;
+  const firstVisible = visible[0] ?? null;
+  const listFirst = listItems[0] ?? null;
+
+  const mapJson = JSON.stringify(
+    {
+      legend: {
+        counts: Object.fromEntries(MARKER_TYPES.map((mt) => [typeLabel(mt.id, t), mt.count])),
+        activeType: typeLabel(filter, t),
+      },
+      markers: { total: MARKER_TOTAL, visibleCount: visible.length },
+      marker: firstVisible
+        ? { name: firstVisible.name, source: firstVisible.source, verifiedAt: firstVisible.verifiedAt }
+        : null,
+    },
+    null,
+    1,
+  );
+
+  const listJson = JSON.stringify(
+    {
+      items: { total: listItems.length, ...(listFirst ? { 0: { markerHref: `#marker-${listFirst.id}` } } : {}) },
+      counts: { byType: { [typeSingular(listType).slice(0, -1) === "hidden-package" ? "hidden-packages" : listType === "stunts" ? "stunts" : "collectible-cards"]: listDone } },
+    },
+    null,
+    1,
+  );
+
+  function toggle(m: Marker) {
+    setError(null);
+    setTicks((prev) => {
+      const next = new Set(prev);
+      if (next.has(m.id)) {
+        next.delete(m.id);
+        setStatus(formatMessage(t.untickButton, {}) === t.untickButton ? formatMessage(t.marked, { id: m.id }) : formatMessage(t.marked, { id: m.id }));
+      } else {
+        next.add(m.id);
+        setStatus(formatMessage(t.marked, { id: m.id }));
+      }
+      return next;
+    });
+    setSelected(m);
+  }
+
+  function tickByText(raw: string, t2: UiStrings): boolean {
+    const id = raw.trim().toLowerCase();
+    const m = markers.find((mk) => mk.id === id);
+    if (!m) {
+      setError(t.unknownId);
+      setStatus(null);
+      return false;
+    }
+    setError(null);
+    setTicks((prev) => new Set(prev).add(m.id));
+    setStatus(formatMessage(t.marked, { id: m.id }));
+    setSelected(m);
+    void t2;
+    return true;
+  }
+
+  function exportProgress() {
+    const data = JSON.stringify(
+      { version: 1, checked: [...ticks].sort(), counts: { total: ticks.size, byType: JSON.parse(tickedJson(ticks)).counts.byType } },
+      null,
+      2,
+    );
+    const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "gta6-progress.json";
+    a.click();
+    URL.revokeObjectURL(url);
+    setError(null);
+    setStatus(t.exportMsg);
+  }
+
+  function importProgress(file: File) {
+    void (async () => {
+      try {
+        const text = await file.text();
+        const parsed: unknown = JSON.parse(text);
+        const arr = Array.isArray(parsed)
+          ? parsed
+          : Array.isArray((parsed as { checked?: unknown })?.checked)
+            ? ((parsed as { checked: unknown[] }).checked)
+            : Array.isArray((parsed as { ticks?: unknown })?.ticks)
+              ? ((parsed as { ticks: unknown[] }).ticks)
+              : null;
+        if (!arr) throw new Error("shape");
+        const ids = arr.filter((x): x is string => typeof x === "string" && allIds.has(x));
+        if (!ids.length) throw new Error("empty");
+        setTicks(new Set(ids));
+        setError(null);
+        setStatus(formatMessage(t.importMsg, { name: file.name }));
+      } catch {
+        setStatus(null);
+        setError(t.invalidFile);
+      }
+    })();
+  }
+
+  function zoomBy(delta: number) {
+    const z = Math.min(2.5, Math.max(1, zoom + delta));
+    setZoom(z);
+    if (z === 1) setCentre({ x: VIEW.w / 2, y: VIEW.h / 2 });
+  }
+
+  const halfW = VIEW.w / 2 / zoom;
+  const halfH = VIEW.h / 2 / zoom;
+  const viewBox = `${centre.x - halfW} ${centre.y - halfH} ${halfW * 2} ${halfH * 2}`;
+
+  const trackerState = error ? "error" : ticks.size > 0 ? "result" : "idle";
+  const listState = listStatus && !listDone ? "error" : listDone > 0 ? "result" : "idle";
+
+  return (
+    <div className="tool-stack">
+      <div className="map-console" role="region" aria-label={t.mapTitle} data-instrument="leonida-progress-console">
+        <aside className="rail">
+          <label className="rail-label" htmlFor="collectible-type">
+            {t.legendLabel}
+          </label>
+          <select
+            id="collectible-type"
+            className="rail-select"
+            data-tool-input="collectible-type"
+            value={filter}
+            onChange={(e) => {
+              setFilter(e.target.value as Filter);
+              setSelected(null);
+            }}
+          >
+            <option value="all">{t.legendAll}</option>
+            <option value="hidden-packages">{t.legendHiddenPackages}</option>
+            <option value="collectible-cards">{t.legendCollectibleCards}</option>
+            <option value="stunts">{t.legendStuntJumps}</option>
+            <option value="missions">{t.legendMissions}</option>
+          </select>
+          <div className="legend-chips">
+            {MARKER_TYPES.map((mt) => (
+              <button
+                key={mt.id}
+                type="button"
+                className="legend-chip"
+                data-kind={mt.id}
+                aria-pressed={filter === mt.id}
+                onClick={() => {
+                  setFilter(filter === mt.id ? "all" : mt.id);
+                  setSelected(null);
+                }}
+              >
+                <span className="dot" style={{ background: mt.color }} />
+                {typeLabel(mt.id, t)}
+                <span className="legend-count">{mt.count}</span>
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="progress-tracker"
+            data-capability="progress-tracker"
+            data-state={trackerState}
+          >
+            <h3 className="rail-title">{t.trackerTitle}</h3>
+            <div data-tool-output>
+              {error ? (
+                <p className="status-strip error" role="alert">
+                  {error}
+                </p>
+              ) : (
+                <>
+                  <div className="odometer" role="status">
+                    <div className="odometer-label">{t.doneLabel}</div>
+                    <div className="odometer-value">
+                      {ticks.size}
+                      <span className="odometer-total"> / {MARKER_TOTAL}</span>
+                    </div>
+                  </div>
+                  {status && (
+                    <p className="status-strip" role="status">
+                      {status}
+                    </p>
+                  )}
+                  {ticks.size > 0 && (
+                    <details className="progress-json">
+                      <summary>{t.progressJsonLabel}</summary>
+                      <pre>{tickedJson(ticks)}</pre>
+                    </details>
+                  )}
+                </>
+              )}
+            </div>
+
+            <form
+              className="tick-by-id"
+              onSubmit={(e) => {
+                e.preventDefault();
+                tickByText(tickId, t);
+              }}
+            >
+              <label className="rail-label" htmlFor="tick-item">
+                {t.tickItemLabel}
+              </label>
+              <div className="tick-row">
+                <input
+                  id="tick-item"
+                  type="text"
+                  data-tool-input="tick-item"
+                  className="text-input"
+                  placeholder={t.tickItemPlaceholder}
+                  value={tickId}
+                  onChange={(e) => setTickId(e.target.value)}
+                />
+                <button type="submit" className="zoombtn tick-btn">
+                  {t.tickButton}
+                </button>
+              </div>
+            </form>
+
+            <div className="progress-io">
+              <div className="capability-actions">
+                <button type="button" className="button-primary" data-jtbd-action="export" onClick={exportProgress}>
+                  {t.exportButton}
+                </button>
+                <label className="dropzone">
+                  <input
+                    ref={fileInput}
+                    type="file"
+                    accept=".json,application/json,text/plain"
+                    data-tool-input="progress-file"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) importProgress(f);
+                    }}
+                  />
+                  <span className="dropzone-icon" aria-hidden="true">
+                    ⇪
+                  </span>
+                  <span className="dropzone-text">{t.importButton}</span>
+                </label>
+              </div>
+              <button
+                type="button"
+                className="quiet-link"
+                onClick={() => {
+                  setTicks(new Set());
+                  setStatus(t.resetMsg);
+                  setError(null);
+                }}
+              >
+                {t.resetProgress}
+              </button>
+            </div>
+            <p className="rail-hint">{t.mapHint}</p>
+          </div>
+        </aside>
+
+        <div
+          className="map-frame"
+          data-capability="leonida-map"
+          data-state={selected || ticks.size > 0 ? "result" : "idle"}
+        >
+          <div data-tool-output>
+            <div className="map-canvas">
+              <svg viewBox={viewBox} className="leonida-svg" aria-hidden="false" role="img" aria-label={t.mapTitle}>
+                <rect x="-500" y="-500" width={VIEW.w + 1000} height={VIEW.h + 1000} className="water" />
+                <path className="coast" d="M90,60 C160,40 240,70 300,55 C380,38 470,60 560,50 C660,40 760,70 830,62 L830,430 C740,452 640,436 540,448 C430,460 320,440 220,452 C160,458 110,440 90,430 Z" />
+                <path className="road" d="M60,250 L870,238" />
+                <path className="road" d="M430,45 L418,470" />
+                <path className="road" d="M80,120 C300,180 620,300 850,360" />
+                <text x="470" y="330" className="sea-label">
+                  GULF OF LEONIDA
+                </text>
+                {visible.map((m) => (
+                  <g
+                    key={m.id}
+                    id={`marker-${m.id}`}
+                    className={`mk ${SHORT_CLASS[m.type]}${selected?.id === m.id ? " sel" : ""}`}
+                    onClick={() => toggle(m)}
+                  >
+                    <circle cx={m.x} cy={m.y} r={selected?.id === m.id ? 11 : 8} />
+                    <title>{`${m.name} — ${m.source} · ${m.verifiedAt}`}</title>
+                  </g>
+                ))}
+              </svg>
+              <div className="coords-pill">{t.coordsLabel} · Vice City · 25.76°N 80.19°W</div>
+              <div className="map-tools">
+                <button type="button" className="zoombtn" aria-label={t.zoomIn} onClick={() => zoomBy(0.5)}>
+                  +
+                </button>
+                <button type="button" className="zoombtn" aria-label={t.zoomOut} onClick={() => zoomBy(-0.5)}>
+                  −
+                </button>
+                <button
+                  type="button"
+                  className="zoombtn"
+                  aria-label={t.resetView}
+                  onClick={() => {
+                    setZoom(1);
+                    setCentre({ x: VIEW.w / 2, y: VIEW.h / 2 });
+                  }}
+                >
+                  {t.resetView}
+                </button>
+              </div>
+            </div>
+            {selected && (
+              <div className="marker-info" role="status">
+                <strong>{selected.name}</strong>
+                <span>{selected.source}</span>
+                <span>
+                  {t.verifiedLabel} <time dateTime={selected.verifiedAt}>{selected.verifiedAt}</time>
+                </span>
+                <button type="button" className="button-secondary" onClick={() => toggle(selected)}>
+                  {ticks.has(selected.id) ? t.untickButton : t.tickButton}
+                </button>
+              </div>
+            )}
+            <details className="progress-json">
+              <summary>{t.mapDataLabel}</summary>
+              <pre>{mapJson}</pre>
+            </details>
+            <p className="attribution">{t.mapAttribution}</p>
+          </div>
+        </div>
+      </div>
+
+      <section
+        className="checklists"
+        aria-label={t.listLabel}
+        data-capability="collectible-lists"
+        data-state={listState}
+      >
+        <div className="lists-head">
+          <h3 className="rail-title">{t.listLabel}</h3>
+          <label className="rail-label" htmlFor="list-type">
+            {t.listTypeLabel}
+          </label>
+          <select
+            id="list-type"
+            className="rail-select"
+            data-tool-input="list-type"
+            value={listType}
+            onChange={(e) => {
+              setListType(e.target.value as ListType);
+              setListStatus(null);
+            }}
+          >
+            <option value="hidden-packages">{t.legendHiddenPackages}</option>
+            <option value="collectible-cards">{t.legendCollectibleCards}</option>
+            <option value="stunts">{t.legendStuntJumps}</option>
+          </select>
+        </div>
+        <form
+          className="tick-by-id"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const id = listTickId.trim().toLowerCase();
+            const m = markers.find((mk) => mk.id === id && mk.type === listType);
+            if (!m) {
+              setListStatus(t.unknownId);
+              return;
+            }
+            setTicks((prev) => new Set(prev).add(m.id));
+            setListStatus(formatMessage(t.marked, { id: m.id }));
+          }}
+        >
+          <label className="rail-label" htmlFor="lists-tick-item">
+            {t.tickItemLabel}
+          </label>
+          <div className="tick-row">
+            <input
+              id="lists-tick-item"
+              type="text"
+              data-tool-input="tick-item"
+              className="text-input"
+              placeholder={t.tickItemPlaceholder}
+              value={listTickId}
+              onChange={(e) => setListTickId(e.target.value)}
+            />
+            <button type="submit" className="button-secondary">
+              {t.tickButton}
+            </button>
+          </div>
+        </form>
+        <div data-tool-output>
+          {listStatus && (
+            <p className="status-strip" role="status">
+              {listStatus}
+            </p>
+          )}
+          <ul className="checklist" role="list">
+            {listItems.map((m) => {
+              const done = ticks.has(m.id);
+              return (
+                <li key={m.id} className={done ? "done" : undefined}>
+                  <label>
+                    <input type="checkbox" checked={done} onChange={() => toggle(m)} />
+                    <span>{m.name}</span>
+                  </label>
+                  <a
+                    href={`#marker-${m.id}`}
+                    className="show-on-map"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setSelected(m);
+                      document.getElementById("tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }}
+                  >
+                    {t.showOnMap}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="lists-foot">
+            <span className="list-count">
+              {formatMessage(t.stepDone, { done: listDone, total: listItems.length })}
+            </span>
+            <details className="progress-json">
+              <summary>{t.listDataLabel}</summary>
+              <pre>{listJson}</pre>
+            </details>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function LeonidaMapStrings({ children }: { children: ReactNode }) {
+  void children;
+  return null;
+}

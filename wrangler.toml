@@ -50,20 +50,12 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj-f1873941-b5c-gta6"
 
 # The site's own D1 store (sign-in sessions, Pro sync profiles, subscription
-# state, the contact inbox, the event log, applied webhook ids). NOT BOUND
-# YET: the owner's Cloudflare account is at its D1 database limit (10 of 10
-# held by the owner's other sites), so `npx wrangler d1 create` fails until a
-# slot is freed or the plan is upgraded. Until then this environment deploys
-# without the binding and the API routes answer their honest not-configured
-# states, which the pages show as human notices. To restore, create the
-# database, uncomment the block below with the real id, and apply migrations:
-#   npx wrangler d1 create gta6-preview
-#   npx wrangler d1 migrations apply DB --env preview --remote
-# [[env.preview.d1_databases]]
-# binding = "DB"
-# database_name = "gta6-preview"
-# database_id = "<uuid from wrangler d1 create>"
-# migrations_dir = "migrations"
+# state, the contact inbox, the event log, applied webhook ids).
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "gta6-preview"
+database_id = "42fcf6a7-34f3-4ddd-8914-cb073bcfc0cb"
+migrations_dir = "migrations"
 
 [env.production]
 name = "shipsite-site-prj-f1873941-b5c-gta6"
@@ -90,12 +82,9 @@ SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj-f1873941-b5c-gta6"
 
 # Production's own database, separate from the preview's, so QA's test rows
-# never reach visitor data. Blocked by the same account D1 limit as the
-# preview's; restore the same way once a slot is free:
-#   npx wrangler d1 create gta6-production
-#   npx wrangler d1 migrations apply DB --env production --remote
-# [[env.production.d1_databases]]
-# binding = "DB"
-# database_name = "gta6-production"
-# database_id = "<uuid from wrangler d1 create>"
-# migrations_dir = "migrations"
+# never reach visitor data.
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "gta6-production"
+database_id = "03ef8dec-1293-48bb-b52c-fa12ec9fc7ba"
+migrations_dir = "migrations"

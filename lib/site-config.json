@@ -1,26 +1,19 @@
 {
-  "title": "GTA 6 Interactive Map & Checklists — No Sign-Up",
-  "description": "Free GTA 6 interactive map and checklists for Leonida. Track collectibles and missions in your browser — progress saves on your device, no account needed. Every marker sourced and dated.",
+  "title": "GTA 6 Interactive Map & Collectible Checklist — Gta6",
+  "description": "Free unofficial GTA 6 interactive map of Leonida. Filter by collectible type, check off what you've found, and track 100% completion — no sign-up needed.",
   "brandName": "Gta6",
-  "domain": "gta6.shipsite-preview.dev",
+  "domain": "gta-6.online",
   "language": "en",
-  "brandLogo": "/brand/logo.svg",
-  "ogImage": "/images/leonida-dusk-hero.png",
-  "contactEmail": null,
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-  ],
   "locales": [],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "GTA 6 Interactive Map & Checklists — No Sign-Up — Gta6",
-      "description": "The GTA6 interactive map of Leonida with collectible checklists you tick off. Progress saves in your browser — no sign-up, no account, works on your phone.",
+      "title": "GTA 6 Interactive Map & Collectible Checklist | Gta6",
+      "description": "Use the free GTA 6 interactive map to find every collectible in Leonida and Vice City. Tick items off, keep progress in your browser, no account needed.",
       "index": true,
       "canonical": "/",
-      "navLabel": "Interactive Map",
+      "navLabel": "Map",
       "role": "home",
       "routeArchetype": "home_tool",
       "indexPolicy": "index",
@@ -28,7 +21,7 @@
       "compositionIdOrTemplateFamily": "route:/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "1ef89f45294789c5c289844d351bfea10adfcf228d6e19862b6397457a9804d2",
+      "designIrHash": "def920d33967b20571104bbf6101ef56106669abc8d5aa4653ff891cf1b0cd25",
       "requiredStates": [
         "empty",
         "selected_or_uploaded",
@@ -46,16 +39,212 @@
         "download",
         "replace_or_reset"
       ],
-      "copyContractRef": "copy:144a63b4780c8ec019468fb27c1bb1c80093f3801a3dd9f69c23c5b5c74b9148",
+      "copyContractRef": "copy:4bec77e8d7c5f3aa910e7f060c67b98fcbd460e07eefa7dfcc249a9e30a4c56f",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/missions/",
+      "contentKey": "missions",
+      "title": "GTA 6 Missions — Mission List & Walkthroughs | Gta6",
+      "description": "Every GTA 6 mission walkthrough on Gta6 with a checklist you tick as you play. Landing Bad, Cash and Carry, Alligator Alley — free, no sign-up, progress saved on your device.",
+      "index": true,
+      "canonical": "/missions/",
+      "navLabel": "Missions",
+      "role": "directory",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/missions/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d985136d4e15751857ac9998305a7cc2f79833ff5b5617a748b62ba8231dfafd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:853413c64111632a42c7d297e7cb856878c7add1c2876eb7e6b13663c62839ad",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/missions/landing-bad/",
+      "contentKey": "mission-landing-bad",
+      "title": "GTA 6 Landing Bad Walkthrough & Checklist | Gta6",
+      "description": "Landing Bad mission page for GTA 6: a checklist that shares your saved map progress, with the walkthrough being verified against the released game.",
+      "index": true,
+      "canonical": "/missions/landing-bad/",
+      "navLabel": "Landing Bad",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/missions/landing-bad/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9ed5eb5552c567362b239a3ef35a6299254843843a3e6f3e2eb36bd3cbfd5f77",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:e36882fcacee33597c51f79fa35b928685c533861c3c353647a23ae7a0a21e0b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/missions/cash-and-carry/",
+      "contentKey": "mission-cash-and-carry",
+      "title": "GTA 6 Cash and Carry Walkthrough & Checklist | Gta6",
+      "description": "Cash and Carry mission page for GTA 6: a checklist that shares your saved map progress, with the walkthrough being verified against the released game.",
+      "index": true,
+      "canonical": "/missions/cash-and-carry/",
+      "navLabel": "Cash and Carry",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/missions/cash-and-carry/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a27ac8b16dc6db7adcb79a415cad7d3eb0305c02bc8047a7d2eea8c17fae2a8b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:033372df0d7654055ba8ba2d36353f1bdf843bbc1e3ad0f2ff18c9ef423ae963",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/missions/alligator-alley/",
+      "contentKey": "mission-alligator-alley",
+      "title": "GTA 6 Alligator Alley Walkthrough & Checklist | Gta6",
+      "description": "Track GTA 6's Alligator Alley mission with a checklist tied to the Leonida map. See what is confirmed, tick off objectives, and save your progress locally.",
+      "index": true,
+      "canonical": "/missions/alligator-alley/",
+      "navLabel": "Alligator Alley",
+      "role": "detail",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/missions/alligator-alley/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "0ef13be0f75b683704d126ce5b37e1d3d30ad4657d4b0f85e7fb24647ab54a18",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:15393569561fef91dda39b943dd8d49a1f26c57123b20f3e1ea06b9b306148f6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/cheat-codes/",
+      "contentKey": "cheat-codes",
+      "title": "GTA 6 Cheat Codes – Full List & Status | Gta6",
+      "description": "Have GTA 6 cheat codes been confirmed? The honest status of every cheat type, and how to treat any code list that circulates before Rockstar publishes one.",
+      "index": true,
+      "canonical": "/cheat-codes/",
+      "navLabel": "Cheat Codes",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cheat-codes/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "58a02a123753cbe90cbce8f53980f26a3db998413079bdb1428e753e5df0eb63",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b1f2c3bfa54c869a338680306afeb24e4b8d917740416dff892fc7e21d2d2230",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/beginners-guide/",
+      "contentKey": "beginners-guide",
+      "title": "GTA 6 Beginner's Guide — Tips & Tricks | Gta6",
+      "description": "New to GTA 6? This beginner's guide covers settings, money, early missions and collectibles, plus how the free Gta6 map and checklist track every step for you.",
+      "index": true,
+      "canonical": "/beginners-guide/",
+      "navLabel": "Beginner's Guide",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/beginners-guide/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "459098ce35c85ee805f62e6d8265d7bf6c99a34f9f48c4ff253878573682a93f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f136a0476fb8fdfc26d25f86791439998279336bcbb14e2f8547cf17dd2921fc",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/100-completion/",
+      "contentKey": "completion-100",
+      "title": "GTA 6 100% Completion Checklist & Requirements | Gta6",
+      "description": "Every GTA 6 100% completion requirement in one checklist: missions, collectibles, stunts, illegal operations, businesses and vehicles — tracked on the Gta6 map.",
+      "index": true,
+      "canonical": "/100-completion/",
+      "navLabel": "100% Completion",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/100-completion/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ceb23f17fdbabd5ae269a042e3298e952ade3625778fb7243ac31e48f8606f20",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8343fade73c4d0100b328e6016483a08c507874b1b69072418dcaf91b47cc035",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Gta6 Pricing — Free Map & Checklists, Pro Sync",
-      "description": "The map and checklists are free, forever, with progress saved in your browser. Pro adds cloud sync across 10 devices and removes ads, from $2.50 a month billed yearly.",
+      "title": "Gta6 Pro Pricing — Cloud Sync & Ad-Free | Gta6",
+      "description": "Gta6 Pro keeps your map and checklist progress in sync across your devices and removes ads, at $2.99 a month or $29.99 a year. Cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -66,7 +255,7 @@
       "compositionIdOrTemplateFamily": "route:/pricing/",
       "coverageMode": "direct_screen",
       "representativeScreenId": null,
-      "designIrHash": "584f64c98656d61251badbad927ef53a67fa78acb107a61b0040fb4a3cb0ad42",
+      "designIrHash": "01bf59995f01b7c5d928dc32493b7aa347150d20358458f5ba577add59b0c7e6",
       "requiredStates": [
         "plans_ready",
         "checkout_unavailable_or_removed"
@@ -75,16 +264,16 @@
         "inspect_plan_limits",
         "select_plan_or_contact"
       ],
-      "copyContractRef": "copy:653f8616785af2b86bcab8261b87aa1d52f70db487d038ad23afce02e1b7c820",
+      "copyContractRef": "copy:b1b007fa8cce02e2676d39790ea275eef8e31d3be82376f7c4bca24f92a290dc",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/contact/",
       "contentKey": "contact",
-      "title": "Contact Gta6 — Report a Map Error",
-      "description": "Found a wrong or missing marker, lost your checklist progress, or have a billing question? Write through the form on this page.",
+      "title": "Contact Gta6",
+      "description": "Write to the people behind the Gta6 map and checklists. Report a wrong marker, a missing collectible, a billing question or a privacy request, and see what to include.",
       "index": true,
       "canonical": "/contact/",
       "navLabel": "Contact",
@@ -95,7 +284,7 @@
       "compositionIdOrTemplateFamily": "route:/contact/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "fddd9494e3c667ef90b4f92ba429578b384856ea55b5e6996f48c2754d9ef141",
+      "designIrHash": "ae0f8bc0b57c3b0c22522dd8ca1deb343f46b33ee35e08d5ab5fb7e285400e91",
       "requiredStates": [
         "ready"
       ],
@@ -103,128 +292,16 @@
         "navigate_context",
         "follow_contextual_cta"
       ],
-      "copyContractRef": "copy:be438401536adb131dbec420af39d14255dacb66b3f3cc999121b8372a2bcbb0",
+      "copyContractRef": "copy:498f3e43063b692cf5dc98f3f9e44e9830f1d2ac2e72adcd76a5127abcdb5360",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/missions/",
-      "contentKey": "missions",
-      "title": "GTA 6 Missions List — Step-by-Step Walkthroughs — Gta6",
-      "description": "GTA 6 story missions confirmed so far — Landing Bad, Cash & Carry and Alligator Alley — each with a step-by-step walkthrough and its source and check date.",
-      "index": true,
-      "canonical": "/missions/",
-      "navLabel": "Missions",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/missions/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
-    },
-    {
-      "path": "/missions/landing-bad/",
-      "contentKey": "mission-landing-bad",
-      "title": "GTA 6 Landing Bad Walkthrough — How to Start and Finish It — Gta6",
-      "description": "Step-by-step GTA 6 walkthrough for the Landing Bad mission: getting to the Keys airstrip start, playing the objectives, and what to do when you're stuck. Source and verification date included.",
-      "index": false,
-      "canonical": "/missions/landing-bad/",
-      "navLabel": "Landing Bad walkthrough",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/missions/landing-bad/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
-    },
-    {
-      "path": "/missions/cash-and-carry/",
-      "contentKey": "mission-cash-and-carry",
-      "title": "GTA 6 Cash & Carry Walkthrough — How to Start and Finish It — Gta6",
-      "description": "Step-by-step GTA 6 walkthrough for the Cash & Carry mission: the Vice City retail-strip start, the objectives in order, and what to do when the job goes loud. Source and verification date included.",
-      "index": false,
-      "canonical": "/missions/cash-and-carry/",
-      "navLabel": "Cash & Carry walkthrough",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/missions/cash-and-carry/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
-    },
-    {
-      "path": "/missions/alligator-alley/",
-      "contentKey": "mission-alligator-alley",
-      "title": "GTA 6 Alligator Alley Walkthrough — How to Start and Finish It — Gta6",
-      "description": "Step-by-step GTA 6 walkthrough for the Alligator Alley mission: the Grassrivers causeway start, reading the wetland track, and getting unstuck when the swamp wins. Source and verification date included.",
-      "index": false,
-      "canonical": "/missions/alligator-alley/",
-      "navLabel": "Alligator Alley walkthrough",
-      "role": "guide",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/missions/alligator-alley/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": null,
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-11-29"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/privacy/",
       "contentKey": "privacy",
-      "title": "Privacy Policy — Gta6",
-      "description": "Gta6 saves your checklist progress in your browser only. No account is required, no tracking profiles are built. What Pro sync stores is explained here.",
+      "title": "Privacy Policy | Gta6",
+      "description": "How Gta6 handles your data: checklist progress stays in your browser, what the contact form keeps, and what the Pro plan syncs across your devices.",
       "index": true,
       "canonical": "/privacy/",
       "navLabel": "Privacy",
@@ -235,7 +312,7 @@
       "compositionIdOrTemplateFamily": "route:/privacy/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "3499576d203f5898c8d662539aa871b79c91de167f0efa97ba2a5a812ea8b183",
+      "designIrHash": "4caf3402fe9d2fc5ba0354511fe31fa12c6a6bcd0c57b3209d891c1419722445",
       "requiredStates": [
         "ready"
       ],
@@ -243,16 +320,16 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:a704cc6bce4ad338594e5afd78769753c22b02568de9b83c0f7256979457444c",
+      "copyContractRef": "copy:9a85cc788acb17a1ec1b520e6f214e50227e1e3dcd8131a5c6dea0531b266ffe",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
+      "lastModified": "2026-12-08"
     },
     {
       "path": "/terms/",
       "contentKey": "terms",
-      "title": "Terms of Service — Gta6",
-      "description": "Gta6 is an unofficial fan site, not affiliated with Rockstar Games. Terms of use for the map, checklists and Pro subscriptions.",
+      "title": "Terms of Use | Gta6",
+      "description": "The rules for using Gta6: what the site is, who owns the game content it describes, what Pro subscribers buy, and the limits of the site's liability.",
       "index": true,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -263,7 +340,7 @@
       "compositionIdOrTemplateFamily": "route:/terms/",
       "coverageMode": "inherited_template",
       "representativeScreenId": null,
-      "designIrHash": "629bb8242b6c34be6e948abb8ed3aa4a5fe8264fb3b48f401a190c97cf62eddf",
+      "designIrHash": "626aba85b94fb8dc19b408d02f54ef62e7c79da8c5cf12aaa7669c5a67880975",
       "requiredStates": [
         "ready"
       ],
@@ -271,198 +348,116 @@
         "navigate_document",
         "return_to_product"
       ],
-      "copyContractRef": "copy:47610918dc8e77cbe3a1ecbc6b9e823d67fc20ef81caacdcd6e98dce86fa18d9",
+      "copyContractRef": "copy:8a74f6a71f4643a5c9aa739cd7fd690be0d5dc223f7ad1371a6dc50eb86ed5f0",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-11-28"
-    },
-    {
-      "path": "/cheat-codes/",
-      "contentKey": "cheat-codes",
-      "role": "tool_variant",
-      "title": "GTA 6 Cheat Codes — Confirmed List & How to Enter Them",
-      "description": "Every GTA 6 cheat code confirmed working at launch, how to enter cheats on PS5, Xbox and PC, and what cheats cost your saves, missions and trophies — tracked.",
-      "index": true,
-      "navLabel": "Cheat Codes",
-      "lastModified": "2026-11-30",
-      "canonical": "/cheat-codes/"
-    },
-    {
-      "path": "/100-completion/",
-      "contentKey": "100-completion",
-      "role": "guide",
-      "title": "GTA 6 100% Completion Guide — Track Yours Free",
-      "description": "What 100% completion takes in GTA 6 and how to track it free: no sign-up, progress saved in your browser. Check off missions and collectibles on our Leonida map.",
-      "index": true,
-      "navLabel": "100% Completion",
-      "lastModified": "2026-12-01",
-      "canonical": "/100-completion/"
-    },
-    {
-      "path": "/beginners-guide/",
-      "contentKey": "beginners-guide",
-      "role": "guide",
-      "title": "GTA 6 Beginners Guide — First Steps, Map & Money Basics",
-      "description": "New to GTA 6? Learn the first steps in the story, getting around Leonida, early collectibles, money basics and cheat codes — then track progress free, no sign-up.",
-      "index": true,
-      "navLabel": "Beginner's Guide",
-      "lastModified": "2026-12-07",
-      "canonical": "/beginners-guide/"
+      "lastModified": "2026-12-08"
     }
   ],
   "nav": [
     {
-      "label": "Interactive Map",
+      "label": "Map",
       "href": "/"
-    },
-    {
-      "label": "Cheat Codes",
-      "href": "/cheat-codes/"
-    },
-    {
-      "label": "100% Completion",
-      "href": "/100-completion/"
-    },
-    {
-      "label": "Beginner's Guide",
-      "href": "/beginners-guide/"
     },
     {
       "label": "Pricing",
       "href": "/pricing/"
     }
   ],
-  "navGroups": [],
-  "navMore": [],
-  "footerGroups": [
+  "navGroups": [
     {
-      "title": "Tool",
-      "links": [
+      "label": "Guides",
+      "items": [
         {
-          "label": "Interactive Map",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Mission guides",
-          "href": "/missions/"
-        },
-        {
-          "label": "Cheat Codes",
-          "href": "/cheat-codes/"
-        },
-        {
-          "label": "100% Completion",
-          "href": "/100-completion/"
-        },
-        {
-          "label": "Beginner's Guide",
+          "label": "Guides",
           "href": "/beginners-guide/"
-        }
-      ]
-    },
-    {
-      "title": "Help & legal",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
         },
         {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
+          "label": "Missions",
+          "href": "/missions/"
         }
       ]
     }
   ],
-  "footerNote": "Gta6 is an independent fan site, not affiliated with or endorsed by Rockstar Games. Your checklist progress is saved in your own browser.",
+  "navMore": [],
   "design": {
-    "background": "#1b1410",
-    "surface": "#261c14",
-    "text": "#f6ece0",
-    "accent": "#ff7a2e",
+    "background": "#15222b",
+    "surface": "#1e3039",
+    "text": "#f6efe4",
+    "accent": "#ff6b9d",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "poster headline and bounded tool card share the first screen",
-    "navigationModel": "slim header, mark left, three grouped links right (Interacti",
-    "heroComposition": "Bebas Neue display headline and one lede on the left, the li",
-    "radiusFamily": "one 14px family for cards and the tool card; inner controls",
-    "buttonGeometry": "filled rounded rectangles, 48px minimum height, exactly one",
-    "surfaceTreatment": "cards sit as flat fills one tone step off the warm dark grou",
-    "backgroundTexture": "none — flat warm asphalt ground; the only texture is the cod",
-    "dataDisplay": "checklist rows with pin-check boxes and a live count per lis",
-    "iconLanguage": "one motif only: the pin-check (a map pin whose hollow is a c",
+    "layoutArchetype": "Tool console pages: a full-width map/console surface with a",
+    "navigationModel": "Slim header: brand mark left, grouped links (Missions, Guide",
+    "heroComposition": "A slim dusk photo band carrying one headline line and one se",
+    "radiusFamily": "One 12px family for cards and the console; inner controls su",
+    "buttonGeometry": "Filled rounded rectangles, 48px minimum height; exactly one",
+    "surfaceTreatment": "Cards and the console sit as flat fills one tone step off th",
+    "backgroundTexture": "None — flat dusk ground; the only texture is the map canvas",
+    "dataDisplay": "Legend chips with counts, tabular odometer figures, counted",
+    "iconLanguage": "Simple 2px-stroke line marks in the palette ink, drawn from",
     "sectionSequence": [
-      "tool-first-screen",
-      "intro-prose-with-artwork",
-      "tool-features-as-text-cards",
-      "progress-privacy-with-artwork",
+      "tool",
+      "intro",
+      "what-you-can-track",
+      "progress-privacy",
+      "start",
       "faq"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "a ticked pin-check box fills with accent in 150ms",
-      "marker popups fade-scale in 120ms",
-      "the completion count ticks up once per change"
+      "the odometer rolls to its new count over 300ms on each tick",
+      "a legend chip's markers fade in on the canvas when filtered",
+      "the marker popup springs open 150ms"
     ],
     "typeScale": 1.35,
-    "headingWeight": 400,
+    "headingWeight": 700,
     "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1200,
+    "contentMeasure": 78,
+    "maxWidth": 1240,
     "colors": {
-      "background": "#1b1410",
-      "surface": "#261c14",
-      "text": "#f6ece0",
-      "accent": "#ff7a2e",
-      "secondary": "#3fae96",
+      "background": "#15222b",
+      "surface": "#1e3039",
+      "text": "#f6efe4",
+      "accent": "#ff6b9d",
+      "secondary": "#3fb6a5",
       "gradient": {
         "angle": 150,
-        "from": "#362014",
-        "to": "#5f3319"
+        "from": "#312b39",
+        "to": "#5b384d"
       },
-      "font": "'Inter', sans-serif",
-      "headingFont": "'Bebas Neue', sans-serif"
+      "font": "'Atkinson Hyperlegible', sans-serif",
+      "headingFont": "'Barlow Condensed', sans-serif"
     },
     "variantDefaults": {
-      "hero": "Bebas Neue display headline left, one lede, no imagery behin",
-      "cards": "flat surface-tone blocks, headings at text size, no icon til",
-      "tool": "one bounded surface card; the map pane and checklist live in",
-      "button": "primary is the one accent-filled rounded box (48px, ink labe",
-      "input": "surface-raised box with a visible 1px edge at 3:1, 44px tall",
-      "select": "same family as inputs with appearance:none and a drawn caret",
-      "slider": "solid accent track with a 24px round ink-edged thumb and the",
-      "upload": "a bordered drop zone with a visible edge, an upload pin-chec"
+      "hero": "One condensed display headline line and one sentence over th",
+      "tool": "One bounded surface card holding the whole loop; the brighte",
+      "media": "Quiet rounded photographs dimmed one step into the ground wi",
+      "cards": "Flat tone-step blocks, headings at text size, no icon tiles",
+      "table": "Surface-filled rows separated by tone step, never hairline r"
     },
-    "aestheticDirection": "leonida dusk poster",
+    "aestheticDirection": "dusk cockpit — deep petrol ground, coral-pink instrument ink",
     "customDialect": {
       "space": {
         "related": 1,
         "group": 1,
-        "section": 1.1
+        "section": 1
       },
-      "headingTracking": "0.02em",
+      "headingTracking": "0.01em",
       "displayFloorBoost": 1.1,
       "textureOpacity": 0,
       "motion": {
-        "duration": 0.8,
-        "distance": 0.8,
+        "duration": 1,
+        "distance": 1,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Your ticks live in your browser, not our servers.",
-      "lede": "Pan across Leonida, filter by collectible type and tick items off — your progress saves in this browser, no account."
+      "headline": "Your progress stays in your browser.",
+      "lede": "Find every collectible in Leonida, tick it off as you play, and export your progress — free, no account."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -478,33 +473,37 @@
           "type": "row",
           "children": [
             {
-              "type": "group",
-              "span": 5,
+              "type": "hero",
+              "variant": "one-line headline and one sentence over the dusk photo band;",
+              "source": "intro",
+              "emphasis": "lead",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "aside",
+              "span": 3,
+              "sticky": true,
+              "collapse": "stack",
               "children": [
                 {
-                  "type": "hero",
-                  "variant": "poster headline in Anton, one lede line, one quiet privacy n",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "statusStrip",
-                  "variant": "one-line free-forever fact, quiet text",
-                  "source": "intro"
+                  "type": "tool",
+                  "variant": "legend rail mode: counted legend chips for each collectible",
+                  "capability": "leonida-map"
                 }
               ]
             },
             {
               "type": "group",
-              "span": 7,
+              "span": 9,
               "children": [
                 {
                   "type": "tool",
-                  "variant": "upper half of one bounded card: the pan/zoom map pane with f",
-                  "capability": "leonida-map"
-                },
-                {
-                  "type": "tool",
-                  "variant": "lower half of the same bounded card: checklist rows with pin",
+                  "variant": "map console mode: the Leonida map canvas with zoom +/− and r",
                   "capability": "progress-tracker"
                 }
               ]
@@ -517,12 +516,11 @@
             {
               "type": "prose",
               "source": "intro",
-              "emphasis": "normal",
               "span": 7
             },
             {
               "type": "media",
-              "variant": "dusk-toned photo of the player's second screen, rounded corn",
+              "variant": "dusk street photo as a tall quiet column with a one-line cap",
               "source": "intro",
               "span": 5
             }
@@ -532,10 +530,15 @@
           "type": "row",
           "children": [
             {
-              "type": "cards",
-              "variant": "four plain blocks, the tool section's items as two-by-two te",
-              "source": "tool",
-              "span": 12
+              "type": "prose",
+              "source": "what-you-can-track",
+              "span": 5
+            },
+            {
+              "type": "media",
+              "variant": "second-screen photo, wide, captioned",
+              "source": "what-you-can-track",
+              "span": 7
             }
           ]
         },
@@ -543,20 +546,28 @@
           "type": "row",
           "children": [
             {
-              "type": "media",
-              "variant": "photo of hands ticking a paper checklist, quiet column",
-              "source": "progress-privacy",
-              "span": 5
-            },
-            {
               "type": "prose",
               "source": "progress-privacy",
               "span": 7
+            },
+            {
+              "type": "media",
+              "variant": "hand ticking a paper checklist, quiet rounded frame",
+              "source": "progress-privacy",
+              "span": 5
             }
           ]
         },
         {
-          "type": "faq"
+          "type": "row",
+          "children": [
+            {
+              "type": "actions",
+              "variant": "one action in the tool's own verb, linking to the map sectio",
+              "source": "start",
+              "span": 12
+            }
+          ]
         },
         {
           "type": "footer"
@@ -565,7 +576,7 @@
     }
   },
   "routeCompositions": {
-    "/": {
+    "/missions/": {
       "root": {
         "type": "shell",
         "children": [
@@ -576,34 +587,37 @@
             "type": "row",
             "children": [
               {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "poster headline in Bebas Neue, one lede line, one quiet priv",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "statusStrip",
-                    "variant": "one-line free-forever fact, quiet text",
-                    "source": "intro"
-                  }
-                ]
+                "type": "hero",
+                "source": "intro",
+                "emphasis": "lead",
+                "span": 8
               },
               {
-                "type": "group",
-                "span": 7,
+                "type": "media",
+                "variant": "folded road-map photo as a tall quiet column with caption",
+                "source": "intro",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "dataGrid",
+                "variant": "mission rows as scannable entries: name, status, checklist c",
+                "source": "list",
+                "span": 8
+              },
+              {
+                "type": "aside",
+                "source": "how-to-use",
+                "span": 4,
+                "sticky": true,
                 "children": [
                   {
-                    "type": "tool",
-                    "variant": "upper half of one bounded card: the pan/zoom map pane with f",
-                    "capability": "leonida-map"
-                  },
-                  {
-                    "type": "tool",
-                    "variant": "lower half of the same bounded card: checklist rows with pin",
-                    "capability": "progress-tracker"
+                    "type": "steps",
+                    "source": "how-to-use"
                   }
                 ]
               }
@@ -613,15 +627,334 @@
             "type": "row",
             "children": [
               {
+                "type": "cards",
+                "source": "related",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/missions/landing-bad/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "source": "answer",
+                "emphasis": "lead",
+                "span": 8
+              },
+              {
+                "type": "statusStrip",
+                "variant": "verification status as a compact badge line",
+                "source": "status",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "tool",
+                "variant": "mission checklist card preset for this mission",
+                "span": 8,
+                "capability": "progress-tracker"
+              },
+              {
                 "type": "prose",
-                "source": "intro",
-                "emphasis": "normal",
+                "source": "status",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "source": "related",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/missions/cash-and-carry/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "source": "answer",
+                "emphasis": "lead",
+                "span": 8
+              },
+              {
+                "type": "statusStrip",
+                "source": "status",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "tool",
+                "variant": "mission checklist card preset for this mission",
+                "span": 8,
+                "capability": "progress-tracker"
+              },
+              {
+                "type": "prose",
+                "source": "status",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "cards",
+                "source": "related",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/missions/alligator-alley/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "source": "mission-brief",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "tool",
+                "variant": "mission checklist card: objectives as tickable rows with a r",
+                "span": 7,
+                "capability": "progress-tracker"
+              },
+              {
+                "type": "prose",
+                "source": "playing-the-mission",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "checklist",
                 "span": 7
               },
               {
                 "type": "media",
-                "variant": "dusk-toned artwork of the player's second screen, rounded co",
+                "variant": "quiet photo column with caption",
+                "source": "playing-the-mission",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one action back to the map, in the map's own verb",
+                "source": "closing",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cheat-codes/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
                 "source": "intro",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "source": "codes",
+                "span": 12,
+                "mobilePresentation": "cards"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "source": "how-to-use",
+                "span": 8
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-to-use"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/beginners-guide/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "source": "answer",
+                "emphasis": "lead",
+                "span": 8
+              },
+              {
+                "type": "media",
+                "variant": "console living-room photo, quiet rounded frame with caption",
+                "source": "answer",
+                "span": 4
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "tips",
+                "span": 8
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "actions",
+                    "variant": "one link into the map tool by name",
+                    "source": "answer"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/100-completion/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "source": "answer",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "requirements",
+                "span": 7
+              },
+              {
+                "type": "dataGrid",
+                "variant": "per-category requirement counts as labelled rows",
+                "source": "requirements",
                 "span": 5
               }
             ]
@@ -631,8 +964,7 @@
             "children": [
               {
                 "type": "cards",
-                "variant": "four plain blocks, the tool section's items as two-by-two te",
-                "source": "tool",
+                "source": "checklist-links",
                 "span": 12
               }
             ]
@@ -641,20 +973,12 @@
             "type": "row",
             "children": [
               {
-                "type": "media",
-                "variant": "artwork of a checked paper checklist, quiet column",
-                "source": "progress-privacy",
-                "span": 5
-              },
-              {
-                "type": "prose",
-                "source": "progress-privacy",
-                "span": 7
+                "type": "actions",
+                "variant": "one action into the walkthrough, href a concrete mission wal",
+                "source": "closing",
+                "span": 12
               }
             ]
-          },
-          {
-            "type": "faq"
           },
           {
             "type": "footer"
@@ -670,40 +994,57 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "source": "plans",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
           },
           {
             "type": "row",
             "children": [
               {
                 "type": "cards",
-                "variant": "three plan cards side by side, Free / Pro monthly / Pro year",
+                "variant": "tier cards side by side: Free quieter outline, Pro monthly a",
                 "source": "plans",
-                "span": 8
-              },
-              {
-                "type": "aside",
-                "source": "plans",
-                "span": 4,
-                "sticky": true,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "one quiet dusk artwork of a console setup with caption",
-                    "source": "plans"
-                  }
-                ]
+                "span": 12
               }
             ]
           },
           {
-            "type": "table",
-            "source": "compare",
-            "mobilePresentation": "cards"
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "source": "compare",
+                "span": 12,
+                "mobilePresentation": "cards"
+              }
+            ]
           },
           {
-            "type": "faq"
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "trust",
+                "span": 8
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "faq"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "footer"
@@ -719,43 +1060,11 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
-          },
-          {
             "type": "row",
             "children": [
               {
-                "type": "form",
-                "variant": "the working message form with name, email and message fields",
-                "span": 7,
-                "capability": "contact-form",
-                "children": [
-                  {
-                    "type": "input",
-                    "label": "Your name",
-                    "name": "name",
-                    "required": true
-                  },
-                  {
-                    "type": "input",
-                    "label": "Your email",
-                    "name": "email",
-                    "required": true,
-                    "inputType": "email"
-                  },
-                  {
-                    "type": "textarea",
-                    "label": "Your message",
-                    "name": "message",
-                    "required": true
-                  }
-                ]
-              },
-              {
                 "type": "prose",
-                "source": "what-to-write",
-                "emphasis": "normal",
+                "source": "what-to-write-about",
                 "span": 5
               }
             ]
@@ -765,14 +1074,13 @@
             "children": [
               {
                 "type": "prose",
-                "source": "not-covered",
-                "span": 8
+                "source": "what-we-cannot-help-with",
+                "span": 7
               },
               {
-                "type": "media",
-                "variant": "one quiet artwork, folded-map fold lines, small caption",
-                "source": "not-covered",
-                "span": 4
+                "type": "steps",
+                "source": "how-it-works",
+                "span": 5
               }
             ]
           },
@@ -790,23 +1098,40 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "progress-local",
+                "span": 8
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-collect"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "local-storage",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "pro-sync",
-            "span": 8
-          },
-          {
-            "type": "prose",
-            "source": "ads-and-changes",
-            "span": 8
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "pro-sync",
+                "span": 8
+              },
+              {
+                "type": "prose",
+                "source": "changes",
+                "span": 4
+              }
+            ]
           },
           {
             "type": "footer"
@@ -822,23 +1147,153 @@
             "type": "nav"
           },
           {
-            "type": "hero",
-            "emphasis": "lead"
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-this-site-is",
+                "span": 8
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "site-content"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "independent",
-            "span": 8
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "pro-terms",
+                "span": 8
+              },
+              {
+                "type": "prose",
+                "source": "no-warranty",
+                "span": 4
+              }
+            ]
           },
           {
-            "type": "prose",
-            "source": "use",
-            "span": 8
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
           },
           {
-            "type": "prose",
-            "source": "subscriptions",
-            "span": 8
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one-line headline and one sentence over the dusk photo band;",
+                "source": "intro",
+                "emphasis": "lead",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "aside",
+                "span": 3,
+                "sticky": true,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "legend rail mode: counted legend chips for each collectible",
+                    "capability": "leonida-map"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 9,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "map console mode: the Leonida map canvas with zoom +/− and r",
+                    "capability": "progress-tracker"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "intro",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "dusk street photo as a tall quiet column with a one-line cap",
+                "source": "intro",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-you-can-track",
+                "span": 5
+              },
+              {
+                "type": "media",
+                "variant": "second-screen photo, wide, captioned",
+                "source": "what-you-can-track",
+                "span": 7
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "progress-privacy",
+                "span": 7
+              },
+              {
+                "type": "media",
+                "variant": "hand ticking a paper checklist, quiet rounded frame",
+                "source": "progress-privacy",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one action in the tool's own verb, linking to the map sectio",
+                "source": "start",
+                "span": 12
+              }
+            ]
           },
           {
             "type": "footer"
@@ -847,70 +1302,7 @@
       }
     }
   },
-  "capabilities": [
-    {
-      "id": "contact-form",
-      "title": "Send a message to the site owner",
-      "summary": "The contact page's message form: the visitor's message is trimmed of stray whitespace and delivered to the owner's monitored inbox by the platform's contact pipeline.",
-      "operation": "text-transform",
-      "params": {
-        "pipeline": [
-          "trim",
-          "collapse-whitespace"
-        ],
-        "sourceInput": "message"
-      },
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The message goes to the site owner's inbox and nowhere else; nothing is published.",
-      "inputs": [
-        {
-          "id": "name",
-          "kind": "text",
-          "label": "Your name",
-          "required": true
-        },
-        {
-          "id": "email",
-          "kind": "text",
-          "label": "Your email",
-          "required": true
-        },
-        {
-          "id": "message",
-          "kind": "text",
-          "label": "Your message",
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "kind": "text",
-          "label": "Status line"
-        }
-      ],
-      "states": {
-        "idle": "Empty form with labelled fields",
-        "working": "Sending…",
-        "success": "Message sent — we reply by email",
-        "error": "Fill in your name, email and message",
-        "empty": "No result yet"
-      },
-      "validation": [
-        {
-          "id": "message-required",
-          "rule": "message must not be empty",
-          "message": "Tell us what you were doing and what you expected"
-        }
-      ],
-      "limits": {
-        "notes": "Plain text only; screenshots can be linked"
-      },
-      "telemetry": [
-        "contact-submit"
-      ]
-    }
-  ],
+  "capabilities": [],
   "toolSpecs": [
     {
       "id": "leonida-map",
@@ -920,181 +1312,298 @@
         {
           "id": "collectible-type",
           "kind": "select",
-          "label": "Marker type",
+          "label": "Collectible type",
           "options": [
             {
               "value": "all",
-              "label": "All markers"
+              "label": "All types"
             },
             {
-              "value": "collectible",
-              "label": "Collectibles"
+              "value": "hidden-packages",
+              "label": "Hidden Packages"
             },
             {
-              "value": "mission",
+              "value": "collectible-cards",
+              "label": "Collectible Cards"
+            },
+            {
+              "value": "stunts",
+              "label": "Stunt Jumps"
+            },
+            {
+              "value": "missions",
               "label": "Missions"
-            },
-            {
-              "value": "activity",
-              "label": "Activities"
             }
           ]
         }
       ],
       "output": {
-        "label": "Interactive map with marker popup",
-        "description": "A pannable, zoomable map pane; each marker is a pin-check dot; selecting or clicking a marker opens a popup naming its source and its verification date; the filter hides non-matching markers and updat"
+        "label": "Interactive Leonida map",
+        "description": "A pan/zoom map canvas of Leonida with counted legend chips per type and marker popups naming source and verification date."
       },
       "acceptance": [
         {
-          "id": "map-loads-markers",
-          "given": {},
-          "expect": [],
-          "actions": [
+          "id": "map-renders",
+          "given": {
+            "collectible-type": "all"
+          },
+          "expect": [
             {
-              "do": "assert-count",
-              "target": "[data-marker]",
-              "min": 1
+              "kind": "non-empty"
             },
             {
-              "do": "click",
-              "target": "[data-marker]",
-              "nth": [
-                0
+              "kind": "json-has-fields",
+              "fields": [
+                "legend.counts",
+                "markers.total"
               ]
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-marker-info]",
-              "contains": "Verified"
             }
           ]
         },
         {
-          "id": "filter-collectibles",
+          "id": "filter-narrows",
           "given": {
-            "collectible-type": "collectible"
+            "collectible-type": "hidden-packages"
           },
-          "expect": [],
-          "actions": [
+          "expect": [
             {
-              "do": "select",
-              "target": "[data-map-filter]",
-              "value": "collectible"
+              "kind": "non-empty"
             },
             {
-              "do": "assert-count",
-              "target": "[data-marker][data-type=collectible]:not([data-hidden])",
-              "min": 1
-            },
-            {
-              "do": "click",
-              "target": "[data-marker][data-type=collectible]:not([data-hidden])",
-              "nth": [
-                0
+              "kind": "json-has-fields",
+              "fields": [
+                "legend.activeType",
+                "markers.visibleCount"
               ]
             },
             {
-              "do": "assert-text",
-              "target": "[data-marker-info]",
-              "contains": "Verified"
+              "kind": "not-contains",
+              "value": "collectible-cards"
+            }
+          ]
+        },
+        {
+          "id": "marker-source",
+          "given": {
+            "collectible-type": "hidden-packages"
+          },
+          "expect": [
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "marker.source",
+                "marker.verifiedAt"
+              ]
             }
           ]
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The map, its marker dataset and the filter run entirely in the visitor's browser; nothing about their position or ticks leaves the device."
+      "privacyNote": "Marker data is a static dataset shipped with the page; nothing is uploaded."
     },
     {
       "id": "progress-tracker",
-      "title": "Checklist progress tracker",
+      "title": "Local checklist progress",
       "jtbd": "Track checklist progress locally: the visitor checks off collectibles or missions, the tool persists the checkmarks in localStorage, shows updated completion counts, and exports or restores the progress as a JSON file.",
       "inputs": [
         {
-          "id": "imp",
+          "id": "progress-file",
           "kind": "file",
-          "label": "Import progress",
-          "required": true,
-          "typical": {
-            "kind": "document",
-            "profile": "a progress JSON exported from this site, under 100 KB"
-          }
+          "label": "Progress file (.json)",
+          "required": true
+        },
+        {
+          "id": "tick-item",
+          "kind": "text",
+          "label": "Item id to tick"
         }
       ],
       "output": {
-        "label": "Checklist with live completion count, Export progress (JSON) and Import progress",
-        "description": "Checklist rows with pin-check tick boxes; a running completion count per checklist updates the moment a box is ticked; Export progress (JSON) downloads the progress object; Import progress reads a fil"
+        "label": "Completion counts and progress file",
+        "description": "Live per-type and total counts in the odometer; an exported JSON progress file for backup or device moves."
       },
       "acceptance": [
         {
-          "id": "tick-and-count",
-          "given": {},
-          "expect": [],
-          "actions": [
+          "id": "tick-persists",
+          "given": {
+            "tick-item": "collectible-card-12"
+          },
+          "expect": [
             {
-              "do": "click",
-              "target": "[data-check-item]",
-              "nth": [
-                0,
-                1,
-                2
+              "kind": "non-empty"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "counts.total",
+                "counts.byType"
               ]
             },
             {
-              "do": "assert-count",
-              "target": "[data-check-item][aria-checked=true]",
-              "min": 3,
-              "max": 3
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-progress-count]",
-              "contains": "3"
-            },
-            {
-              "do": "download",
-              "target": "Export progress (JSON)",
-              "minBytes": 30,
-              "type": "json"
+              "kind": "contains",
+              "value": "collectible-card-12"
             }
-          ],
-          "steps": [
-            "s3"
           ]
         },
         {
-          "id": "import-restores-count",
+          "id": "export-file",
+          "given": {
+            "tick-item": "collectible-card-12"
+          },
+          "expect": [
+            {
+              "kind": "valid-json"
+            },
+            {
+              "kind": "contains",
+              "value": "checked"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "version",
+                "counts.total"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "import-restores",
+          "given": {},
+          "expect": [
+            {
+              "kind": "valid-json"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "counts.total"
+              ]
+            },
+            {
+              "kind": "contains",
+              "value": "collectible-card-12"
+            }
+          ],
+          "files": {
+            "progress-file": {
+              "base64": "eyJ2ZXJzaW9uIjoxLCJjaGVja2VkIjpbImNvbGxlY3RpYmxlLWNhcmQtMTIiXSwiY291bnRzIjp7InRvdGFsIjoxfX0=",
+              "mimeType": "application/json",
+              "name": "progress.json"
+            }
+          }
+        },
+        {
+          "id": "import-invalid",
           "given": {},
           "expect": [
             {
               "kind": "contains",
-              "value": "3"
-            }
-          ],
-          "actions": [
-            {
-              "do": "wait",
-              "ms": 300
+              "value": "not a valid progress file"
             },
             {
-              "do": "assert-text",
-              "target": "[data-progress-count]",
-              "contains": "3"
+              "kind": "not-contains",
+              "value": "counts.total"
             }
           ],
           "files": {
-            "imp": {
-              "name": "progress.json",
+            "progress-file": {
+              "base64": "bm90IGpzb24=",
               "mimeType": "application/json",
-              "base64": "eyJwcm9ncmVucyIOeyJtMSIOdHJ1ZSwibUyOdHJ1ZSwibTM6dHJ1ZX19ZV0="
+              "name": "broken.json"
             }
           }
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Checkmarks persist in the browser's localStorage on the visitor's own device; the exported JSON is written by the browser and never uploaded."
+      "privacyNote": "Nothing about ticks is uploaded; the export file stays on the visitor's disk."
+    },
+    {
+      "id": "collectible-lists",
+      "title": "Collectible checklist lists",
+      "jtbd": "Show every GTA 6 collectible type as a checklist-style location list on /collectibles/ and /collectibles/{slug}/, each item linking to its map marker and sharing the same saved progress as the map.",
+      "inputs": [
+        {
+          "id": "list-type",
+          "kind": "select",
+          "label": "Collectible type",
+          "options": [
+            {
+              "value": "hidden-packages",
+              "label": "Hidden Packages"
+            },
+            {
+              "value": "collectible-cards",
+              "label": "Collectible Cards"
+            },
+            {
+              "value": "stunts",
+              "label": "Stunt Jumps"
+            }
+          ]
+        },
+        {
+          "id": "tick-item",
+          "kind": "text",
+          "label": "Item id to tick"
+        }
+      ],
+      "output": {
+        "label": "Checklist location list",
+        "description": "A tickable list of one collectible type's locations, each row linking to its map marker, driven by the same localStorage progress."
+      },
+      "acceptance": [
+        {
+          "id": "list-renders",
+          "given": {
+            "list-type": "hidden-packages"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "items.total",
+                "items.0.markerHref"
+              ]
+            },
+            {
+              "kind": "not-contains",
+              "value": "stunts"
+            }
+          ]
+        },
+        {
+          "id": "shared-progress",
+          "given": {
+            "list-type": "hidden-packages",
+            "tick-item": "hidden-package-3"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "hidden-package-3"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "counts.byType.hidden-packages"
+              ]
+            },
+            {
+              "kind": "equals",
+              "value": "1"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The route pages ship after launch; the shared checklist engine is live on the map from day one."
     }
   ],
   "runtimeRequirements": {
@@ -1102,12 +1611,27 @@
     "requiredCapabilityOperations": [],
     "toolPromises": [
       "Render an interactive Leonida map in the visitor's browser from the site's own sourced marker dataset, letting them pan, zoom, filter by collectible type and read each marker's source and verification date.",
-      "Track checklist progress locally: the visitor checks off collectibles or missions, the tool persists the checkmarks in localStorage, shows updated completion counts, and exports or restores the progress as a JSON file."
+      "Track checklist progress locally: the visitor checks off collectibles or missions, the tool persists the checkmarks in localStorage, shows updated completion counts, and exports or restores the progress as a JSON file.",
+      "Show every GTA 6 collectible type as a checklist-style location list on /collectibles/ and /collectibles/{slug}/, each item linking to its map marker and sharing the same saved progress as the map."
     ],
     "requiresAuth": true,
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "analyticsTags": {
+    "cloudflare": "7c8e8c8404cb4634a185b7d3dd456484",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "gta-6.online"
+    }
+  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1116,9 +1640,9 @@
   "assetPlan": [
     {
       "path": "/images/leonida-dusk-hero.png",
-      "subject": "A Florida-style coast at dusk seen from a causeway, palms and low towers against an orange-to-dark sky",
+      "subject": "Palm trees and low houses reflected in still water at dusk, the mood of Vice City at golden hour",
       "purpose": "",
-      "alt": "Coastal causeway with palm trees under an orange dusk sky",
+      "alt": "Palms reflected in water at dusk, the mood of Vice City at golden hour",
       "source": "https://images.pexels.com/photos/5722197/pexels-photo-5722197.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/palm-trees-reflecting-on-river-at-dawn-5722197/",
       "license": "pexels-license",
@@ -1131,18 +1655,19 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Runs full-bleed behind the headline column only, darkened with a warm scrim toward the ground colour so the tool card stays the brightest object",
-      "shape": "full-bleed band, right edge feathered into the ground"
+      "treatment": "A slim full-width band behind the headline, dimmed one step under a flat petrol scrim so the white headline and pink accent stay legible; never a tall decorativ",
+      "shape": "wide band cropped to the horizon line",
+      "caption": "Vice City at golden hour — the state the map below covers."
     },
     {
-      "path": "/images/second-screen-phone.png",
-      "subject": "A phone in one hand beside a sofa arm, evening light, game playing in the background",
+      "path": "/images/night-drive-palms.png",
+      "subject": "Urban street at twilight with palm trees and long-exposure car light trails",
       "purpose": "",
-      "alt": "A hand holding a phone beside a sofa, evening light",
-      "source": "https://images.pexels.com/photos/6611927/pexels-photo-6611927.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-using-a-smartphone-6611927/",
+      "alt": "A Vice City-like street at twilight with palm trees and car light trails",
+      "source": "https://images.pexels.com/photos/442993/pexels-photo-442993.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/time-lapse-photography-of-traveling-vehicles-442993/",
       "license": "pexels-license",
-      "attribution": "Tima Miroshnichenko via Pexels",
+      "attribution": "Dem Ro via Pexels",
       "kind": "decorative",
       "role": "section-media",
       "route": "/",
@@ -1151,15 +1676,36 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Rounded-corner column beside the intro prose, dusk-toned, one caption line",
-      "shape": "portrait 4:5 column",
-      "caption": "Built for the way most players actually track collectibles: phone in hand, game on the screen behind."
+      "treatment": "Tall quiet column beside the intro prose, graded toward the petrol ground with a one-line caption",
+      "shape": "rounded 12px portrait crop",
+      "caption": "The night-drive loop the map is built for: play, check the phone, keep driving."
+    },
+    {
+      "path": "/images/second-screen-phone.png",
+      "subject": "A person reclining on a sofa at night holding a phone, viewed from above",
+      "purpose": "",
+      "alt": "A player on a couch at night holding a phone as a second screen",
+      "source": "https://images.pexels.com/photos/6611927/pexels-photo-6611927.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-using-a-smartphone-6611927/",
+      "license": "pexels-license",
+      "attribution": "Tima Miroshnichenko via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "what-you-can-track",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Wide quiet frame in the tracking section, dimmed one step, captioned with the couch-second-screen line",
+      "shape": "wide 16:9 rounded crop",
+      "caption": "The couch setup: game on the TV, the checklist on the phone."
     },
     {
       "path": "/images/checklist-paper.png",
-      "subject": "Hands ticking items off a paper checklist with a pen, close up, warm light",
+      "subject": "A hand ticking checkboxes in a paper notebook with a fountain pen",
       "purpose": "",
-      "alt": "Hands marking a paper checklist with a pen",
+      "alt": "A hand ticking a paper checklist with a fountain pen",
       "source": "https://images.pexels.com/photos/35719566/pexels-photo-35719566.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/writing-in-notebook-with-checklist-for-task-management-35719566/",
       "license": "pexels-license",
@@ -1172,78 +1718,57 @@
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Quiet rounded column beside the progress-privacy prose",
-      "shape": "portrait 4:5 column",
-      "caption": "A checklist is a personal thing — on this site yours stays on your device."
-    },
-    {
-      "path": "/images/night-drive-palms.png",
-      "subject": "A palm-lined road at night lit by warm streetlights",
-      "purpose": "",
-      "alt": "Palm trees along a road at night under warm streetlights",
-      "source": "https://images.pexels.com/photos/442993/pexels-photo-442993.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/time-lapse-photography-of-traveling-vehicles-442993/",
-      "license": "pexels-license",
-      "attribution": "Dem Ro via Pexels",
-      "kind": "decorative",
-      "role": "gallery-media",
-      "route": "/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Wide rounded band, full container width, between the feature cards and the FAQ",
-      "shape": "wide 21:9 band",
-      "caption": "Leonida at the hour most collection runs happen."
+      "treatment": "Quiet rounded frame beside the privacy prose, warm paper tones kept, one-line caption contrasting paper loss with browser persistence",
+      "shape": "rounded 4:5 crop",
+      "caption": "The old way: a paper list you can lose. Here the ticks live in your browser."
     },
     {
       "path": "/images/console-livingroom.png",
-      "subject": "A games console and TV in a dim living room, evening",
+      "subject": "A retro CRT television on a dark cabinet showing a game menu, console and cartridges beside it",
       "purpose": "",
-      "alt": "A television and games console in a dim living room",
+      "alt": "A television on a dark cabinet showing a game menu, with a console beside it",
       "source": "https://images.pexels.com/photos/19518249/pexels-photo-19518249.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/room-full-of-old-electronics-19518249/",
       "license": "pexels-license",
       "attribution": "Abdullah Karataş via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "plans",
+      "route": "/beginners-guide/",
+      "sectionId": "answer",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Tall quiet column beside the plan cards, dusk-toned, one caption",
-      "shape": "portrait 3:4 column",
-      "caption": "Free on every device you already own — Pro only adds the syncing."
+      "treatment": "Quiet rounded frame beside the guide's opening answer, darkened toward the petrol ground, captioned for the first-hours moment",
+      "shape": "rounded portrait crop",
+      "caption": "First hours happen on the couch — the guide covers what to set before you drive."
     },
     {
       "path": "/images/folded-street-map.png",
-      "subject": "A folded paper street map on a table, creased and well used",
+      "subject": "An accordion-folded paper road map standing partially unfolded on a surface",
       "purpose": "",
-      "alt": "A folded paper street map lying on a table",
+      "alt": "A creased paper road map partially unfolded",
       "source": "https://images.pexels.com/photos/7634860/pexels-photo-7634860.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
       "sourcePage": "https://www.pexels.com/photo/a-creased-world-map-7634860/",
       "license": "pexels-license",
       "attribution": "Marina Leonova via Pexels",
       "kind": "decorative",
       "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "not-covered",
+      "route": "/missions/",
+      "sectionId": "intro",
       "recordKey": null,
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null,
-      "treatment": "Small quiet square beside the not-covered list, rounded, one caption",
-      "shape": "square",
-      "caption": "Found a wrong spot on ours? That is exactly what this page is for."
+      "treatment": "Tall quiet column beside the missions intro, creases kept visible, captioned with the atlas line",
+      "shape": "rounded portrait crop",
+      "caption": "The passenger-seat atlas, now with every tick saved in your browser."
     },
     {
-      "path": "/images/entities/pricing-free-vs-pro.svg",
-      "subject": "Price",
+      "path": "/images/entities/mission-landing-bad.svg",
+      "subject": "Landing Bad",
       "purpose": "",
-      "alt": "Price",
+      "alt": "Landing Bad",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1252,7 +1777,403 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-free-vs-pro",
+      "recordKey": "mission-landing-bad",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mission-cash-and-carry.svg",
+      "subject": "Cash and Carry",
+      "purpose": "",
+      "alt": "Cash and Carry",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mission-cash-and-carry",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/mission-alligator-alley.svg",
+      "subject": "Alligator Alley",
+      "purpose": "",
+      "alt": "Alligator Alley",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "mission-alligator-alley",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/landing-bad-objectives.svg",
+      "subject": "Mission objectives and choices",
+      "purpose": "",
+      "alt": "Mission objectives and choices",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "landing-bad-objectives",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/landing-bad-rewards.svg",
+      "subject": "Rewards and unlocks",
+      "purpose": "",
+      "alt": "Rewards and unlocks",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "landing-bad-rewards",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cash-and-carry-objectives.svg",
+      "subject": "Mission objectives and choices",
+      "purpose": "",
+      "alt": "Mission objectives and choices",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cash-and-carry-objectives",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cash-and-carry-rewards.svg",
+      "subject": "Rewards and unlocks",
+      "purpose": "",
+      "alt": "Rewards and unlocks",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cash-and-carry-rewards",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/alligator-alley-game.svg",
+      "subject": "Game",
+      "purpose": "",
+      "alt": "Game",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "alligator-alley-game",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/alligator-alley-platforms.svg",
+      "subject": "Launch platforms",
+      "purpose": "",
+      "alt": "Launch platforms",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "alligator-alley-platforms",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/alligator-alley-pc.svg",
+      "subject": "PC version",
+      "purpose": "",
+      "alt": "PC version",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "alligator-alley-pc",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/alligator-alley-details.svg",
+      "subject": "Mission giver, objectives and rewards",
+      "purpose": "",
+      "alt": "Mission giver, objectives and rewards",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "alligator-alley-details",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cheat-weapons-health.svg",
+      "subject": "Weapons and health",
+      "purpose": "",
+      "alt": "Weapons and health",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cheat-weapons-health",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cheat-vehicle-spawns.svg",
+      "subject": "Vehicle spawns",
+      "purpose": "",
+      "alt": "Vehicle spawns",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cheat-vehicle-spawns",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cheat-wanted-level.svg",
+      "subject": "Wanted level",
+      "purpose": "",
+      "alt": "Wanted level",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cheat-wanted-level",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cheat-world-effects.svg",
+      "subject": "Slow motion and world effects",
+      "purpose": "",
+      "alt": "Slow motion and world effects",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cheat-world-effects",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cheat-money.svg",
+      "subject": "Money",
+      "purpose": "",
+      "alt": "Money",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "cheat-money",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/req-missions.svg",
+      "subject": "Missions",
+      "purpose": "",
+      "alt": "Missions",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "req-missions",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/req-collectibles.svg",
+      "subject": "Collectibles",
+      "purpose": "",
+      "alt": "Collectibles",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "req-collectibles",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/req-stunts.svg",
+      "subject": "Stunts",
+      "purpose": "",
+      "alt": "Stunts",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "req-stunts",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/req-illegal.svg",
+      "subject": "Illegal operations",
+      "purpose": "",
+      "alt": "Illegal operations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "req-illegal",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/req-businesses.svg",
+      "subject": "Businesses",
+      "purpose": "",
+      "alt": "Businesses",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "req-businesses",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/req-vehicles.svg",
+      "subject": "Unique vehicles",
+      "purpose": "",
+      "alt": "Unique vehicles",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "req-vehicles",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-sync.svg",
+      "subject": "Progress storage",
+      "purpose": "",
+      "alt": "Progress storage",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-sync",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
@@ -1276,10 +2197,10 @@
       "fallbackQuery": null
     },
     {
-      "path": "/images/entities/pricing-storage.svg",
-      "subject": "Progress storage",
+      "path": "/images/entities/pricing-billing.svg",
+      "subject": "Billing",
       "purpose": "",
-      "alt": "Progress storage",
+      "alt": "Billing",
       "source": "ai-generated-original",
       "sourcePage": null,
       "license": "ai-generated-original",
@@ -1288,54 +2209,82 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "pricing-storage",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-map.svg",
-      "subject": "Map and checklists",
-      "purpose": "",
-      "alt": "Map and checklists",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-map",
+      "recordKey": "pricing-billing",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#1b1410;--surface:#261c14;--surface-raised:#31241a;--text:#f6ece0;--text-quiet:#c9b8a5;--accent:#ff7a2e;--accent-ink:color-mix(in srgb,var(--text) 80%,var(--background));--on-accent:#1b1410;--secondary:#3fae96;--edge:#4a3828;--radius:14px;--radius-inner:8px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px;--font-display:'Bebas Neue',sans-serif;--font-body:'Inter',sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}body{margin:0}h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.05;text-wrap:balance;letter-spacing:.02em}h1{font-size:clamp(48px,6.5vw,92px)}h2{font-size:clamp(30px,3.2vw,46px)}h3{font-size:22px}p,li,figcaption{text-wrap:pretty}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.button-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-inner);min-height:48px;padding:12px 24px;font-weight:600;cursor:pointer}.button-primary:hover{background:#ff8d4d}.button-primary:active{background:#e8621c}.button-primary:disabled,.button-primary[aria-disabled=true]{background:#5a4331;color:#c9b8a5;cursor:not-allowed}.button-secondary{background:transparent;color:var(--text);border:2px solid var(--edge);border-radius:var(--radius-inner);min-height:48px;padding:12px 24px;cursor:pointer}.button-secondary:hover{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.55;cursor:not-allowed}.card{background:var(--surface);border-radius:var(--radius);padding:var(--space-3)}.tool-card{background:var(--surface);border-radius:var(--radius);overflow:hidden}input,textarea{background:var(--surface-raised);color:var(--text);border:1px solid var(--edge);border-radius:var(--radius-inner);min-height:44px;padding:10px 14px;font:inherit}input:focus,textarea:focus{border-color:var(--accent)}.select-wrap{position:relative;display:inline-block}.select-wrap select{appearance:none;-webkit-appearance:none;background:var(--surface-raised);color:var(--text);border:1px solid var(--edge);border-radius:var(--radius-inner);min-height:44px;padding:10px 40px 10px 14px;font:inherit;cursor:pointer}.select-wrap select:focus{border-color:var(--accent)}.select-wrap::after{content:\"\";position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-70%) rotate(45deg);pointer-events:none}.upload-zone{display:flex;align-items:center;gap:12px;border:2px solid var(--edge);border-radius:var(--radius-inner);padding:16px;min-height:64px;background:var(--surface-raised)}.upload-zone:hover,.upload-zone.is-dragover{border-color:var(--accent)}.upload-zone input[type=file]{border:0;min-height:0;padding:0;background:transparent}.upload-zone input[type=file]::file-selector-button{background:var(--surface);color:var(--text);border:2px solid var(--edge);border-radius:var(--radius-inner);min-height:40px;padding:8px 16px;cursor:pointer;font:inherit;margin-right:12px}.upload-zone input[type=file]::file-selector-button:hover{border-color:var(--accent);color:var(--accent)}.quiet-link{color:var(--text);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block}[data-check-item]{display:flex;align-items:center;gap:12px;min-height:44px}[data-check-item] .pin-box{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid var(--edge);background:var(--surface-raised)}[data-check-item][aria-checked=true] .pin-box{background:var(--accent);border-color:var(--accent)}[data-check-item][aria-checked=true] .pin-box::after{content:\"\";display:block;width:12px;height:7px;border-left:3px solid var(--on-accent);border-bottom:3px solid var(--on-accent);transform:rotate(-45deg) translate(4px,-2px)}[data-marker]{fill:var(--secondary)}[data-marker].is-checked{fill:var(--accent)}input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;min-height:44px;width:100%}input[type=range]::-webkit-slider-runnable-track{height:6px;background:var(--edge);border-radius:3px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent);margin-top:-9px}input[type=range]::-moz-range-track{height:6px;background:var(--edge);border-radius:3px}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:2px solid var(--on-accent)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "recipeCss": ":root{--background:#15222b;--surface:#1e3039;--surface-raised:#263c47;--canvas:#0f1a21;--text:#f6efe4;--text-muted:#c3cec9;--accent:#ff6b9d;--accent-ink:#401226;--secondary:#3fb6a5;--edge:#4c6a78;--radius:12px;--radius-inner:8px;--content:1240px;--measure:78ch;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px;--font-display:'Barlow Condensed',sans-serif;--font-body:'Atkinson Hyperlegible',sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:0.01em;line-height:1.1;text-wrap:balance}p,li,figcaption{text-wrap:pretty}a{color:var(--secondary)}.site-header{background:var(--background)}.site-footer{background:var(--surface)} .button-primary{background:var(--accent);color:var(--accent-ink);font-family:var(--font-display);font-weight:700;font-size:20px;min-height:48px;padding:12px 28px;border:0;border-radius:var(--radius-inner);cursor:pointer}.button-primary:hover{background:#ff85ad}.button-primary:active{background:#f2558c}.button-primary:focus-visible{outline:3px solid var(--text);outline-offset:2px}.button-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed}.button-secondary{background:transparent;color:var(--text);border:2px solid var(--secondary);border-radius:var(--radius-inner);min-height:48px;padding:12px 24px;cursor:pointer}.button-secondary:hover{border-color:var(--accent);color:var(--accent)}.button-secondary:active{background:var(--surface-raised)}a.quiet-link,.quiet-link{background:none;border:none;color:var(--secondary);text-decoration:underline;text-underline-offset:3px;min-height:24px;display:inline-block;cursor:pointer;font:inherit}.quiet-link:hover{color:var(--accent)}.quiet-link:active{color:#f2558c}input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--edge);border-radius:var(--radius-inner);padding:12px;min-height:44px;font:inherit}input:hover,select:hover,textarea:hover{border-color:var(--accent)}input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.dropzone{position:relative;display:flex;align-items:center;gap:12px;background:var(--surface);border:2px dashed var(--edge);border-radius:var(--radius-inner);padding:12px;min-height:48px;cursor:pointer;font-size:16px;color:var(--text-muted)}.dropzone:hover{border-color:var(--accent)}.dropzone.drag-over{border-color:var(--accent);background:var(--surface-raised)}.dropzone input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.dropzone .choose{background:var(--surface-raised);border:1px solid var(--edge);border-radius:var(--radius-inner);padding:6px 14px;min-height:36px;color:var(--text);font:inherit;font-size:15px;cursor:pointer}.dropzone .choose:hover{border-color:var(--accent)}.dropzone.error{border-color:var(--accent)}.dropzone .error-msg{display:none;color:var(--accent);font-size:16px}.dropzone.error .error-msg{display:block}.legend-chip{display:flex;align-items:center;gap:10px;background:var(--surface-raised);border:2px solid var(--edge);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;border-radius:999px;color:var(--text);font-size:16px;text-align:left;font:inherit;font-size:16px}.legend-chip .swatch{width:16px;height:16px;border-radius:4px;flex:none}.legend-chip:hover{border-color:var(--accent);background:#2c4653}.legend-chip:active{background:#263c47}.legend-chip[aria-pressed='true']{border-color:var(--accent);background:#2c4653}.legend-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.odometer{font-family:var(--font-display);font-weight:700;font-size:40px;font-variant-numeric:tabular-nums}.zoombtn{width:44px;height:44px;background:var(--surface-raised);color:var(--text);border:1px solid var(--edge);border-radius:var(--radius-inner);font-family:var(--font-display);font-size:22px;font-weight:700;cursor:pointer}.zoombtn:hover{border-color:var(--accent);color:var(--accent)}.zoombtn:active{background:#37545f}.zoombtn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.coords{font-size:13px;color:var(--text-muted)}.map-console{background:var(--surface);border-radius:var(--radius);padding:var(--space-3)}.map-canvas{background:var(--canvas);border-radius:var(--radius-inner)}.card{background:var(--surface);border-radius:var(--radius);padding:var(--space-3)}.status-strip{background:var(--surface);border-radius:var(--radius-inner);padding:12px 16px;font-size:16px}@media (max-width:900px){.rail-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.action-bar{display:flex;align-items:center;gap:16px;position:relative}.action-bar .odometer{font-size:32px}.action-bar .button-primary{flex:1}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "contact-form",
       "leonida-map",
-      "progress-tracker"
+      "progress-tracker",
+      "collectible-lists"
     ],
     "authE2E": false,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
-  "analyticsTags": {
-    "cloudflare": "7c8e8c8404cb4634a185b7d3dd456484",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "gta-6.online"
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/leonida-dusk-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Interactive map",
+          "href": "/"
+        },
+        {
+          "label": "Mission walkthroughs",
+          "href": "/missions/"
+        },
+        {
+          "label": "100% completion",
+          "href": "/100-completion/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "Beginner's guide",
+          "href": "/beginners-guide/"
+        },
+        {
+          "label": "Cheat code status",
+          "href": "/cheat-codes/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
     }
-  }
+  ],
+  "footerNote": "Gta6 is an unofficial fan site, not affiliated with or endorsed by Rockstar Games. Your checklist progress is saved in your own browser; exported files stay on your device."
 }

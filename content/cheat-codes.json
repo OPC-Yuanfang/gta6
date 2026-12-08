@@ -1,134 +1,179 @@
 {
-  "title": "GTA 6 Cheat Codes — Confirmed List & How to Enter Them — Gta6",
-  "description": "Every GTA 6 cheat code confirmed working at launch, how to enter cheats on PS5, Xbox and PC, and what cheats cost your saves, missions and trophies — tracked.",
-  "h1": "GTA 6 Cheat Codes: What's Confirmed and How to Use Them",
-  "heroText": "Cheat support in GTA 6 is being tracked the same way everything else on this site is: every code on the checklist below shows its current status — confirmed, unconfirmed, or ruled out — with the date it was last checked. Rumored codes are marked as rumored. No code is ever invented to fill the list, because a fake cheat costs you more time than an honest empty box.",
+  "title": "GTA 6 Cheat Codes – Full List & Status | Gta6",
+  "description": "Have GTA 6 cheat codes been confirmed? The honest status of every cheat type, and how to treat any code list that circulates before Rockstar publishes one.",
+  "h1": "GTA 6 Cheat Codes",
+  "heroText": "Grand Theft Auto VI launched on 19 November 2026, and as of our last check on 28 November 2026 Rockstar has not published an official cheat code list for it. This page tracks that status and tells you how to treat every list you meet in the meantime.",
   "ctas": [
     {
-      "label": "Open the Leonida Map",
-      "href": "/",
+      "label": "See the 100% completion checklist",
+      "href": "/100-completion/",
       "primary": true
     },
     {
-      "label": "Browse the Checklists",
-      "href": "/"
+      "label": "Learn the game's basics instead",
+      "href": "/beginners-guide/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "where-support-stands",
-      "title": "Where Cheat Support Stands Right Now",
-      "body": "This page follows one rule: a cheat only appears here as working once the research confirms it in the shipped game, with a source. Every entry carries its source and the date its facts were last checked — currently 2026-11-29 — and the whole list is re-checked within 48 hours of every Rockstar patch, because patches are exactly when cheat lists go stale. Codes circulating on social media that no one has verified in-game sit on the checklist as unconfirmed, never as working."
+      "id": "intro",
+      "title": "Where the cheat list stands",
+      "body": "The game is out — [Rockstar shipped GTA 6 on 19 November 2026](https://www.rockstargames.com/newswire/article/39akk424a9oo53) for PlayStation 5 and Xbox Series X|S ([Wikipedia](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI)) — but an official set of cheat codes has not followed. Every specific code circulating for GTA 6 right now is a claim without a source behind it, which is why the table below marks each cheat type as unconfirmed rather than printing codes that nobody has verified. The moment Rockstar documents cheats in the game or on the Newswire, this page gets updated with the real list."
     },
     {
-      "id": "cheat-checklist",
-      "title": "The Cheat Checklist",
-      "body": "The checklist is the same no-sign-up tool the rest of the site runs on: tick a code off once you've tried it, and your ticks are saved in your own browser — locally, no account, no login. Untick anything that doesn't work for you. The status beside each code is the honest one from the last research pass.",
-      "items": [
+      "id": "codes",
+      "title": "Cheat types and their status",
+      "body": "Each row is a category players expect from the series, checked against official sources on 28 November 2026.",
+      "table": {
+        "caption": "GTA 6 cheat status by type, as of 28 November 2026",
+        "columns": [
+          "Cheat type",
+          "Status",
+          "What we can say"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Weapons and health",
+              "unconfirmed",
+              "No code published by Rockstar; lists naming specific inputs are unverified"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cheat-weapons-health",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          },
+          {
+            "cells": [
+              "Vehicle spawns",
+              "unconfirmed",
+              "No official code; not verified by any source this site can cite"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cheat-vehicle-spawns",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          },
+          {
+            "cells": [
+              "Wanted level",
+              "unconfirmed",
+              "No official code published as of launch week"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cheat-wanted-level",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          },
+          {
+            "cells": [
+              "Slow motion and world effects",
+              "unconfirmed",
+              "No official code published as of launch week"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cheat-world-effects",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          },
+          {
+            "cells": [
+              "Money",
+              "unconfirmed",
+              "No money cheat claim has been confirmed for GTA 6; treat any offer of one as a red flag"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "cheat-money",
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to treat cheat lists until then",
+      "body": "You do not need to gamble on fake codes to get more out of the game — a checklist and a good route beat most shortcuts anyway.",
+      "steps": [
         {
-          "title": "Invincibility",
-          "body": "Status: unconfirmed. The series staple of every GTA since the PS2 era — listed here the moment it's verified in GTA 6, not before."
+          "title": "Wait for Rockstar itself",
+          "body": "The only list worth entering is one published by Rockstar on its own site or in-game. Check the [Newswire](https://www.rockstargames.com/newswire/article/39akk424a9oo53) before trusting any third-party page."
         },
         {
-          "title": "Full Health & Armor",
-          "body": "Status: unconfirmed. A classic under several names across past games; no verified GTA 6 input exists yet."
+          "title": "Never download a cheat tool",
+          "body": "No official GTA 6 cheat program exists, so any download offering one is not from Rockstar. Installers and cheat files are the usual carrier for account theft — close the tab."
         },
         {
-          "title": "Weapon Set",
-          "body": "Status: unconfirmed. Past GTAs gave tiered weapon loads; whether GTA 6 carries the category is still open."
+          "title": "Prefer lists that name a source",
+          "body": "A code list worth reading names where each code came from and when it was checked. If it names nothing, it is copy-paste rumor, and the status table above shows how to tell."
         },
         {
-          "title": "Spawn Vehicle",
-          "body": "Status: unconfirmed. Vehicle-spawn codes have been in every modern GTA; GTA 6's version awaits verification."
-        },
-        {
-          "title": "Raise Wanted Level",
-          "body": "Status: unconfirmed. A fixture of the series' wanted-level pair — no confirmed GTA 6 input yet."
-        },
-        {
-          "title": "Lower Wanted Level",
-          "body": "Status: unconfirmed. Same story as its twin above: category expected, entry unverified."
-        },
-        {
-          "title": "Slow Motion",
-          "body": "Status: unconfirmed. Appeared in recent entries as an effects cheat; nothing confirmed for GTA 6 yet."
-        },
-        {
-          "title": "Money",
-          "body": "Status: ruled out. No GTA game has ever shipped a money cheat, and none is confirmed for GTA 6 — any list telling you otherwise is inventing a code."
+          "title": "Get the result the honest way",
+          "body": "Most of what cheats shortcut — money, vehicles, finding your way — this site tracks properly. The [interactive map](/) shows where everything sits, the [beginner's guide](/beginners-guide/) covers your first hours, the [missions hub](/missions/) walks you through the story, and the [100% completion checklist](/100-completion/) tells you exactly what a finished file needs. If you think a page here is wrong or a cheat has actually been confirmed, [write to us](/contact/) and say where you saw it."
         }
       ]
-    },
-    {
-      "id": "how-to-enter",
-      "title": "How to Enter Cheats on Each Platform",
-      "body": "Cheat entry has always been platform-specific in GTA: consoles ran button sequences, PC took typed commands, and recent entries added in-game phone numbers. Each platform below states only what the research confirms for GTA 6 — nothing is written here as fact before it's verified.",
-      "items": [
-        {
-          "title": "PS5",
-          "body": "Series tradition: enter button sequences during gameplay, outside any menu. GTA 6's confirmed method: not yet documented."
-        },
-        {
-          "title": "Xbox Series X|S",
-          "body": "Series tradition: the same button-sequence approach, remapped to Xbox inputs. No Xbox sequence is documented yet — it lands here with the PS5 method above."
-        },
-        {
-          "title": "PC",
-          "body": "Series tradition: typed cheat words or console commands. Whether PC is a launch platform for GTA 6 at all is tracked separately on the PC and patch page — no confirmed entry method exists yet."
-        },
-        {
-          "title": "In-Game Phone",
-          "body": "Series tradition: recent entries let you dial cheat numbers from the phone on every platform. If GTA 6 keeps this route, it will be the easiest one — status: unconfirmed."
-        }
-      ]
-    },
-    {
-      "id": "what-cheats-cost",
-      "title": "What Cheats Cost You",
-      "body": "Cheats in GTA have never been free of consequences, and the caveats below are listed only where the research backs them for GTA 6. Where a caveat is series history rather than a confirmed GTA 6 rule, it says so.",
-      "items": [
-        {
-          "title": "Trophies & Achievements",
-          "body": "Confirmed for GTA 6: cheats block trophy and achievement progress while active. This is the same rule every previous GTA enforced."
-        },
-        {
-          "title": "Your Saves",
-          "body": "Series history: cheats in past GTAs suspended autosave while active and left a permanent cheat flag on the save file. GTA 6's exact save behavior is still being verified — treat this as the safe assumption until the research confirms otherwise."
-        },
-        {
-          "title": "Missions",
-          "body": "Series history: active cheats have interfered with mission triggers and completion checks. The mid-mission question is answered directly in the FAQ below."
-        }
-      ]
-    },
-    {
-      "id": "classic-categories",
-      "title": "The Categories Everyone Searches For",
-      "body": "Weapons, vehicles, health, and wanted-level cheats have appeared in every modern GTA, which is why they're on the checklist above even before verification. Money is the honest exception: the series has gone three console generations without a money cheat, and GTA 6 breaks that pattern only when the game itself does. That's also why every fake 'GTA 6 money cheat' video is inventing a code — and why this page would rather show you a ruled-out status than a fabricated one. If you're here looking for cash instead, the practical answer is in-game earning, not a phone number."
-    },
-    {
-      "id": "completion-companion",
-      "title": "Your 100% Companion",
-      "body": "Cheats get you out of a hole; the map and checklists get you to 100%. The Leonida interactive map on the home page carries every collectible marker with its source and check date, and the checklists track your progress locally the same way this page does — no account anywhere on the site."
-    },
-    {
-      "id": "fine-print",
-      "title": "The Fine Print",
-      "body": "This site is unofficial and fan-run. It is not affiliated with, endorsed by, or connected to Rockstar Games, and all game names and trademarks belong to their owners. Cheat statuses here reflect research, not insider access — and the list is corrected within 48 hours of any patch that changes it."
     }
   ],
   "faq": [
     {
-      "question": "Do cheats permanently disable trophies and achievements?",
-      "answer": "No — while a cheat is active, progress toward trophies and achievements is blocked, but switching the cheat off has restored normal progress in every previous GTA. The safe habit is to finish the trophy hunt first and cheat afterwards, on a save you don't care about."
+      "question": "Are there GTA 6 cheat codes yet?",
+      "answer": "Not officially, as of 28 November 2026. Rockstar released the game on 19 November 2026 but has published no cheat code list for it. Every specific code you see posted elsewhere is unverified, and this page is the place to check once that changes."
     },
     {
-      "question": "Do cheats survive game updates?",
-      "answer": "Not guaranteed. Rockstar has changed and removed cheats in patches before, so a code that worked last week may not work after the next update. This page re-checks the whole list within 48 hours of every patch and flips statuses the moment they change."
+      "question": "Will cheats block trophies or achievements in GTA 6?",
+      "answer": "Nothing has been confirmed for GTA 6. Until Rockstar documents how cheats behave in this game, no one can honestly promise they are safe for a completion run — another reason to wait for an official list rather than trust a pasted one."
     },
     {
-      "question": "Can you use cheats safely mid-mission?",
-      "answer": "Past GTA games let you enter cheats during missions, but active cheats have triggered mission-fail states and blocked completion checks — so 'safely' is doing real work in that question. The research-backed advice: cheat outside missions, and never during a mission with an autosave you can't afford to lose."
+      "question": "Is it safe to download a GTA 6 cheat tool or trainer?",
+      "answer": "No. There is no official cheat program for GTA 6, so anything offered as one comes from a stranger, not from Rockstar. Cheat installers are a common way to steal game and payment accounts; the safer path is the site's free checklists and walkthroughs."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Gta6 — GTA 6 Cheat Codes Status",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://gta-6.online/cheat-codes/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Gta6",
+          "url": "https://gta-6.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are there GTA 6 cheat codes yet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not officially, as of 28 November 2026. Rockstar released the game on 19 November 2026 but has published no cheat code list for it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will cheats block trophies or achievements in GTA 6?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing has been confirmed for GTA 6 until Rockstar documents how cheats behave in this game."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to download a GTA 6 cheat tool or trainer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no official cheat program for GTA 6, so anything offered as one comes from a stranger, not from Rockstar."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

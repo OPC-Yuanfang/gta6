@@ -1,37 +1,61 @@
 {
-  "title": "Privacy Policy — Gta6",
-  "description": "Gta6 saves your checklist progress in your browser only. No account is required, no tracking profiles are built. What Pro sync stores is explained here.",
+  "title": "Privacy Policy | Gta6",
+  "description": "How Gta6 handles your data: checklist progress stays in your browser, what the contact form keeps, and what the Pro plan syncs across your devices.",
   "h1": "Privacy Policy",
-  "heroText": "Short version: the free map keeps everything on your device. There is no account to create and nothing to hand over.",
+  "heroText": "Gta6 is an independent fan site run by its owner. This page says what data the site handles and what it never collects.",
   "ctas": [
     {
-      "label": "Home",
-      "href": "/",
-      "primary": false
+      "label": "Read the terms of use",
+      "href": "/terms/",
+      "primary": true
     }
   ],
   "sections": [
     {
-      "id": "local-storage",
-      "title": "What the free tool stores",
-      "body": "Your checkmarks and checklist counts are saved in your browser's local storage on your own device. They never leave it unless you export them yourself as a JSON file. You can erase everything this site knows about you by clearing the site's data in your browser settings."
+      "id": "progress-local",
+      "title": "Checklist progress stays in your browser",
+      "body": "The map and the collectible checklists save your checkmarks in your browser's local storage, on your device. Nothing you tick on the Leonida map is sent to the site's servers, and clearing your browser data erases it. The export feature writes that progress to a JSON file you keep yourself."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as which tool ran and when) to keep the counts honest. A progress file you export or import is read in your browser and is never sent anywhere."
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What the site collects",
+      "body": "The contact form keeps the message you write, including any contact details you put in it, so the owner can read and answer it. Basic, anonymous usage counts may be kept to see which pages visitors use. The site does not run advertising cookies on the pages you read."
     },
     {
       "id": "pro-sync",
-      "title": "What Pro sync stores",
-      "body": "If you subscribe to Pro, we store the minimum needed to sync your checklists across your devices: an account identifier and your checklist progress. No advertising identifiers, no gameplay data, no analytics profiles. Ask us to delete it through the [contact form](/contact/) and it is removed."
+      "title": "Gta6 Pro cloud sync",
+      "body": "Pro subscribers choose to sync progress across their devices, up to 10. That sync keeps the progress data itself and the account email needed to recognise the account, on the payment provider's records too. Cancelling keeps your data until the end of the paid period; a deletion request through the [contact page](/contact/) removes it.",
+      "items": [
+        {
+          "title": "Payments",
+          "body": "Payments are handled by the payment provider. The site never sees or stores card numbers."
+        },
+        {
+          "title": "Deletion requests",
+          "body": "Write through the contact form and the account and its synced data are removed."
+        }
+      ]
     },
     {
-      "id": "ads-and-changes",
-      "title": "Ads and changes",
-      "body": "Free pages carry advertising. Our own code sets no tracking cookies; if the ad provider we use ever does, this page will be updated and consent asked for before that happens. Material changes to this policy are dated here when they land."
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the way the site handles data changes, this page is updated with the new terms before they take effect."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "dateModified": "2026-11-29",
-
-    "@type": "Article",
-    "headline": "Privacy Policy"
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://gta-6.online/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Gta6",
+      "url": "https://gta-6.online/"
+    }
   }
 }

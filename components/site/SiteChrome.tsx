@@ -1,132 +1,89 @@
 "use client";
 
-import { useState } from "react";
-
-import type { SiteConfig } from "@/lib/site-config";
-import { normalizeRoutePath } from "@/lib/site-config";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { uiStringsFor } from "@/lib/ui-strings";
+import { Footer, Header } from "@/components/Layout";
+import Analytics from "@/components/site/Analytics";
+import type { SiteConfig } from "@/lib/site-config";
 
-// The site's shared chrome: header (skip link, brand, nav) and footer
-// (groups from config + the fan-site smallprint). The header is a client
-// component only so aria-current comes from usePathname and never depends
-// on each page passing its path. Every word comes from config or
-// lib/ui-strings. The site launches free first, so the chrome carries no
-// sign-in or checkout control.
+// Gta6's own chrome, built on the platform's Header/Footer primitives: the
+// brand mark on the left, at most four nav links plus a "More" drop-down, and
+// the Pro link on the right end of the same row; on phones the links fold into
+// one drawer. aria-current comes from usePathname, so it never depends on a
+// page passing its own path. The footer carries every inner page in its
+// columns plus the smallprint.
 
-export function BrandMark({ className }: { className?: string }) {
-  return (
-    <svg className={className ?? "brand-mark"} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path
-        d="M16 4.5c-4.8 0-8.7 3.7-8.7 8.3 0 6.1 8.7 14.7 8.7 14.7s8.7-8.6 8.7-14.7c0-4.6-3.9-8.3-8.7-8.3z"
-        fill="#ff7a2e"
-      />
-      <path
-        d="M12.1 13.6l2.8 2.8 5.2-5.2"
-        fill="none"
-        stroke="#1b1410"
-        strokeWidth={2.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+type NavItem = { label: string; href: string };
 
-export function SiteHeader({
-  config,
-  path,
-  currentPath,
-}: {
-  config: SiteConfig;
-  path: string;
-  currentPath?: string;
-}) {
-  const strings = uiStringsFor(config.language);
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
-  const current = normalizeRoutePath(currentPath ?? pathname ?? path);
-  const [navOpen, setNavOpen] = useState(false);
+  const nav: NavItem[] = config.nav ?? [];
+  const row = nav.slice(0, 4);
+  const more = nav.slice(4);
+  const isActive = (href: string) => (currentPath ?? pathname) === href || (currentPath ?? pathname) === `${href}/`;
+  const link = (item: NavItem) => (
+    <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+      {item.label}
+    </Link>
+  );
   return (
-    <header className="site-header">
-      <a className="skip-link" href="#main">
-        {strings.skipToContent}
-      </a>
-      <div className="container site-header-row">
-        <a className="brand" href="/" aria-label={`${config.brandName} home`}>
+    <Header
+      brand={
+        <Link href="/" className="brand">
           {config.brandLogo ? (
-            <img className="brand-logo" src={config.brandLogo} alt="" />
-          ) : (
-            <BrandMark />
-          )}
-          <span className="brand-name">{config.brandName}</span>
-        </a>
-        {/* Phones: three nav links plus the brand no longer fit one header row,
-            so the links fold behind this Menu toggle (drawer opens in place). */}
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={navOpen}
-          aria-controls="primary-nav"
-          onClick={() => setNavOpen((open) => !open)}
-        >
-          <span aria-hidden="true" className="nav-toggle-mark">
-            +
-          </span>
-          {strings.menuLabel}
-        </button>
-        <nav id="primary-nav" className={navOpen ? "site-nav is-open" : "site-nav"} aria-label="Primary">
-          <ul>
-            {(config.nav ?? []).map((link) => {
-              const isCurrent = normalizeRoutePath(link.href) === current;
-              return (
-                <li key={link.href}>
-                  <a href={link.href} aria-current={isCurrent ? "page" : undefined}>
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </div>
-    </header>
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={config.brandLogo} alt="" className="brand-logo" />
+          ) : null}
+          <span className="brand-word">GTA6 Map &amp; Checklists</span>
+        </Link>
+      }
+      links={<>{row.map(link)}</>}
+      group={more.length ? { label: "More", links: <>{more.map(link)}</> } : undefined}
+      actions={
+        <Link href="/pricing/" className="header-pro">
+          Pro
+        </Link>
+      }
+      className="site-header"
+    />
   );
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
-  const groups = config.footerGroups ?? [];
-  const note = config.footerNote ?? null;
+  const plausible = config.analyticsTags?.plausible;
   return (
-    <footer className="site-footer">
-      <div className="container footer-grid">
+    <>
+      <Analytics src={plausible?.src} domain={plausible?.domain} />
+      <Footer
+        className="site-footer"
+        smallprint={
+          <p>
+            © {new Date().getFullYear()} Gta6. Fan-made companion for Grand Theft Auto VI; not affiliated with Rockstar
+            Games. <Link href="/privacy/">Privacy</Link> · <Link href="/terms/">Terms</Link> ·{" "}
+            <Link href="/contact/">Contact</Link>
+          </p>
+        }
+      >
         <div className="footer-brand">
-          <a className="brand" href="/" aria-label={`${config.brandName} home`}>
-            <BrandMark />
-            <span className="brand-name">{config.brandName}</span>
-          </a>
+          {config.brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={config.brandLogo} alt="" className="brand-logo" />
+          ) : null}
+          <p>{config.footerNote}</p>
         </div>
-        {groups.map((group) => (
-          <nav key={group.title} className="footer-group" aria-label={group.title}>
-            <h2 className="footer-h">{group.title}</h2>
-            <ul className="footer-links">
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <a href={link.href}>{link.label}</a>
+        {(config.footerGroups ?? []).map((group: { title: string; links: NavItem[] }) => (
+          <div key={group.title} className="footer-col">
+            <h2>{group.title}</h2>
+            <ul>
+              {group.links.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
                 </li>
               ))}
             </ul>
-          </nav>
+          </div>
         ))}
-      </div>
-      <div className="container footer-small">
-        {note ? <p>{note}</p> : null}
-        <p>© {new Date().getFullYear()} {config.brandName}</p>
-        <p>
-          {/* The site runs on ShipSite's free plan: the platform contract asks
-              for a visible attribution link in the footer. */}
-          <a href="https://shipsite.ai" rel="noopener">Made with ShipSite.ai</a>
-        </p>
-      </div>
-    </footer>
+      </Footer>
+    </>
   );
 }

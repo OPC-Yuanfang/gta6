@@ -1,37 +1,194 @@
 {
-  "title": "GTA 6 Alligator Alley Walkthrough — How to Start and Finish It — Gta6",
-  "description": "Step-by-step GTA 6 walkthrough for the Alligator Alley mission: the Grassrivers causeway start, reading the wetland track, and getting unstuck when the swamp wins. Source and verification date included.",
-  "h1": "GTA 6 Alligator Alley Walkthrough",
-  "heroText": "How to reach the Alligator Alley start where the causeway meets the Grassrivers swamp, run the wetland track, and get unstuck — compiled from the same sourced data as the map.",
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "GTA 6 Alligator Alley Walkthrough",
-    "description": "Step-by-step GTA 6 walkthrough for the Alligator Alley mission: the Grassrivers causeway start, reading the wetland track, and getting unstuck when the swamp wins.",
-    "datePublished": "2026-11-29",
-    "dateModified": "2026-11-29",
-    "mainEntityOfPage": "https://site.example/missions/alligator-alley/",
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
+  "title": "GTA 6 Alligator Alley Walkthrough & Checklist | Gta6",
+  "description": "Track GTA 6's Alligator Alley mission with a checklist tied to the Leonida map. See what is confirmed, tick off objectives, and save your progress locally.",
+  "h1": "GTA 6 Alligator Alley Walkthrough & Checklist",
+  "heroText": "This page tracks the Alligator Alley mission in GTA 6 as a checklist you can actually use. Open each objective on the interactive map, tick it off as you clear it, and your progress is saved in your browser. Rockstar released the game on PlayStation 5 and Xbox Series X|S on 19 November 2026, and the walkthrough below is limited to what verified sources have confirmed so far.",
+  "ctas": [
+    {
+      "label": "Open the map",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "mission-brief",
+      "title": "Mission at a glance",
+      "body": "The table below lists the facts about the mission this site stands behind, and when it last checked each one. Nothing on this page is guessed.",
+      "table": {
+        "caption": "Alligator Alley: verified facts",
+        "columns": [
+          "Detail",
+          "What we know"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Game",
+              "Grand Theft Auto VI, developed by Rockstar Games"
+            ],
+            "status": "working",
+            "recordKey": "alligator-alley-game",
+            "evidenceRefs": [
+              "ev_030"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.rockstargames.com/VI"
+          },
+          {
+            "cells": [
+              "Launch platforms",
+              "PlayStation 5 and Xbox Series X|S, out since 19 November 2026"
+            ],
+            "status": "working",
+            "recordKey": "alligator-alley-platforms",
+            "evidenceRefs": [
+              "ev_030"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.rockstargames.com/VI"
+          },
+          {
+            "cells": [
+              "PC version",
+              "No PC release announced as of 28 November 2026"
+            ],
+            "status": "working",
+            "recordKey": "alligator-alley-pc",
+            "observedAt": "2026-11-28"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "checklist",
+      "title": "How the checklist works",
+      "body": "The walkthrough is a checklist, not a wall of text. Each entry maps to a marker on the site's interactive map of Leonida, so you always know where to go and what you have already done.",
+      "steps": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://site.example/"
+          "title": "Open the mission checklist",
+          "body": "Start from the missions list and pick Alligator Alley. Its objectives load as an unticked list, sharing the same saved progress as the map."
         },
         {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "GTA 6 Missions List",
-          "item": "https://site.example/missions/"
+          "title": "Read the marker's source",
+          "body": "Every collectible and objective marker shows where the location came from and the date it was verified, so you can judge how much to trust it before you drive across the state."
         },
         {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "GTA 6 Alligator Alley Walkthrough"
+          "title": "Tick objectives as you finish them",
+          "body": "Completion counts update as you tick. Everything is stored in your browser's local storage, with no account and nothing uploaded."
+        },
+        {
+          "title": "Export your progress",
+          "body": "Download your checkmarks as a JSON file to move them to another device or keep a backup. The same file restores them later."
         }
       ]
+    },
+    {
+      "id": "playing-the-mission",
+      "title": "Playing it your way",
+      "body": "A walkthrough is most useful when you control how much of it you see. Tick nothing and read the list as a preview of the run, or tick every step and use the page as a completion log.",
+      "items": [
+        {
+          "title": "Replay-ready",
+          "body": "Reset the checklist to zero at any time to run the mission again clean."
+        },
+        {
+          "title": "Stuck mid-mission",
+          "body": "If you are grinding for cash between missions instead, the money guide covers the steady earners; the cheat codes list is there if you would rather skip the grind."
+        },
+        {
+          "title": "Chasing 100%",
+          "body": "Story missions are one block of the 100% completion checklist, which keeps every requirement on one page."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Track your run",
+      "body": "The map and checklist are free and run in your browser. [Open the interactive map now](/)."
     }
+  ],
+  "faq": [
+    {
+      "question": "What is Alligator Alley in GTA 6?",
+      "answer": "It is one of the three mission walkthroughs here alongside Landing Bad and Cash and Carry. Its step-by-step objectives are not on this site yet; the checklist, the map markers and the progress tracking are all live now."
+    },
+    {
+      "question": "When will the full step-by-step walkthrough be finished?",
+      "answer": "Once a walkthrough source the site can read and date documents the mission's objectives, the steps go in with that source and its verification date. The site does not publish unverified mission steps marked as fact. Until then this page gives you the tracking tools and the confirmed facts only."
+    },
+    {
+      "question": "Do my checklist ticks sync between devices?",
+      "answer": "By default they stay in the browser you played in. You can export them as a JSON file and restore that file elsewhere, which moves everything without an account. If you want that to happen on its own, the paid plan adds cloud sync; see [Pro pricing](/pricing/)."
+    },
+    {
+      "question": "Is there a PC version of GTA 6?",
+      "answer": "Not at launch. The game released on PlayStation 5 and Xbox Series X|S on 19 November 2026, and no PC release has been announced. This page will say so on the day that changes, with the announcement as its source."
+    },
+    {
+      "question": "Does the checklist need an account?",
+      "answer": "No. Ticks are saved in your browser's local storage, and the export file replaces any need to sign in. The only reason an account exists on this site is the optional paid sync plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "GTA 6 Alligator Alley Walkthrough & Checklist",
+        "about": "Alligator Alley mission checklist and walkthrough tracker for Grand Theft Auto VI",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Gta6",
+          "url": "https://gta-6.online/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Alligator Alley in GTA 6?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is one of the three mission walkthroughs here alongside Landing Bad and Cash and Carry. Its step-by-step objectives are not on this site yet; the checklist, the map markers and the progress tracking are all live now."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When will the full step-by-step walkthrough be finished?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a walkthrough source the site can read and date documents the mission's objectives, the steps go in with that source and its verification date. The site does not publish unverified mission steps marked as fact. Until then this page gives you the tracking tools and the confirmed facts only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my checklist ticks sync between devices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "By default they stay in the browser you played in. You can export them as a JSON file and restore that file elsewhere, which moves everything without an account. If you want that to happen on its own, the paid plan adds cloud sync; see the pricing page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a PC version of GTA 6?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not at launch. The game released on PlayStation 5 and Xbox Series X|S on 19 November 2026, and no PC release has been announced. This page will say so on the day that changes, with the announcement as its source."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the checklist need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Ticks are saved in your browser's local storage, and the export file replaces any need to sign in. The only reason an account exists on this site is the optional paid sync plan."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

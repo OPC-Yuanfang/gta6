@@ -155,19 +155,7 @@ function stripEvidenceMarkers(value: string): string {
   return value.replace(EVIDENCE_MARKER_GROUP, "").replace(EVIDENCE_MARKER, "").replace(/\s+([,.;:!?，。；：！？])/g, "$1");
 }
 
-// Blank lines are the author's paragraph breaks: each paragraph is sanitized
-// on its own and they are rejoined with the same blank line. Sanitizing the
-// body as one string collapsed every "\n\n" to a single space, so a body the
-// copy splits for scanning printed as one long block (home.json, 2026-11-29).
 function sanitizeProse(value: string): string {
-  return String(value ?? "")
-    .split(/\n{2,}/)
-    .map((paragraph) => sanitizeProseParagraph(paragraph))
-    .filter(Boolean)
-    .join("\n\n");
-}
-
-function sanitizeProseParagraph(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
   return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])

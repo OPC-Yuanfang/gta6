@@ -1,183 +1,124 @@
-// Words the site's own code writes for a visitor: tool labels, states,
-// errors, aria-labels and the chrome's words. Pages call uiStringsFor(...)
-// and pass the result down to client tools as plain-string props; a client
-// component never imports lib/site-config.
+// The words the site's own code writes, in every language the site serves.
+//
+// Page copy lives in content/*.json. Everything else a visitor reads comes
+// from here: a tool's labels, buttons, placeholders, progress and result
+// states, error messages and their fixes, aria-labels, the header's and the
+// footer's own words. A component never writes a sentence inline.
+//
+// How a page uses it: the page (a server component) knows its language
+// (the resolved locale's code, or siteConfig.language) and passes
+// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
+// renders `t.someKey`. This module imports nothing, so a client component
+// that does import it ships only these strings, never lib/site-config.json.
+// A new language is then a data change: add its entry below and its pages
+// under /{code}/, and no component changes.
 
-export type UiStrings = {
-  skipToContent: string;
-  menuLabel: string;
-  navSignIn: string;
-  faqHeading: string;
-  docUpdated: string;
-  homeUpdated: string;
-  pricing: { comingSoon: string; checkoutNote: string };
-  home: { statusLine: string };
-  map: {
-    filterLabel: string;
-    optionAll: string;
-    optionCollectibles: string;
-    optionMissions: string;
-    optionActivities: string;
-    countLine: string;
-    hintLine: string;
-    infoPrompt: string;
-    legendTitle: string;
-    legendCollectibles: string;
-    legendMissions: string;
-    legendActivities: string;
-    kindCollectible: string;
-    kindMission: string;
-    kindActivity: string;
-    verifiedLine: string;
-    sourceLabel: string;
-    markCollected: string;
-    tickedLabel: string;
-    close: string;
-    zoomIn: string;
-    zoomOut: string;
-    resetView: string;
-    findNext: string;
-    paneLabel: string;
-    walkthroughLink: string;
-  };
-  tracker: {
-    heading: string;
-    countLine: string;
-    groupCountLine: string;
-    groupCollectibles: string;
-    groupMissions: string;
-    groupActivities: string;
-    exportLabel: string;
-    importLabel: string;
-    chooseFileHint: string;
-  exportDone: string;
-    resetLabel: string;
-    resetDone: string;
-    importSuccess: string;
-    importBadFile: string;
-    importReadError: string;
-    importSalvaged: string;
-    savedNote: string;
-    exampleLabel: string;
-    exampleCredit: string;
-    guideLabel: string;
-  };
-  contact: {
-    name: string;
-    email: string;
-    message: string;
-    send: string;
-    sending: string;
-    success: string;
-    errorFill: string;
-    errorServer: string;
-    errorStorage: string;
-    errorNetwork: string;
-  };
-};
-
-const en: UiStrings = {
+/** Every string the site's code uses, in the primary language. */
+const primary = {
+  // Chrome
   skipToContent: "Skip to content",
-  menuLabel: "Menu",
-  navSignIn: "Sign in",
-  faqHeading: "Common questions",
-  docUpdated: "Last updated",
-  homeUpdated: "Map and checklist data last updated",
-  pricing: {
-    comingSoon: "Checkout opens when payments are connected \u2014 nothing to buy today.",
-    checkoutNote: "The prices above are Pro's real prices. Until checkout opens, the whole site stays free.",
-  },
-  home: {
-    statusLine: "{count} sourced markers live, free to browse.",
-  },
-  map: {
-    filterLabel: "Marker type",
-    optionAll: "All markers",
-    optionCollectibles: "Collectibles",
-    optionMissions: "Missions",
-    optionActivities: "Activities",
-    countLine: "Showing {shown} of {total} markers",
-    hintLine: "Drag to pan. Scroll, or use the buttons, to zoom.",
-    infoPrompt: "Select a marker to read where it came from and when it was verified.",
-    legendTitle: "Marker colours",
-    legendCollectibles: "Collectibles",
-    legendMissions: "Missions",
-    legendActivities: "Activities",
-    kindCollectible: "Collectible",
-    kindMission: "Mission",
-    kindActivity: "Activity",
-    verifiedLine: "Verified {date}",
-    sourceLabel: "Source",
-    markCollected: "Mark collected",
-    tickedLabel: "Ticked",
-    close: "Close",
-    zoomIn: "Zoom in",
-    zoomOut: "Zoom out",
-    resetView: "Reset view",
-    findNext: "Find my next marker",
-    paneLabel: "Interactive Leonida map",
-    walkthroughLink: "Step-by-step walkthrough",
-  },
-  tracker: {
-    heading: "Checklist progress",
-    countLine: "{done} / {total} ticked",
-    groupCountLine: "{done} / {total}",
-    groupCollectibles: "Collectibles",
-    groupMissions: "Missions",
-    groupActivities: "Activities",
-    exportLabel: "Export progress (JSON)",
-    importLabel: "Import progress",
-    chooseFileHint: "Choose a progress file this site's export button wrote.",
-    exportDone: "Export wrote gta6-progress.json — {done} of {total} ticked.",
-    resetLabel: "Reset ticks",
-    resetDone: "All ticks cleared.",
-    importSuccess: "Imported {n} checked items.",
-    importBadFile: "That file is not a Gta6 progress export. Export a JSON file here first, then import it.",
-    importReadError: "Could not read that file as JSON. Import the JSON file this site's export button writes.",
-    importSalvaged: "That file was damaged — {n} ticks recovered from it. Check the list below and fix anything off.",
-    savedNote: "Ticks save in this browser automatically — nothing is uploaded.",
-    exampleLabel: "Try an example progress file",
-    exampleCredit: "Example progress file — written by the Gta6 map team, released under CC0, in this site's own export format (gta6-progress v1): mid-game progress with 6 of 14 markers ticked.",
-    guideLabel: "Walkthrough",
-  },
-  contact: {
-    name: "Your name",
-    email: "Your email",
-    message: "Your message",
-    send: "Send message",
-    sending: "Sending…",
-    success: "Message sent — we reply by email.",
-    errorFill: "Fill in your name, email and message.",
-    errorServer: "The message could not be stored. Please try again.",
-    errorStorage: "Your message was not stored — the site's inbox is not connected yet. Please try again later.",
-    errorNetwork: "Could not reach the site — check your connection and try again.",
-  },
+  navMap: "Map",
+  navMissions: "Missions",
+  navGuides: "Guides",
+  navCheatCodes: "Cheat codes",
+  navCompletion: "100% completion",
+  navPricing: "Pro",
+  navContact: "Contact",
+  headerGetPro: "Get Pro",
+  headerMenuLabel: "Menu",
+  footerTagline: "Every collectible, every mission, every stunt jump — ticked off one map.",
+  footerSmall: "Gta6 is an unofficial fan checklist. Not affiliated with Rockstar Games.",
+  footerNote: "GTA 6 is expected on consoles first; dates and features here track official announcements.",
+
+  // Leonida map tool
+  mapTitle: "Leonida progress map",
+  mapHint: "Tick items on the map or in the list — your progress stays on this device and exports as a file.",
+  legendLabel: "Show on the map",
+  legendAll: "Everything",
+  legendHiddenPackages: "Hidden packages",
+  legendCollectibleCards: "Collectible cards",
+  legendStuntJumps: "Stunt jumps",
+  legendMissions: "Missions",
+  viewMap: "Map",
+  viewList: "Checklist",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  resetView: "⟲ Reset map view",
+  zoomLabel: "Zoom",
+  coordsLabel: "Centre",
+  listLabel: "Checklist",
+  tickItemLabel: "Item id to tick",
+  tickItemPlaceholder: "e.g. collectible-card-12",
+  tickButton: "Tick it",
+  untickButton: "Untick it",
+  marked: "Ticked {id}.",
+  untickedMsg: "Removed the tick from {id}.",
+  progressJsonLabel: "Progress file data",
+  mapDataLabel: "Map data (JSON)",
+  listDataLabel: "Checklist data (JSON)",
+  listTypeLabel: "List",
+  showOnMap: "Show on map",
+  verifiedLabel: "Last verified",
+  unknownId: "No item with that id on the map. Pick an id from the checklist.",
+  exportButton: "Export your checklist",
+  exportMsg: "Progress exported as gta6-progress.json",
+  importButton: "Bring progress back in",
+  importMsg: "Progress loaded from {name}.",
+  invalidFile: "That file is not a valid progress file. Export a fresh one from any of our checklists.",
+  resetProgress: "Clear progress",
+  resetMsg: "Progress cleared.",
+  emptyState: "Nothing ticked yet. Tap a marker on the map or tick items in the checklist.",
+  doneLabel: "ticked",
+  mapAttribution: "Leonida survey map — drawn from in-game geography.",
+
+  // Progress tracker (mission walkthroughs)
+  trackerTitle: "Mission checklist",
+  trackerHint: "Tick each objective as you finish it. Your ticks stay on this device.",
+  stepDone: "{done} of {total} ticked",
+  stepComplete: "All objectives ticked — mission complete.",
+  salvageTitle: "Damaged export?",
+  salvageButton: "Salvage ticks",
+  salvageMsg: "Recovered {count} tick{plural} from {name}.",
+  salvageNone: "No ticks could be read from that file.",
+
+  // Contact form
+  contactName: "Your name",
+  contactEmail: "Email for the reply",
+  contactMessage: "Message",
+  contactSend: "Send message",
+  contactSending: "Sending…",
+  contactOk: "Message stored — we reply by email.",
+  contactFail: "Could not store the message. Try again, or write to support@gta-6.online.",
+} satisfies Record<string, string>;
+
+export type UiStringKey = keyof typeof primary;
+export type UiStrings = Record<UiStringKey, string>;
+
+/** Each secondary language, keyed by its locale code ("es", "pt"). Written
+ * for that market, not translated word for word: its examples, units and
+ * genres are the ones its visitors know. A key left out shows the primary
+ * text, which QA reports on that locale's pages. */
+const translations: Record<string, Partial<UiStrings>> = {
 };
 
-const DICTIONARIES: Record<string, UiStrings> = { en };
-
-export function uiStringsFor(language?: string): UiStrings {
-  const base = (language ?? "en").split("-")[0];
-  return DICTIONARIES[base] ?? en;
+/** The strings of one language, the primary text filling any key it lacks. */
+export function uiStringsFor(language: string): UiStrings {
+  const code = (language || "").trim().toLowerCase();
+  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
+  return { ...primary, ...own } as UiStrings;
 }
 
-/** Replaces {token} placeholders in a ui-strings template. */
-export function fillTemplate(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
-    key in values ? String(values[key]) : match,
-  );
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+export function formatMessage(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
-// "2026-11-29" -> "29 November 2026", from the ISO string alone so server and
-// client render the same bytes.
-export function formatLongDate(iso: string): string {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
-  if (!m) return iso;
-  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-  return new Intl.DateTimeFormat("en-US", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(d);
+/** A number as this language writes it (1,234.5 or 1.234,5). */
+export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
+  return new Intl.NumberFormat(language || "en", options).format(value);
+}
+
+/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
+export function formatPrice(amount: number, currency: string, language: string): string {
+  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
 }
