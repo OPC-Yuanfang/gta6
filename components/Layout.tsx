@@ -165,7 +165,7 @@ export function Section({ id, title, lead, aside, band, level = 2, className, ch
         {title || lead ? (
           <div className="ss-head">
             {title ? <Heading id={titleId}>{title}</Heading> : null}
-            {lead ? <p className="ss-lead lead">{lead}</p> : null}
+            {lead ? <div className="ss-lead lead">{lead}</div> : null}
           </div>
         ) : null}
         {body.length || aside ? (

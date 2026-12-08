@@ -32,7 +32,11 @@ export default function MissionTracker({
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState(false);
   const [tickId, setTickId] = useState("");
+  // A file the visitor chose but has not run yet: the one primary action
+  // imports it on press, so the tool keeps a single main path.
+  const [pendingFile, setPendingFile] = useState<File | null>(null);
 
   useEffect(() => {
     try {
@@ -57,7 +61,7 @@ export default function MissionTracker({
   }, [ticks, loaded]);
 
   const objDone = objectives.filter((o) => ticks.has(o.id)).length;
-  const state = ticks.size === 0 ? "idle" : objDone === objectives.length ? "result" : "result";
+  const state = ticks.size > 0 || notice ? "result" : "idle";
 
   function progressJson(set: Set<string>) {
     return JSON.stringify(
@@ -106,7 +110,11 @@ export default function MissionTracker({
           ? parsed
           : Array.isArray((parsed as { checked?: unknown })?.checked)
             ? ((parsed as { checked: unknown[] }).checked)
-            : null;
+            : Array.isArray((parsed as { ticks?: unknown })?.ticks)
+              ? ((parsed as { ticks: unknown[] }).ticks)
+              : Array.isArray((parsed as { items?: unknown })?.items)
+                ? ((parsed as { items: unknown[] }).items)
+                : null;
         if (!arr) throw new Error("shape");
         const ids = arr.filter((x): x is string => typeof x === "string" && (allIds.has(x) || objectiveIds.includes(x)));
         if (!ids.length) throw new Error("empty");
@@ -117,7 +125,7 @@ export default function MissionTracker({
         // Salvage: the file is damaged or foreign — pick out any id we know.
         try {
           const text = await file.text();
-          const found = [...allIds, ...objectiveIds].filter((id) => text.includes(`"${id}"`) || text.includes(`'${id}'`));
+          const found = [...allIds, ...objectiveIds].filter((id) => text.includes(`"${id}"`) || text.includes(`'${id}'`) || text.includes(id));
           if (found.length) {
             setTicks(new Set(found));
             setError(null);
@@ -128,6 +136,7 @@ export default function MissionTracker({
           // unreadable even as text
         }
         setStatus(null);
+        setNotice(true);
         setError(t.invalidFile);
       }
     })();
@@ -156,7 +165,11 @@ export default function MissionTracker({
         </div>
       </div>
 
-      <div data-tool-output>
+      <details className="progress-json">
+        <summary>{t.progressJsonLabel}</summary>
+        <pre data-tool-output>{error ?? progressJson(ticks)}</pre>
+      </details>
+      <div>
         {error ? (
           <p className="status-strip error" role="alert">
             {error}
@@ -172,12 +185,6 @@ export default function MissionTracker({
               <p className="status-strip" role="status">
                 {t.stepComplete}
               </p>
-            )}
-            {ticks.size > 0 && (
-              <details className="progress-json">
-                <summary>{t.progressJsonLabel}</summary>
-                <pre>{progressJson(ticks)}</pre>
-              </details>
             )}
           </>
         )}
@@ -229,14 +236,14 @@ export default function MissionTracker({
             value={tickId}
             onChange={(e) => setTickId(e.target.value)}
           />
-          <button type="submit" className="button-secondary">
+          <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
             {t.tickButton}
           </button>
         </div>
       </form>
 
       <div className="capability-actions">
-        <button type="button" className="button-primary" data-jtbd-action="export" onClick={exportProgress}>
+        <button type="button" className="button-primary" onClick={exportProgress}>
           {t.exportButton}
         </button>
         <label className="dropzone">

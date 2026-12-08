@@ -34,7 +34,7 @@ export default function WalkthroughPage({
 }) {
   return (
     <>
-      <SiteHeader config={config} current={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="hero">
           <Container>

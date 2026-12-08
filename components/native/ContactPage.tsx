@@ -39,7 +39,7 @@ export default function ContactPage({ content, config, route }: NativeRouteProps
 
   return (
     <>
-      <SiteHeader config={config} current={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="hero">
           <Container>

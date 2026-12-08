@@ -12,7 +12,7 @@ export default function MissionsPage({ content, config, route }: NativeRouteProp
   const closing = content.sections[content.sections.length - 1];
   return (
     <>
-      <SiteHeader config={config} current={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="hero">
           <Container>

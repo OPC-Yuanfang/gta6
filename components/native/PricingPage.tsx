@@ -39,7 +39,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
   const rest = content.sections.filter((s) => s.id !== "plans");
   return (
     <>
-      <SiteHeader config={config} current={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="hero">
           <Container>

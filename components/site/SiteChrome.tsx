@@ -13,15 +13,13 @@ import type { SiteConfig } from "@/lib/site-config";
 // page passing its own path. The footer carries every inner page in its
 // columns plus the smallprint.
 
-type NavItem = { label: string; href: string };
-
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
-  const nav: NavItem[] = config.nav ?? [];
+  const nav: { label: string; href: string }[] = config.nav ?? [];
   const row = nav.slice(0, 4);
   const more = nav.slice(4);
   const isActive = (href: string) => (currentPath ?? pathname) === href || (currentPath ?? pathname) === `${href}/`;
-  const link = (item: NavItem) => (
+  const link = (item: { label: string; href: string }) => (
     <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
       {item.label}
     </Link>
@@ -71,7 +69,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           ) : null}
           <p>{config.footerNote}</p>
         </div>
-        {(config.footerGroups ?? []).map((group: { title: string; links: NavItem[] }) => (
+        {(config.footerGroups ?? []).map((group: { title: string; links: { label: string; href: string }[] }) => (
           <div key={group.title} className="footer-col">
             <h2>{group.title}</h2>
             <ul>

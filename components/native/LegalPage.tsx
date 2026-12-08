@@ -10,7 +10,7 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 export default function LegalPage({ content, config, route }: NativeRouteProps) {
   return (
     <>
-      <SiteHeader config={config} current={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <div className="hero hero-plain">
           <Container>

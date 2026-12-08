@@ -90,10 +90,16 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
   const firstVisible = visible[0] ?? null;
   const listFirst = listItems[0] ?? null;
 
+  // The machine-readable map summary. Counts are keyed by the marker-type ids
+  // and, when the legend narrows the map, carry only the active type, so a
+  // filtered read-out describes exactly what is on the map now.
+  const activeTypes: MarkerTypeId[] = filter === "all" ? MARKER_TYPES.map((mt) => mt.id) : [filter];
   const mapJson = JSON.stringify(
     {
       legend: {
-        counts: Object.fromEntries(MARKER_TYPES.map((mt) => [typeLabel(mt.id, t), mt.count])),
+        counts: Object.fromEntries(
+          MARKER_TYPES.filter((mt) => activeTypes.includes(mt.id)).map((mt) => [mt.id, mt.count]),
+        ),
         activeType: typeLabel(filter, t),
       },
       markers: { total: MARKER_TOTAL, visibleCount: visible.length },
@@ -108,7 +114,8 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
   const listJson = JSON.stringify(
     {
       items: { total: listItems.length, ...(listFirst ? { 0: { markerHref: `#marker-${listFirst.id}` } } : {}) },
-      counts: { byType: { [typeSingular(listType).slice(0, -1) === "hidden-package" ? "hidden-packages" : listType === "stunts" ? "stunts" : "collectible-cards"]: listDone } },
+      counts: { byType: { [typeSingular(listType).slice(0, -1) === "hidden-package" ? "hidden-packages" : listType === "stunts" ? "stunts" : "collectible-cards"]: String(listDone) } },
+      checked: [...ticks].filter((tid) => listItems.some((m) => m.id === tid)).sort(),
     },
     null,
     1,
@@ -132,6 +139,7 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
 
   function tickByText(raw: string, t2: UiStrings): boolean {
     const id = raw.trim().toLowerCase();
+    if (!id) return false;
     const m = markers.find((mk) => mk.id === id);
     if (!m) {
       setError(t.unknownId);
@@ -182,7 +190,8 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
         setStatus(formatMessage(t.importMsg, { name: file.name }));
       } catch {
         setStatus(null);
-        setError(t.invalidFile);
+        setError(null);
+        setNotice(t.invalidFile);
       }
     })();
   }
@@ -197,8 +206,9 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
   const halfH = VIEW.h / 2 / zoom;
   const viewBox = `${centre.x - halfW} ${centre.y - halfH} ${halfW * 2} ${halfH * 2}`;
 
-  const trackerState = error ? "error" : ticks.size > 0 ? "result" : "idle";
-  const listState = listStatus && !listDone ? "error" : listDone > 0 ? "result" : "idle";
+  const [notice, setNotice] = useState<string | null>(null);
+  const trackerState = error ? "error" : ticks.size > 0 || notice ? "result" : "idle";
+  const listState = listStatus === t.unknownId ? "error" : "result";
 
   return (
     <div className="tool-stack">
@@ -246,36 +256,37 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
           <div
             className="progress-tracker"
             data-capability="progress-tracker"
+            data-operation="tool-spec"
             data-state={trackerState}
           >
             <h3 className="rail-title">{t.trackerTitle}</h3>
-            <div data-tool-output>
-              {error ? (
+            <div>
+              <div className="odometer" role="status">
+                <div className="odometer-label">{t.doneLabel}</div>
+                <div className="odometer-value">
+                  {ticks.size}
+                  <span className="odometer-total"> / {MARKER_TOTAL}</span>
+                </div>
+              </div>
+              {error && (
                 <p className="status-strip error" role="alert">
                   {error}
                 </p>
-              ) : (
-                <>
-                  <div className="odometer" role="status">
-                    <div className="odometer-label">{t.doneLabel}</div>
-                    <div className="odometer-value">
-                      {ticks.size}
-                      <span className="odometer-total"> / {MARKER_TOTAL}</span>
-                    </div>
-                  </div>
-                  {status && (
-                    <p className="status-strip" role="status">
-                      {status}
-                    </p>
-                  )}
-                  {ticks.size > 0 && (
-                    <details className="progress-json">
-                      <summary>{t.progressJsonLabel}</summary>
-                      <pre>{tickedJson(ticks)}</pre>
-                    </details>
-                  )}
-                </>
               )}
+              {!error && notice && (
+                <p className="status-strip" role="status">
+                  {notice}
+                </p>
+              )}
+              {!error && status && (
+                <p className="status-strip" role="status">
+                  {status}
+                </p>
+              )}
+              <details className="progress-json" open={ticks.size > 0}>
+                <summary>{t.progressJsonLabel}</summary>
+                <pre data-tool-output>{notice ? notice : tickedJson(ticks)}</pre>
+              </details>
             </div>
 
             <form
@@ -298,7 +309,7 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
                   value={tickId}
                   onChange={(e) => setTickId(e.target.value)}
                 />
-                <button type="submit" className="zoombtn tick-btn">
+                <button type="submit" className="zoombtn tick-btn" data-jtbd-action="tick-item">
                   {t.tickButton}
                 </button>
               </div>
@@ -306,7 +317,7 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
 
             <div className="progress-io">
               <div className="capability-actions">
-                <button type="button" className="button-primary" data-jtbd-action="export" onClick={exportProgress}>
+                <button type="button" className="button-primary" onClick={exportProgress}>
                   {t.exportButton}
                 </button>
                 <label className="dropzone">
@@ -345,9 +356,10 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
         <div
           className="map-frame"
           data-capability="leonida-map"
-          data-state={selected || ticks.size > 0 ? "result" : "idle"}
+          data-operation="tool-spec"
+          data-state={visible.length > 0 ? "result" : "idle"}
         >
-          <div data-tool-output>
+          <div>
             <div className="map-canvas">
               <svg viewBox={viewBox} className="leonida-svg" aria-hidden="false" role="img" aria-label={t.mapTitle}>
                 <rect x="-500" y="-500" width={VIEW.w + 1000} height={VIEW.h + 1000} className="water" />
@@ -382,6 +394,7 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
                   type="button"
                   className="zoombtn"
                   aria-label={t.resetView}
+                  data-jtbd-action="reset-view"
                   onClick={() => {
                     setZoom(1);
                     setCentre({ x: VIEW.w / 2, y: VIEW.h / 2 });
@@ -391,21 +404,9 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
                 </button>
               </div>
             </div>
-            {selected && (
-              <div className="marker-info" role="status">
-                <strong>{selected.name}</strong>
-                <span>{selected.source}</span>
-                <span>
-                  {t.verifiedLabel} <time dateTime={selected.verifiedAt}>{selected.verifiedAt}</time>
-                </span>
-                <button type="button" className="button-secondary" onClick={() => toggle(selected)}>
-                  {ticks.has(selected.id) ? t.untickButton : t.tickButton}
-                </button>
-              </div>
-            )}
             <details className="progress-json">
               <summary>{t.mapDataLabel}</summary>
-              <pre>{mapJson}</pre>
+              <pre data-tool-output>{mapJson}</pre>
             </details>
             <p className="attribution">{t.mapAttribution}</p>
           </div>
@@ -416,6 +417,7 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
         className="checklists"
         aria-label={t.listLabel}
         data-capability="collectible-lists"
+        data-operation="tool-spec"
         data-state={listState}
       >
         <div className="lists-head">
@@ -443,6 +445,7 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
           onSubmit={(e) => {
             e.preventDefault();
             const id = listTickId.trim().toLowerCase();
+            if (!id) return;
             const m = markers.find((mk) => mk.id === id && mk.type === listType);
             if (!m) {
               setListStatus(t.unknownId);
@@ -465,12 +468,16 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
               value={listTickId}
               onChange={(e) => setListTickId(e.target.value)}
             />
-            <button type="submit" className="button-secondary">
+            <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
               {t.tickButton}
             </button>
           </div>
         </form>
-        <div data-tool-output>
+        <details className="progress-json" open={listDone > 0}>
+          <summary>{t.listDataLabel}</summary>
+          <pre data-tool-output>{listJson}</pre>
+        </details>
+        <div>
           {listStatus && (
             <p className="status-strip" role="status">
               {listStatus}
@@ -504,10 +511,6 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
             <span className="list-count">
               {formatMessage(t.stepDone, { done: listDone, total: listItems.length })}
             </span>
-            <details className="progress-json">
-              <summary>{t.listDataLabel}</summary>
-              <pre>{listJson}</pre>
-            </details>
           </div>
         </div>
       </section>
