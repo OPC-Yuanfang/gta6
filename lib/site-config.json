@@ -1618,20 +1618,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
-  "analyticsTags": {
-    "cloudflare": "7c8e8c8404cb4634a185b7d3dd456484",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "gta-6.online"
-    }
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -2286,5 +2272,19 @@
       ]
     }
   ],
-  "footerNote": "Gta6 is an unofficial fan site, not affiliated with or endorsed by Rockstar Games. Your checklist progress is saved in your own browser; exported files stay on your device."
+  "footerNote": "Gta6 is an unofficial fan site, not affiliated with or endorsed by Rockstar Games. Your checklist progress is saved in your own browser; exported files stay on your device.",
+  "freeFirstLaunch": {
+    "reason": "accounts_missing",
+    "deferred": [
+      "google_sign_in",
+      "payment_platform"
+    ]
+  },
+  "analyticsTags": {
+    "cloudflare": "7c8e8c8404cb4634a185b7d3dd456484",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "gta-6.online"
+    }
+  }
 }
