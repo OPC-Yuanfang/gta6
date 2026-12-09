@@ -7,12 +7,14 @@
     {
       "label": "Get Pro monthly",
       "href": "/pricing/",
-      "primary": true
+      "primary": true,
+      "product": "pro"
     },
     {
       "label": "Get Pro yearly",
       "href": "/pricing/",
-      "primary": false
+      "primary": false,
+      "product": "pro-yearly"
     }
   ],
   "sections": [
