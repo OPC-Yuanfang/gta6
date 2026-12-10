@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Footer, Header } from "@/components/Layout";
-import Analytics from "@/components/site/Analytics";
 import type { SiteConfig } from "@/lib/site-config";
 
 // Gta6's own chrome, built on the platform's Header/Footer primitives: the
@@ -48,10 +47,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 }
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
-  const plausible = config.analyticsTags?.plausible;
   return (
     <>
-      <Analytics src={plausible?.src} domain={plausible?.domain} />
       <Footer
         className="site-footer"
         smallprint={
