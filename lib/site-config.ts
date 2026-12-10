@@ -200,7 +200,13 @@ export type SiteConfig = {
   /** The site's own domain mailbox (hello@domain), set at build once it is live; null before launch. */
   contactEmail?: string | null;
   /** Analytics ids the platform keeps from the owner's settings (Plausible src + domain). */
-  analyticsTags?: { plausible?: { src: string; domain: string } } | null;
+  analyticsTags?: {
+    cloudflare?: string;
+    ga4?: string;
+    clarity?: string;
+    gtm?: string;
+    plausible?: { src: string; domain: string };
+  } | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
 };
