@@ -32,56 +32,62 @@ const primary = {
 
   // Leonida map tool
   mapTitle: "Leonida progress map",
-  mapHint: "Tick items on the map or in the list — your progress stays on this device and exports as a file.",
+  mapHint: "Tick items on the map or in the checklists — your progress stays on this device and exports as a file.",
   legendLabel: "Show on the map",
-  legendAll: "Everything",
-  legendHiddenPackages: "Hidden packages",
-  legendCollectibleCards: "Collectible cards",
-  legendStuntJumps: "Stunt jumps",
-  legendMissions: "Missions",
-  viewMap: "Map",
-  viewList: "Checklist",
+  legendAll: "All types",
+  legendVehicles: "Vehicles",
+  legendStunts: "Stunts",
+  legendRobberies: "Robberies",
+  legendCollectibleCards: "Collectible Cards",
+  legendActivities: "Activities",
   zoomIn: "Zoom in",
   zoomOut: "Zoom out",
-  resetView: "⟲ Reset map view",
-  zoomLabel: "Zoom",
-  coordsLabel: "Centre",
-  listLabel: "Checklist",
-  tickItemLabel: "Item id to tick",
-  tickItemPlaceholder: "e.g. collectible-card-12",
-  tickItemChooseLabel: "Item to tick",
-  tickItemPrompt: "Pick an item",
-  tickButton: "Tick it",
-  untickButton: "Untick it",
-  marked: "Ticked {id}.",
-  untickedMsg: "Removed the tick from {id}.",
-  progressJsonLabel: "Progress file data",
-  mapDataLabel: "Map data (JSON)",
-  listDataLabel: "Checklist data (JSON)",
-  listTypeLabel: "List",
-  showOnMap: "Show on map",
+  resetView: "Reset view",
+  sourceLabel: "Source",
   verifiedLabel: "Last verified",
-  unknownId: "No item with that id on the map. Pick an id from the checklist.",
-  exportButton: "Export your checklist",
-  exportMsg: "Progress exported as gta6-progress.json",
-  importButton: "Bring progress back in",
-  importMsg: "Progress loaded from {name}.",
-  invalidFile: "That file is not a valid progress file. Export a fresh one from any of our checklists.",
-  resetProgress: "Clear progress",
-  resetMsg: "Progress cleared.",
-  emptyState: "Nothing ticked yet. Tap a marker on the map or tick items in the checklist.",
-  doneLabel: "ticked",
-  mapAttribution: "Leonida survey map — drawn from in-game geography.",
+  tickMarker: "Tick this marker",
+  untickMarker: "Untick this marker",
+  openChecklist: "Open the checklist",
+  shownLine: "{label} — {count} shown · {ticked} ticked",
+  mapAttribution: "Leonida survey map — drawn from in-game geography; every marker names its source and verification date.",
 
-  // Progress tracker (mission walkthroughs)
+  // Progress tracker (map ribbon, mission ledger, walkthrough checklists)
+  trackerTitleName: "{mission} checklist",
   trackerTitle: "Mission checklist",
-  trackerHint: "Tick each objective as you finish it. Your ticks stay on this device.",
+  trackerHint: "Tick each objective as you finish it. Your ticks stay on this device and export as a file.",
+  tickedItemsLabel: "Tick or paste item ids",
+  tickedItemsPlaceholder: "vehicle-12, stunt-3",
+  tickItemsButton: "Tick items",
+  tickedCountSingular: "1 item ticked",
+  tickedCountPlural: "{count} items ticked",
+  tickEmptyError: "Tick at least one item — type ids like vehicle-12 or stunt-3.",
+  unknownId: "No item with that id on the map or in the checklists. Pick one from a checklist, e.g. vehicle-12.",
+  doneLabel: "ticked",
   stepDone: "{done} of {total} ticked",
   stepComplete: "All objectives ticked — mission complete.",
+  progressJsonLabel: "Progress file (JSON)",
+  exportButton: "Export progress",
+  exportMsg: "Progress exported as gta6-progress.json",
+  importButton: "Import a progress file",
+  importMsg: "Progress loaded from {name}.",
+  invalidFile: "No ticks found in that file. Export a fresh one from any checklist on this site.",
+  resetProgress: "Clear progress",
+  resetMsg: "Progress cleared.",
   salvageTitle: "Damaged export?",
   salvageButton: "Salvage ticks",
   salvageMsg: "Recovered {count} tick{plural} from {name}.",
   salvageNone: "No ticks could be read from that file.",
+
+  // Collectibles checklist
+  listTypeLabel: "Collectible type",
+  checklistTickHint: "Tick each one you've collected — {done} of {total} ticked.",
+  checklistRowLink: "Map marker",
+
+  // Mission ledger (missions index)
+  ledgerChapterLabel: "Chapter",
+  ledgerWalkthroughLink: "Read the walkthrough",
+  ledgerUnconfirmed: "Walkthrough coming once the chapter is mapped",
+  ledgerAllDone: "Every mission in this chapter is ticked.",
 
   // Contact form
   contactName: "Your name",
@@ -100,8 +106,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

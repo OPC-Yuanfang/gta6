@@ -1,17 +1,20 @@
 import WalkthroughPage, { type MissionSpec } from "./WalkthroughPage";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
+import { buildMarkers } from "@/lib/markers";
 
 // Landing Bad walkthrough: the tracker rides right after the status table.
+// Checklist ids are real map-item ids, so a tick here is a tick on the map.
+
+const nameOf = (id: string) => buildMarkers().find((m) => m.id === id)?.name ?? id;
 
 const mission: MissionSpec = {
   name: "Landing Bad",
-  storageKey: "gta6-landing-bad",
   objectives: [
-    { id: "mission-1", label: "Landing Bad — story mission marker" },
-    { id: "hidden-package-1", label: "Hidden Package 1 — side target" },
-    { id: "collectible-card-1", label: "Collectible Card 1 — side target" },
-    { id: "stunt-1", label: "Stunt Jump 1 — side target" },
+    { id: "collectible-card-1", label: `${nameOf("collectible-card-1")} — side target` },
+    { id: "stunt-1", label: `${nameOf("stunt-1")} — side target` },
+    { id: "vehicle-1", label: `${nameOf("vehicle-1")} — side target` },
+    { id: "robbery-1", label: `${nameOf("robbery-1")} — side target` },
   ],
 };
 

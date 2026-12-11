@@ -13,7 +13,6 @@ import RichText from "./RichText";
 
 export type MissionSpec = {
   name: string;
-  storageKey: string;
   objectives: Objective[];
 };
 
@@ -53,7 +52,7 @@ export default function WalkthroughPage({
               <ContentSections sections={[section]} />
               {section.id === toolAfter ? (
                 <div className="tool-sec" id="tool">
-                  <MissionTracker strings={strings} objectives={mission.objectives} storageKey={mission.storageKey} missionName={mission.name} />
+                  <MissionTracker strings={strings} objectives={mission.objectives} missionName={mission.name} />
                   <p className="example-credit" data-shipsite-example-credit>
                     Example progress file: {mission.name}&apos;s checklist plus map ids, released under CC0 — swap in your
                     own export any time.

@@ -2,49 +2,49 @@ import { Container } from "@/components/Layout";
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { ContentSections, Ctas, DataTable, FaqList } from "./Content";
-import RichText, { richLine } from "./RichText";
+import { ContentSections, Ctas, FaqList } from "./Content";
+import RichText from "./RichText";
+import MissionsLedger from "./MissionsLedger";
 
-// The missions index: every walkthrough the site carries in one table, the
-// how-to-use steps that explain the shared checklist, and the FAQ.
+// The missions index, tool-first: the h1, then the ledger — the story
+// missions in order, tickable — then the intro and how-to sections.
 
 export default function MissionsPage({ content, config, route }: NativeRouteProps) {
-  const closing = content.sections[content.sections.length - 1];
+  const strings = uiStringsFor("en");
+  const listSection = content.sections.find((s) => s.id === "list")!;
+  const rest = content.sections.filter((s) => s.id !== "list");
+
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <div className="hero">
+        <div className="hero hero-plain">
           <Container>
             <h1>{content.h1}</h1>
-            <RichText body={content.heroText} className="hero-lede" />
-            <Ctas ctas={content.ctas ?? []} />
+          </Container>
+        </div>
+
+        <div className="tool-sec" id={listSection.id}>
+          <Container>
+            {listSection ? <h2 className="sr-only">{listSection.title}</h2> : null}
+            <MissionsLedger strings={strings} />
+            {listSection ? (
+              <p className="section-lead"><RichText body={listSection.body} /></p>
+            ) : null}
           </Container>
         </div>
 
         <Container className="page-body">
-          {content.sections.map((section) => (
-            <div key={section.id} className="mission-sec">
-              {section.table ? (
-                <section id={section.id}>
-                  <h2>{section.title}</h2>
-                  <p className="section-lead">{richLine(section.body)}</p>
-                  <DataTable table={section.table} />
-                </section>
-              ) : (
-                <ContentSections sections={[section]} />
-              )}
-            </div>
-          ))}
+          <div className="hero-intro">
+            <RichText body={content.heroText} className="hero-lede" />
+            <Ctas ctas={content.ctas ?? []} />
+          </div>
+          <ContentSections sections={rest} />
         </Container>
 
-        <FaqList items={content.faq ?? []} />
-
-        <div id="start-tracking" className="closing-sec"><Container>
-          <h2>{closing.title}</h2>
-          <RichText body={closing.body} className="section-lead" />
-          <Ctas ctas={content.ctas ?? []} className="closing-ctas" />
-        </Container></div>
+        <Container className="faq-sec">
+          <FaqList items={content.faq ?? []} />
+        </Container>
       </main>
       <SiteFooter config={config} />
     </>

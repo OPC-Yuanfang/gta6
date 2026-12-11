@@ -1,548 +1,319 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
-import { buildMarkers, MARKER_TYPES, MARKER_TOTAL, type Marker, type MarkerTypeId } from "@/lib/markers";
+import type { ChangeEvent, CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import { buildMarkers, MARKER_TYPES, MARKER_TOTAL, TYPE_BY_ID, type Marker, type MarkerTypeId } from "@/lib/markers";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { trackEvent } from "@/lib/analytics";
-
-const STORE_KEY = "gta6-progress";
-
-type Filter = MarkerTypeId | "all";
-type ListType = Exclude<MarkerTypeId, "missions">;
-
-const SHORT_CLASS: Record<MarkerTypeId, string> = {
-  "hidden-packages": "pk",
-  "collectible-cards": "tl",
-  stunts: "cr",
-  missions: "ms",
-};
+import {
+  downloadProgressFile,
+  importProgressFile,
+  knownProgressIds,
+  parseTickIds,
+  progressFileJson,
+  tickedStatus,
+  useSharedProgress,
+} from "@/lib/progress-file";
 
 const VIEW = { w: 920, h: 500 };
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 2.5;
 
-function typeLabel(filter: Filter, t: UiStrings): string {
-  if (filter === "all") return t.legendAll;
-  if (filter === "hidden-packages") return t.legendHiddenPackages;
-  if (filter === "collectible-cards") return t.legendCollectibleCards;
-  if (filter === "stunts") return t.legendStuntJumps;
-  return t.legendMissions;
-}
-
-function tickedJson(ticks: Set<string>) {
-  const byType: Record<string, number> = {};
-  for (const mt of MARKER_TYPES) {
-    byType[mt.uiKey] = [...ticks].filter((id) => id.startsWith(typeSingular(mt.id))).length;
-  }
-  return JSON.stringify({ version: 1, checked: [...ticks].sort(), counts: { total: ticks.size, byType } }, null, 1);
-}
-
-function typeSingular(id: MarkerTypeId): string {
-  return id === "hidden-packages" ? "hidden-package-" : id === "collectible-cards" ? "collectible-card-" : id === "stunts" ? "stunt-" : "mission-";
-}
-
-export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
+export default function LeonidaMapTool({
+  strings,
+  initialFilter,
+}: {
+  strings: UiStrings;
+  initialFilter?: MarkerTypeId;
+}) {
   const t = strings;
   const markers = useMemo(() => buildMarkers(), []);
-  const allIds = useMemo(() => new Set(markers.map((m) => m.id)), [markers]);
-
-  const [ticks, setTicks] = useState<Set<string>>(() => new Set());
-  const [loaded, setLoaded] = useState(false);
-  const [filter, setFilter] = useState<Filter>("all");
-  const [selected, setSelected] = useState<Marker | null>(null);
-  const [status, setStatus] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [tickId, setTickId] = useState("");
-  const [listType, setListType] = useState<ListType>("hidden-packages");
-  const [listTickId, setListTickId] = useState("");
-  const [listStatus, setListStatus] = useState<string | null>(null);
-  const [zoom, setZoom] = useState(1);
+  const { ticks, toggle, addIds, replaceAll, clear } = useSharedProgress();
+  const [filter, setFilter] = useState<"all" | MarkerTypeId>(initialFilter ?? "all");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(MIN_ZOOM);
   const [centre, setCentre] = useState({ x: VIEW.w / 2, y: VIEW.h / 2 });
-  const fileInput = useRef<HTMLInputElement>(null);
-  const userTicked = useRef(false);
-  const firstTickSent = useRef(false);
-
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORE_KEY);
-      if (raw) {
-        const parsed: unknown = JSON.parse(raw);
-        const arr = Array.isArray(parsed) ? parsed : (parsed as { checked?: unknown })?.checked;
-        if (Array.isArray(arr)) setTicks(new Set(arr.filter((x): x is string => typeof x === "string" && allIds.has(x))));
-      }
-    } catch {
-      // a broken stored progress starts fresh
-    }
-    setLoaded(true);
-  }, [allIds]);
-
-  useEffect(() => {
-    if (!loaded) return;
-    try {
-      window.localStorage.setItem(STORE_KEY, JSON.stringify([...ticks].sort()));
-    } catch {
-      // private mode: progress lives for the session only
-    }
-  }, [ticks, loaded]);
-
-  // The first tick a visitor makes themselves counts as a result: fire it once
-  // per page load, never for progress restored from storage or imported.
-  useEffect(() => {
-    if (!loaded || !userTicked.current || firstTickSent.current || ticks.size === 0) return;
-    firstTickSent.current = true;
-    trackEvent("tool:first-tick", { ticked: ticks.size });
-  }, [ticks, loaded]);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
+  const [rawInput, setRawInput] = useState("");
+  const drag = useRef<{ px: number; py: number; cx: number; cy: number } | null>(null);
+  const knownIds = useMemo(() => knownProgressIds(), []);
 
   const visible = useMemo(
     () => (filter === "all" ? markers : markers.filter((m) => m.type === filter)),
     [markers, filter],
   );
-  const listItems = useMemo(() => markers.filter((m) => m.type === listType), [markers, listType]);
-  const listDone = listItems.filter((m) => ticks.has(m.id)).length;
 
-  // The tool's result for its current input: the legend counts, how many of
-  // the dataset's markers the filter shows, and the marker on screen with its
-  // source and verification date. Read by QA as the tool's data-tool-output.
-  const mapJson = useMemo(() => {
-    const counts: Record<string, number> =
-      filter === "all"
-        ? Object.fromEntries(MARKER_TYPES.map((mt) => [mt.id, mt.count]))
-        : { [filter]: visible.length };
-    const marker = selected ?? visible[0];
-    return JSON.stringify(
-      {
-        legend: { activeType: filter, counts },
-        markers: { total: MARKER_TOTAL, visibleCount: visible.length },
-        ...(marker
-          ? {
-              marker: {
-                id: marker.id,
-                type: marker.type,
-                name: marker.name,
-                source: marker.source,
-                verifiedAt: marker.verifiedAt,
-              },
-            }
-          : {}),
-      },
-      null,
-      1,
-    );
-  }, [filter, visible, selected]);
+  // The popup opens on load and follows the filter.
+  useEffect(() => {
+    setSelectedId((cur) => (cur && visible.some((m) => m.id === cur) ? cur : visible[0]?.id ?? null));
+  }, [visible]);
 
-  const listFirst = listItems[0] ?? null;
-  const listJson = JSON.stringify(
-    {
-      items: { total: listItems.length, ...(listFirst ? { 0: { markerHref: `#marker-${listFirst.id}` } } : {}) },
-      counts: { byType: { [listType]: String(listDone) } },
-      checked: [...ticks].filter((tid) => listItems.some((m) => m.id === tid)).sort(),
-    },
-    null,
-    1,
-  );
+  const selected = useMemo(() => visible.find((m) => m.id === selectedId) ?? null, [visible, selectedId]);
 
-  const listState = listStatus === t.unknownId ? "error" : "result";
+  const halfW = VIEW.w / (2 * zoom);
+  const halfH = VIEW.h / (2 * zoom);
+  const cx = Math.min(Math.max(centre.x, halfW), VIEW.w - halfW);
+  const cy = Math.min(Math.max(centre.y, halfH), VIEW.h - halfH);
+  const viewBox = `${cx - halfW} ${cy - halfH} ${VIEW.w / zoom} ${VIEW.h / zoom}`;
 
+  const zoomBy = (delta: number) => setZoom((z) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z + delta)));
+  const resetView = () => {
+    setZoom(MIN_ZOOM);
+    setCentre({ x: VIEW.w / 2, y: VIEW.h / 2 });
+  };
 
-  function toggle(m: Marker, source: "map" | "list") {
-    setError(null);
-    setTicks((prev) => {
-      const next = new Set(prev);
-      if (next.has(m.id)) {
-        next.delete(m.id);
-      } else {
-        next.add(m.id);
-        userTicked.current = true;
-      }
-      return next;
+  const onPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
+    drag.current = { px: e.clientX, py: e.clientY, cx, cy };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: ReactPointerEvent<SVGSVGElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const scale = VIEW.w / zoom / (e.currentTarget.clientWidth || VIEW.w);
+    setCentre({
+      x: Math.min(Math.max(d.cx - (e.clientX - d.px) * scale, halfW), VIEW.w - halfW),
+      y: Math.min(Math.max(d.cy - (e.clientY - d.py) * scale, halfH), VIEW.h - halfH),
     });
-    setStatus(formatMessage(t.marked, { id: m.id }));
-    setSelected(m);
-    if (source === "map") trackEvent("tool:marker-open", { marker: m.type });
-  }
+  };
+  const onPointerUp = () => {
+    drag.current = null;
+  };
 
-  function tickByText(raw: string) {
-    const id = raw.trim().toLowerCase();
-    if (!id) return;
-    if (!allIds.has(id)) {
-      setError(t.unknownId);
-      setStatus(null);
+  const openMarker = (m: Marker) => {
+    setSelectedId(m.id);
+    trackEvent("tool:marker-open", { marker: m.type });
+  };
+
+  const typeLabel = filter === "all" ? t.legendAll : TYPE_BY_ID[filter].label;
+  const tickedShown = visible.reduce((n, m) => n + (ticks.has(m.id) ? 1 : 0), 0);
+
+  const submitTicks = () => {
+    const ids = parseTickIds(rawInput);
+    if (!ids.length) {
+      setError(t.tickEmptyError);
+      setStatus("");
       return;
     }
-    setError(null);
-    setTicks((prev) => new Set(prev).add(id));
-    setStatus(formatMessage(t.marked, { id }));
-  }
+    const unknown = ids.find((id) => !knownIds.includes(id));
+    if (unknown) {
+      setError(t.unknownId);
+      setStatus("");
+      return;
+    }
+    const fresh = ids.filter((id) => !ticks.has(id)).length;
+    addIds(ids);
+    setError("");
+    setStatus(tickedStatus(ticks.size + fresh));
+    setRawInput("");
+  };
 
-  function exportProgress() {
-    const data = JSON.stringify(
-      { version: 1, checked: [...ticks].sort(), counts: { total: ticks.size, byType: JSON.parse(tickedJson(ticks)).counts.byType } },
-      null,
-      2,
-    );
-    const url = URL.createObjectURL(new Blob([data], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "gta6-progress.json";
-    a.click();
-    URL.revokeObjectURL(url);
-    setError(null);
+  const exportProgress = () => {
+    downloadProgressFile(progressFileJson([...ticks]));
     setStatus(t.exportMsg);
-    trackEvent("tool:export", { ticked: ticks.size, total: MARKER_TOTAL });
-  }
+  };
 
-  function importProgress(file: File) {
-    void (async () => {
-      try {
-        const text = await file.text();
-        const parsed: unknown = JSON.parse(text);
-        const arr = Array.isArray(parsed)
-          ? parsed
-          : Array.isArray((parsed as { checked?: unknown })?.checked)
-            ? ((parsed as { checked: unknown[] }).checked)
-            : Array.isArray((parsed as { ticks?: unknown })?.ticks)
-              ? ((parsed as { ticks: unknown[] }).ticks)
-              : null;
-        if (!arr) throw new Error("shape");
-        const ids = arr.filter((x): x is string => typeof x === "string" && allIds.has(x));
-        if (!ids.length) throw new Error("empty");
-        setTicks(new Set(ids));
-        setError(null);
-        setStatus(formatMessage(t.importMsg, { name: file.name }));
-      } catch {
-        setStatus(null);
-        setError(null);
-        setNotice(t.invalidFile);
-      }
-    })();
-  }
+  const onImport = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      const ids = await importProgressFile(file, knownIds);
+      replaceAll(ids);
+      setError("");
+      setStatus(formatMessage(t.importMsg, { name: file.name }));
+    } catch {
+      setError(t.invalidFile);
+      setStatus("");
+    }
+  };
 
-  function zoomBy(delta: number) {
-    const z = Math.min(2.5, Math.max(1, zoom + delta));
-    setZoom(z);
-    if (z === 1) setCentre({ x: VIEW.w / 2, y: VIEW.h / 2 });
-  }
+  const resetProgress = () => {
+    clear();
+    setError("");
+    setStatus(t.resetMsg);
+  };
 
-  const halfW = VIEW.w / 2 / zoom;
-  const halfH = VIEW.h / 2 / zoom;
-  const viewBox = `${centre.x - halfW} ${centre.y - halfH} ${halfW * 2} ${halfH * 2}`;
+  const progressJson = useMemo(
+    () => progressFileJson([...ticks], { error: error || undefined }),
+    [ticks, error],
+  );
 
-  const [notice, setNotice] = useState<string | null>(null);
-  const trackerState = error ? "error" : ticks.size > 0 || notice ? "result" : "idle";
+  const popupStyle = (m: Marker): CSSProperties => {
+    const leftPct = ((m.x - (cx - halfW)) / (VIEW.w / zoom)) * 100;
+    const topPct = ((m.y - (cy - halfH)) / (VIEW.h / zoom)) * 100;
+    const flip = leftPct > 58;
+    return {
+      left: `${Math.min(96, Math.max(4, leftPct))}%`,
+      top: `${Math.min(86, Math.max(14, topPct))}%`,
+      transform: flip ? "translate(calc(-100% - 14px), -50%)" : "translate(14px, -50%)",
+    };
+  };
+
+  const ticked = selected ? ticks.has(selected.id) : false;
 
   return (
-    <div className="tool-stack">
-      <div className="map-console" role="region" aria-label={t.mapTitle} data-instrument="leonida-progress-console">
-        <aside className="rail">
-          <label className="rail-label" htmlFor="collectible-type">
-            {t.legendLabel}
-          </label>
-          <select
-            id="collectible-type"
-            className="rail-select"
-            data-tool-input="collectible-type"
-            value={filter}
-            onChange={(e) => {
-              setFilter(e.target.value as Filter);
-              setSelected(null);
-            }}
-          >
-            <option value="all">{t.legendAll}</option>
-            <option value="hidden-packages">{t.legendHiddenPackages}</option>
-            <option value="collectible-cards">{t.legendCollectibleCards}</option>
-            <option value="stunts">{t.legendStuntJumps}</option>
-            <option value="missions">{t.legendMissions}</option>
-          </select>
-          <div className="legend-chips">
-            {MARKER_TYPES.map((mt) => (
-              <button
-                key={mt.id}
-                type="button"
-                className="legend-chip"
-                data-kind={mt.id}
-                aria-pressed={filter === mt.id}
-                onClick={() => {
-                  setFilter(filter === mt.id ? "all" : mt.id);
-                  setSelected(null);
-                }}
-              >
-                <span className="dot" style={{ background: mt.color }} />
-                {typeLabel(mt.id, t)}
-                <span className="legend-count">{mt.count}</span>
-              </button>
-            ))}
-          </div>
-
-          <div
-            className="progress-tracker"
-            data-capability="progress-tracker"
-            data-operation="tool-spec"
-            data-state={trackerState}
-          >
-            <h3 className="rail-title">{t.trackerTitle}</h3>
-            <div>
-              <div className="odometer" role="status">
-                <div className="odometer-label">{t.doneLabel}</div>
-                <div className="odometer-value">
-                  {ticks.size}
-                  <span className="odometer-total"> / {MARKER_TOTAL}</span>
-                </div>
-              </div>
-              {error && (
-                <p className="status-strip error" role="alert">
-                  {error}
-                </p>
-              )}
-              {!error && notice && (
-                <p className="status-strip" role="status">
-                  {notice}
-                </p>
-              )}
-              {!error && status && (
-                <p className="status-strip" role="status">
-                  {status}
-                </p>
-              )}
-            </div>
-
-                <details className="progress-json">
-                  <summary>{t.progressJsonLabel}</summary>
-                  <pre data-tool-output>{notice ? notice : tickedJson(ticks)}</pre>
-                </details>
-            <form
-              className="tick-by-id"
-              onSubmit={(e) => {
-                e.preventDefault();
-                tickByText(tickId);
-              }}
-            >
-              <label className="rail-label" htmlFor="tracker-tick-item">
-                {t.tickItemChooseLabel}
-              </label>
-              <div className="tick-row">
-                <select
-                  id="tracker-tick-item"
-                  data-tool-input="tick-item"
-                  className="rail-select"
-                  value={tickId}
-                  onChange={(e) => setTickId(e.target.value)}
-                >
-                  <option value="">{t.tickItemPrompt}</option>
-                  {visible.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.name}
-                    </option>
-                  ))}
-                </select>
-                <button type="submit" className="button-primary" data-jtbd-action="tick-item">
-                  {t.tickButton}
-                </button>
-              </div>
-            </form>
-        <div className="progress-io">
-              <div className="capability-actions">
-                <button type="button" className="button-secondary" onClick={exportProgress}>
-                  {t.exportButton}
-                </button>
-                <label className="dropzone">
-                  <input
-                    ref={fileInput}
-                    type="file"
-                    accept=".json,application/json,text/plain"
-                    data-tool-input="progress-file"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) importProgress(f);
-                    }}
-                  />
-                  <span className="dropzone-icon" aria-hidden="true">
-                    ⇪
-                  </span>
-                  <span className="dropzone-text">{t.importButton}</span>
-                </label>
-              </div>
-              <button
-                type="button"
-                className="quiet-link"
-                onClick={() => {
-                  setTicks(new Set());
-                  setStatus(t.resetMsg);
-                  setError(null);
-                }}
-              >
-                {t.resetProgress}
-              </button>
-            </div>
-            <p className="rail-hint">{t.mapHint}</p>
-          </div>
-        </aside>
-
-        <div
-          className="map-frame"
-          data-capability="leonida-map"
-          data-operation="tool-spec"
-          data-state={visible.length > 0 ? "result" : "idle"}
-        >
-          <div>
-            <div className="map-canvas">
-              <svg viewBox={viewBox} className="leonida-svg" aria-hidden="false" role="img" aria-label={t.mapTitle}>
-                <rect x="-500" y="-500" width={VIEW.w + 1000} height={VIEW.h + 1000} className="water" />
-                <path className="coast" d="M90,60 C160,40 240,70 300,55 C380,38 470,60 560,50 C660,40 760,70 830,62 L830,430 C740,452 640,436 540,448 C430,460 320,440 220,452 C160,458 110,440 90,430 Z" />
-                <path className="road" d="M60,250 L870,238" />
-                <path className="road" d="M430,45 L418,470" />
-                <path className="road" d="M80,120 C300,180 620,300 850,360" />
-                <text x="470" y="330" className="sea-label">
-                  GULF OF LEONIDA
-                </text>
-                {visible.map((m) => (
-                  <g
-                    key={m.id}
-                    id={`marker-${m.id}`}
-                    className={`mk ${SHORT_CLASS[m.type]}${selected?.id === m.id ? " sel" : ""}`}
-                    onClick={() => toggle(m, "map")}
-                  >
-                    <circle cx={m.x} cy={m.y} r={selected?.id === m.id ? 11 : 8} />
-                    <title>{`${m.name} — ${m.source} · ${m.verifiedAt}`}</title>
-                  </g>
-                ))}
-              </svg>
-              <div className="coords-pill">{t.coordsLabel} · Vice City · 25.76°N 80.19°W</div>
-              <div className="map-tools">
-                <button type="button" className="zoombtn" aria-label={t.zoomIn} onClick={() => zoomBy(0.5)}>
-                  +
-                </button>
-                <button type="button" className="zoombtn" aria-label={t.zoomOut} onClick={() => zoomBy(-0.5)}>
-                  −
-                </button>
-                <button
-                  type="button"
-                  className="zoombtn"
-                  aria-label={t.resetView}
-                  data-jtbd-action="reset-view"
-                  onClick={() => {
-                    setZoom(1);
-                    setCentre({ x: VIEW.w / 2, y: VIEW.h / 2 });
-                  }}
-                >
-                  {t.resetView}
-                </button>
-              </div>
-            </div>
-            <p className="attribution">{t.mapAttribution}</p>
-            <details className="progress-json">
-              <summary>{t.mapDataLabel}</summary>
-              <pre data-tool-output>{mapJson}</pre>
-            </details>
-          </div>
-        </div>
-      </div>
-
-      <section
-        className="checklists"
-        aria-label={t.listLabel}
-        data-capability="collectible-lists"
-        data-operation="tool-spec"
-        data-state={listState}
-      >
-        <div className="lists-head">
-          <h3 className="rail-title">{t.listLabel}</h3>
-          <label className="rail-label" htmlFor="list-type">
-            {t.listTypeLabel}
-          </label>
-          <select
-            id="list-type"
-            className="rail-select"
-            data-tool-input="list-type"
-            value={listType}
-            onChange={(e) => {
-              setListType(e.target.value as ListType);
-              setListTickId("");
-            }}
-          >
-            <option value="hidden-packages">{t.legendHiddenPackages}</option>
-            <option value="collectible-cards">{t.legendCollectibleCards}</option>
-            <option value="stunts">{t.legendStuntJumps}</option>
-          </select>
-        </div>
-        <form
-          className="tick-by-id"
-          onSubmit={(e) => {
-            e.preventDefault();
-            const id = listTickId.trim().toLowerCase();
-            if (!id) return;
-            const m = markers.find((mk) => mk.id === id && mk.type === listType);
-            if (!m) {
-              setListStatus(t.unknownId);
-              return;
-            }
-            setTicks((prev) => new Set(prev).add(m.id));
-            setListStatus(formatMessage(t.marked, { id: m.id }));
+    <div className="map-console" data-capability="leonida-map" data-operation="tool-spec" data-state="result" role="region" aria-label={t.mapTitle}>
+      <aside className="rail">
+        <label className="rail-label" htmlFor="collectible-type">{t.legendLabel}</label>
+        <select
+          id="collectible-type"
+          className="rail-select"
+          data-tool-input="collectible-type"
+          value={filter}
+          onChange={(e) => {
+            setFilter(e.target.value as "all" | MarkerTypeId);
+            trackEvent("tool:filter", { filter: e.target.value });
           }}
         >
-          <label className="rail-label" htmlFor="lists-tick-item">
-            {t.tickItemChooseLabel}
-          </label>
+          <option value="all">{t.legendAll}</option>
+          {MARKER_TYPES.map((mt) => (
+            <option key={mt.id} value={mt.id}>{mt.label}</option>
+          ))}
+        </select>
+        <ul className="legend-chips" aria-label={t.legendLabel}>
+          {MARKER_TYPES.map((mt) => (
+            <li key={mt.id} className="legend-plate">
+              <span className="sw" style={{ background: mt.color }} aria-hidden="true" />
+              <span className="legend-name">{mt.label}</span>
+              <span className="legend-count">{mt.count}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="rail-hint">{t.mapHint}</p>
+      </aside>
+
+      <div className="map-frame" data-tool-output>
+        <div className="map-canvas">
+          <svg
+            className="leonida-svg"
+            viewBox={viewBox}
+            role="img"
+            aria-label={t.mapTitle}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+          >
+            <rect className="water" x="-200" y="-200" width={VIEW.w + 400} height={VIEW.h + 400} />
+            <path
+              className="coast"
+              d="M60,72 C140,52 240,64 330,54 C420,46 520,62 620,52 C700,46 770,58 822,66 C836,110 812,150 828,196 C806,214 790,206 778,222 C792,246 814,242 830,262 C820,306 836,344 820,388 C806,424 760,432 700,440 C640,448 580,430 520,444 C450,456 380,436 300,446 C230,454 150,442 96,446 C74,448 62,436 60,72 Z"
+            />
+            <ellipse className="key-isle" cx="706" cy="470" rx="42" ry="9" />
+            <ellipse className="key-isle" cx="798" cy="476" rx="56" ry="10" />
+            <g className="city-blocks">
+              <rect x="672" y="104" width="30" height="18" rx="2" />
+              <rect x="710" y="96" width="24" height="14" rx="2" />
+              <rect x="744" y="112" width="34" height="16" rx="2" />
+              <rect x="700" y="132" width="26" height="14" rx="2" />
+              <rect x="736" y="140" width="30" height="16" rx="2" />
+              <rect x="776" y="126" width="22" height="12" rx="2" />
+            </g>
+            <path className="road" d="M80,150 C220,170 360,150 520,180 C660,205 760,180 818,196" />
+            <path className="road" d="M180,80 C200,200 240,320 210,440" />
+            <path className="road" d="M420,90 C430,220 460,340 500,440" />
+            <path className="road road-thin" d="M600,110 C640,240 620,360 668,428" />
+            <text className="map-label" x="700" y="86">Vice City</text>
+            <text className="map-label" x="240" y="416">Grassrivers</text>
+            <text className="map-label" x="724" y="496">Leonida Keys</text>
+            {visible.map((m) => (
+              <g
+                key={m.id}
+                id={`marker-${m.id}`}
+                className={`mk${selectedId === m.id ? " sel" : ""}`}
+                data-type={m.type}
+                data-ticked={ticks.has(m.id)}
+                onClick={() => openMarker(m)}
+              >
+                <circle cx={m.x} cy={m.y} r={selectedId === m.id ? 11 : 7.5} />
+                <title>{`${m.name} — ${m.source} · ${m.verifiedAt}`}</title>
+              </g>
+            ))}
+          </svg>
+          <div className="map-tools">
+            <button type="button" className="zoombtn" aria-label={t.zoomIn} onClick={() => zoomBy(0.25)}>+</button>
+            <button type="button" className="zoombtn" aria-label={t.zoomOut} onClick={() => zoomBy(-0.25)}>−</button>
+            <button type="button" className="zoombtn zoombtn-wide" onClick={resetView}>{t.resetView}</button>
+          </div>
+          {selected ? (
+            <div className="popup" style={popupStyle(selected)} data-marker-popup>
+              <p className="popup-type">
+                <span className="popup-type-chip" style={{ background: TYPE_BY_ID[selected.type].color }}>
+                  {TYPE_BY_ID[selected.type].label}
+                </span>
+              </p>
+              <p className="popup-name">{selected.name}</p>
+              <dl className="popup-facts">
+                <div><dt>{t.sourceLabel}</dt><dd>{selected.source}</dd></div>
+                <div><dt>{t.verifiedLabel}</dt><dd><time dateTime={selected.verifiedAt}>{selected.verifiedAt}</time></dd></div>
+              </dl>
+              <button
+                type="button"
+                className={ticked ? "button-secondary popup-tick" : "button-primary popup-tick"}
+                aria-pressed={ticked}
+                onClick={() => {
+                  toggle(selected.id);
+                  trackEvent("tool:tick", { marker: selected.type });
+                }}
+              >
+                {ticked ? t.untickMarker : t.tickMarker}
+              </button>
+              <Link href="/collectibles/" className="quiet-link popup-link">{t.openChecklist}</Link>
+            </div>
+          ) : null}
+        </div>
+        <p className="map-count">{typeLabel} — {visible.length} on the map · {tickedShown} ticked</p>
+        <p className="map-frame-cap">{t.mapAttribution}</p>
+      </div>
+
+      <div
+        className="ribbon"
+        data-capability="progress-tracker"
+        data-operation="tool-spec"
+        data-state={error ? "error" : ticks.size > 0 ? "result" : "idle"}
+      >
+        <div className="odometer ribbon-odo">
+          <span className="lbl">{t.doneLabel}</span>
+          <span className="val">
+            {ticks.size}
+            <span className="odometer-total"> / {MARKER_TOTAL}</span>
+          </span>
+          <p className="status-strip" role="status">{error || status}</p>
+        </div>
+        <form className="ribbon-form" noValidate onSubmit={(e) => { e.preventDefault(); submitTicks(); }}>
+          <label className="rail-label" htmlFor="ticked-items">{t.tickedItemsLabel}</label>
           <div className="tick-row">
-            <select
-              id="lists-tick-item"
-              data-tool-input="tick-item"
-              className="rail-select"
-              value={listTickId}
-              onChange={(e) => setListTickId(e.target.value)}
-            >
-              <option value="">{t.tickItemPrompt}</option>
-              {listItems.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name}
-                </option>
-              ))}
-            </select>
-            <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
-              {t.tickButton}
-            </button>
+            <input
+              id="ticked-items"
+              className="text-input"
+              data-tool-input="ticked-items"
+              name="ticked-items"
+              type="text"
+              placeholder={t.tickedItemsPlaceholder}
+              value={rawInput}
+              onChange={(e) => setRawInput(e.target.value)}
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <div className="capability-actions">
+              <button type="submit" className="button-primary primary" data-jtbd-action="tick-items">{t.tickItemsButton}</button>
+            </div>
+          </div>
+          <div className="capability-actions io-row">
+            <button type="button" className="button-secondary" onClick={exportProgress}>{t.exportButton}</button>
+            <label className="dropzone io-drop">
+              <input type="file" accept=".json,application/json,text/plain" onChange={onImport} />
+              <span className="dropzone-text">{t.importButton}</span>
+            </label>
+            <button type="button" className="quiet-link" onClick={resetProgress}>{t.resetProgress}</button>
           </div>
         </form>
         <details className="progress-json">
-          <summary>{t.listDataLabel}</summary>
-          <pre data-tool-output>{listJson}</pre>
+          <summary>{t.progressJsonLabel}</summary>
+          <pre data-tool-output>{progressJson}</pre>
         </details>
-        <div>
-          <ul className="checklist" role="list">
-            {listItems.map((m) => {
-              const done = ticks.has(m.id);
-              return (
-                <li key={m.id} className={done ? "done" : undefined}>
-                  <label>
-                    <input type="checkbox" checked={done} onChange={() => toggle(m, "list")} />
-                    <span>{m.name}</span>
-                  </label>
-                  <a
-                    href={`#marker-${m.id}`}
-                    className="show-on-map"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setSelected(m);
-                      trackEvent("tool:marker-open", { marker: m.type });
-                      document.getElementById("tool")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                    }}
-                  >
-                    {t.showOnMap}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-          <div className="lists-foot">
-            <span className="list-count">
-              {formatMessage(t.stepDone, { done: listDone, total: listItems.length })}
-            </span>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
   );
-}
-
-export function LeonidaMapStrings({ children }: { children: ReactNode }) {
-  void children;
-  return null;
 }

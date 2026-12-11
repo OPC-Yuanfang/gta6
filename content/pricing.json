@@ -15,7 +15,7 @@
       "primary": true,
       "action": "checkout",
       "product": "insider",
-      "provider": "stripe"
+      "provider": "waffo"
     }
   ],
   "sections": [
@@ -100,7 +100,7 @@
   "faq": [
     {
       "question": "How does the Insider payment work?",
-      "answer": "Insider costs $9.99 and covers a full year. You pay once at checkout through Stripe, and the plan runs for twelve months from that day."
+      "answer": "Insider costs $9.99 and covers a full year. You pay once at checkout on the payment provider's hosted page, and the plan runs for twelve months from that day."
     },
     {
       "question": "Can I cancel?",
@@ -150,7 +150,7 @@
             "name": "How does the Insider payment work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Insider costs $9.99 and covers a full year, paid once at checkout through Stripe."
+              "text": "Insider costs $9.99 and covers a full year, paid once at checkout on the payment provider's hosted page."
             }
           },
           {
