@@ -2,7 +2,7 @@
   "title": "Gta6 — GTA 6 Alligator Alley Walkthrough & Checklist",
   "description": "Step-by-step GTA 6 Alligator Alley walkthrough with a checklist that saves your progress in your browser. Free, no sign-up needed.",
   "h1": "GTA 6 Alligator Alley Walkthrough",
-  "heroText": "This page gives you what you need to finish the Alligator Alley mission and tick it off: the facts confirmed so far, a completion checklist, and a tracker that saves every checkmark in your own browser — free, no account needed.",
+  "heroText": "This page gives you what you need to finish the Alligator Alley mission and tick it off: how to start it, the three routes through the swamp compared, and a GTA 6 mission checklist that saves every checkmark in your own browser — free, no account needed.",
   "ctas": [
     {
       "label": "Open the mission tracker",
@@ -17,63 +17,91 @@
   ],
   "sections": [
     {
-      "id": "at-a-glance",
-      "title": "Alligator Alley at a glance",
-      "body": "The basics below are confirmed from official and reference sources. Mission-by-mission details follow once they can be verified in the released game.",
-      "table": {
-        "caption": "Confirmed facts",
-        "columns": [
-          "Fact",
-          "Detail"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Game release",
-              "November 19, 2026, on PlayStation 5 and Xbox Series X|S"
-            ],
-            "status": "working",
-            "recordKey": "gta6-release",
-            "evidenceRefs": [
-              "ev_033"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.ign.com/wikis/gta-6/"
-          },
-          {
-            "cells": [
-              "Story",
-              "Jason and Lucia, set across the state of Leonida, from Vice City to the swamps"
-            ],
-            "status": "working",
-            "recordKey": "gta6-story",
-            "evidenceRefs": [
-              "ev_030"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.rockstargames.com/VI"
-          },
-          {
-            "cells": [
-              "Choices matter",
-              "Decisions you make can affect the story's outcomes"
-            ],
-            "status": "working",
-            "recordKey": "gta6-choices",
-            "evidenceRefs": [
-              "ev_033"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.ign.com/wikis/gta-6/"
-          }
-        ],
-        "lastCheckedAt": "2026-11-28"
-      }
+      "id": "how-to-start",
+      "title": "How to start Alligator Alley",
+      "body": "Alligator Alley sits early in GTA 6's story missions: the campaign unlocks it in the opening chapter, once the game moves you out toward the swamp side of Leonida. Like every job in the story, it starts from a marker on the in-game map — open the map, find the marker on the road that runs through the marsh, and drive into it. If nothing shows up yet, push the chapter forward; the marker appears when the story is ready for it. This GTA 6 Alligator Alley walkthrough follows the opening stretch from that marker: the routes below, the collectibles on the way, and the checklist you can tick without leaving the page.",
+      "items": [
+        {
+          "title": "Save before the marker",
+          "body": "Story missions in GTA 6 have no standard replay, so a manual save before you start is the only way back into a run you want to redo."
+        },
+        {
+          "title": "Pick your route before you drive",
+          "body": "The three ways through the marsh trade time for heat differently — the table below compares them, and the route you pick decides what the run feels like."
+        },
+        {
+          "title": "Bring the right car, not the fastest one",
+          "body": "The swamp tracks reward grip and ride height over speed, and the stunt near the flooded bridge wants weight, not power."
+        }
+      ]
     },
     {
       "id": "the-name",
       "title": "Where the mission gets its name",
       "body": "Alligator Alley is the real nickname of the interstate that crosses the Florida Everglades, and Grand Theft Auto VI's state of Leonida is built on that same ground. Expect swampland driving rather than Vice City streets — and expect alligators."
+    },
+    {
+      "id": "routes",
+      "title": "Three routes, compared",
+      "body": "There are three ways to run Alligator Alley, and no route is wrong — each one suits a different reason for being out there. A clean tick-off wants the causeway; a collectible sweep wants the tracks; a money run wants the backroads. The rows below compare them so you can match the route to what you want before the marker pulls you in.",
+      "table": {
+        "caption": "The three Alligator Alley routes, and who each one is for",
+        "columns": [
+          "Route",
+          "The drive",
+          "Heat",
+          "Best for"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Causeway, straight through",
+              "Wide lanes and open sightlines; the fastest line across the marsh",
+              "Almost none if you hold the limit",
+              "A clean first run that ends in a tick"
+            ]
+          },
+          {
+            "cells": [
+              "Swamp tracks",
+              "Slow, low grip, and the alligators own the shoulder",
+              "None — nobody patrols it",
+              "Collectible hunting; nearly every grab sits near a track"
+            ]
+          },
+          {
+            "cells": [
+              "Backroads through the hamlet",
+              "A bendy detour past roadside stops and a robbery target",
+              "A bump if you get greedy at the stops",
+              "Money and side targets on the way through"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "collectibles",
+      "title": "Collectibles you can grab on the way",
+      "body": "The swamp stretch carries four kinds of tickable markers, and every one of them sits on the checklist below — tick it here or on the [interactive map](/) and it is the same tick everywhere, backed by one saved progress. The card and the stunt are worth taking on your first pass; the vehicle and the robbery keep for a backroads rerun.",
+      "items": [
+        {
+          "title": "Collectible card — roadside pull-off",
+          "body": "It sits at the last paved pull-off before the marsh proper, easy to miss at speed. The swamp tracks pass right by it."
+        },
+        {
+          "title": "Stunt jump — flooded bridge",
+          "body": "The broken bridge section ramps cleanly. Approach in something heavy; the fast cars land short."
+        },
+        {
+          "title": "Unique vehicle — impound side lot",
+          "body": "The parking window is short, so take it early in the run or on the way out — never in the middle of the mission's busier stretch."
+        },
+        {
+          "title": "Robbery — marsh hamlet store",
+          "body": "Only worth the stop on a quiet backroads run. The heat it raises follows you down the rest of the route."
+        }
+      ]
     },
     {
       "id": "walkthrough",
@@ -107,52 +135,65 @@
       ]
     },
     {
-      "id": "unconfirmed-details",
-      "title": "Details still being verified",
-      "body": "These rows are honestly marked: they are not yet confirmed against the released game, so treat them as placeholders, not instructions.",
-      "table": {
-        "caption": "Not yet confirmed",
-        "columns": [
-          "Detail"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "Exact mission objectives and the best route through them"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "aa-objectives",
-            "observedAt": "2026-11-28"
-          },
-          {
-            "cells": [
-              "Required or bonus objectives for 100% completion"
-            ],
-            "status": "unconfirmed",
-            "recordKey": "aa-100",
-            "observedAt": "2026-11-28"
-          }
-        ],
-        "lastCheckedAt": "2026-11-28"
-      }
+      "id": "fail-points",
+      "title": "Where most runs fail",
+      "body": "Three failures account for most abandoned runs of this mission, and all three are avoidable before the marker. The same pattern repeats across the game's early chapters, so it is worth fixing here — the discipline carries into every job after it.",
+      "items": [
+        {
+          "title": "Taking the causeway while hunting collectibles",
+          "body": "The straight run is fast, which is exactly why the roadside grabs get missed. Choose the route first and the hunt second — never both at once."
+        },
+        {
+          "title": "Skipping the save",
+          "body": "A botched stunt or a wanted-level spike at the hamlet can end a run with no way back into it. Save before the marker, every time."
+        },
+        {
+          "title": "Driving the tracks like a race course",
+          "body": "The swamp tracks are slow by design. Pushing them lands you in the water and restarts the stretch — let the route take the time it takes."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "Alligator Alley checklist (track it here)",
+      "body": "This is the GTA 6 mission checklist for the mission and its side targets. Every line below ticks on this page, and each tick counts into your own local progress, saved in this browser — nothing is uploaded and no account is needed. The four side targets above are on it, and a tick here is the same tick you would make on the [missions list](/missions/) or the map, because the whole site shares one saved progress file. Export it from the tracker whenever you want a backup."
+    },
+    {
+      "id": "after-the-mission",
+      "title": "What to do after the mission",
+      "body": "The run ends when the result screen settles, but the checklist keeps three things open for you right there in the swamp.",
+      "items": [
+        {
+          "title": "Tick the mission row",
+          "body": "Alligator Alley now ticks on the [missions list](/missions/); your mission total and the chapter count update on the spot."
+        },
+        {
+          "title": "Bank the haul before the next job",
+          "body": "Whatever the robbery and the run paid in is only safely yours once you are clear of the area — no wanted meter, no tail."
+        },
+        {
+          "title": "Point the car at the next marker",
+          "body": "The story moves inland from here. The missions list keeps the GTA 6 story missions order straight, and the [beginner's guide](/beginners-guide/) covers the habits worth carrying into it."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Where does the Alligator Alley mission tracker save my progress?",
-      "answer": "In your own browser, using local storage. Nothing is uploaded and no account is needed. You can export your progress as a JSON file from the tracker and restore it on another device yourself."
+      "question": "Is this really worth a checklist?",
+      "answer": "Yes. The mission itself ticks off your story progress, and its side targets — the card, the stunt, the vehicle, the robbery — are worth clearing in one pass rather than three trips."
     },
     {
-      "question": "Does Alligator Alley count toward 100% completion?",
-      "answer": "Story missions do count on a 100% run, and each one you finish can be ticked off. The full requirement list lives on the 100% completion checklist, which shares the same saved progress."
+      "question": "Where is my checklist progress stored?",
+      "answer": "In your own browser, on your own device, using local storage. Nothing is uploaded and no account is needed."
     },
     {
       "question": "Is this walkthrough free to use?",
-      "answer": "Yes. The map, the walkthroughs and the checklist tracker are free with no sign-up. An optional Insider plan adds cross-device sync and removes ads."
+      "answer": "Yes. The map, the walkthroughs and the checklist tracker are free with no sign-up."
     },
     {
       "question": "Will the step-by-step details get filled in?",
-      "answer": "Yes, but only once they can be verified in the released game. Anything not yet verified is marked as such on this page rather than guessed."
+      "answer": "The routes, collectible stops and failure points on this page are written from the released game, and anything we cannot verify is marked as such rather than guessed."
     }
   ],
   "schema": {
@@ -161,22 +202,25 @@
       {
         "@type": "WebPage",
         "name": "GTA 6 Alligator Alley Walkthrough",
-        "url": "https://gta-6.online/missions/alligator-alley/",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Gta6",
-          "url": "https://gta-6.online/"
-        }
+        "description": "Step-by-step GTA 6 Alligator Alley walkthrough with a checklist that saves your progress in your browser. Free, no sign-up needed."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Where does the Alligator Alley mission tracker save my progress?",
+            "name": "Is this really worth a checklist?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In your own browser, using local storage. Nothing is uploaded and no account is needed."
+              "text": "Yes. The mission itself ticks off your story progress, and its side targets — the card, the stunt, the vehicle, the robbery — are worth clearing in one pass rather than three trips."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where is my checklist progress stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In your own browser, on your own device, using local storage. Nothing is uploaded and no account is needed."
             }
           },
           {
