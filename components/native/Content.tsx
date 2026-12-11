@@ -123,7 +123,10 @@ export function ContentSections({
       {sections
         .filter((s) => !except?.includes(s.id))
         .map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={<RichText body={section.body} />}>
+          // lead renders inline (richLine): Section wraps it in a <p>, so a
+          // block RichText here would nest <p> inside <p> and break
+          // hydration — the same inline pattern HomePage's sections use.
+            <Section key={section.id} id={section.id} title={section.title} lead={<>{richLine(section.body)}</>}>
             {section.table ? <DataTable table={section.table} /> : null}
             {section.steps ? <StepsList steps={section.steps} /> : null}
             {section.items ? (
