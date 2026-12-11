@@ -21,6 +21,7 @@ export default function CollectiblesChecklist({ strings }: { strings: UiStrings 
   const ofType = useMemo(() => markers.filter((m) => m.type === typeId), [markers, typeId]);
   const type = MARKER_TYPES.find((mt) => mt.id === typeId) ?? MARKER_TYPES[0];
   const done = ofType.filter((m) => ticks.has(m.id)).length;
+  const allShown = ofType.length > 0 && ofType.every((m) => ticks.has(m.id));
 
   return (
     <section
@@ -52,6 +53,22 @@ export default function CollectiblesChecklist({ strings }: { strings: UiStrings 
         <p className="cl-progress" aria-hidden="true" hidden>
           {formatMessage(t.checklistTickHint, { done, total: ofType.length })}
         </p>
+        <div className="capability-actions">
+          <button
+            type="button"
+            className="button-primary primary"
+            data-jtbd-action="tick-shown"
+            onClick={() => {
+              const ids = ofType.map((m) => m.id);
+              const allShown = ids.every((id) => ticks.has(id));
+              ids.forEach((id) => {
+                if (ticks.has(id) === allShown) toggle(id);
+              });
+            }}
+          >
+            {allShown ? t.untickAllShownButton : t.tickAllShownButton}
+          </button>
+        </div>
       </div>
 
       <div className="cl-body" data-tool-output>

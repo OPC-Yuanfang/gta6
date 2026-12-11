@@ -29,7 +29,7 @@ export default function MissionsPage({ content, config, route }: NativeRouteProp
             {listSection ? <h2 className="sr-only">{listSection.title}</h2> : null}
             <MissionsLedger strings={strings} />
             {listSection ? (
-              <p className="section-lead"><RichText body={listSection.body} /></p>
+              <div className="section-lead"><RichText body={listSection.body} /></div>
             ) : null}
           </Container>
         </div>

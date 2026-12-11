@@ -50,7 +50,9 @@ export default function LeonidaMapTool({
     setSelectedId((cur) => (cur && visible.some((m) => m.id === cur) ? cur : visible[0]?.id ?? null));
   }, [visible]);
 
-  const selected = useMemo(() => visible.find((m) => m.id === selectedId) ?? null, [visible, selectedId]);
+  // Falls back to the first visible marker so the popup (and its tick
+  // action) is there from the server render, before any effect runs.
+  const selected = useMemo(() => visible.find((m) => m.id === selectedId) ?? visible[0] ?? null, [visible, selectedId]);
 
   const halfW = VIEW.w / (2 * zoom);
   const halfH = VIEW.h / (2 * zoom);
@@ -251,6 +253,7 @@ export default function LeonidaMapTool({
               <button
                 type="button"
                 className={ticked ? "button-secondary popup-tick" : "button-primary popup-tick"}
+                data-jtbd-action="tick-marker"
                 aria-pressed={ticked}
                 onClick={() => {
                   toggle(selected.id);
@@ -297,7 +300,7 @@ export default function LeonidaMapTool({
               spellCheck={false}
             />
             <div className="capability-actions">
-              <button type="submit" className="button-primary primary" data-jtbd-action="tick-items">{t.tickItemsButton}</button>
+              <button type="button" className="button-primary primary" data-jtbd-action="tick-items" onClick={submitTicks}>{t.tickItemsButton}</button>
             </div>
           </div>
           <div className="capability-actions io-row">

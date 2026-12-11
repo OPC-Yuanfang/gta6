@@ -82,6 +82,8 @@ const primary = {
   listTypeLabel: "Collectible type",
   checklistTickHint: "Tick each one you've collected — {done} of {total} ticked.",
   checklistRowLink: "Map marker",
+  tickAllShownButton: "Tick all shown",
+  untickAllShownButton: "Untick all shown",
 
   // Mission ledger (missions index)
   ledgerChapterLabel: "Chapter",

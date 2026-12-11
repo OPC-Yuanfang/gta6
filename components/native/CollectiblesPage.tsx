@@ -29,7 +29,7 @@ export default function CollectiblesPage({ content, config, route }: NativeRoute
             {checklistSection ? <h2 className="sr-only">{checklistSection.title}</h2> : null}
             <CollectiblesChecklist strings={strings} />
             {checklistSection ? (
-              <p className="section-lead"><RichText body={checklistSection.body} /></p>
+              <div className="section-lead"><RichText body={checklistSection.body} /></div>
             ) : null}
           </Container>
         </div>
