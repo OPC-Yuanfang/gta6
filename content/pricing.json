@@ -12,10 +12,7 @@
     {
       "label": "Get Insider",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "insider",
-      "provider": "waffo"
+      "primary": true
     }
   ],
   "sections": [
