@@ -304,10 +304,10 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
               )}
             </div>
 
-                <details className="progress-json" open={ticks.size > 0}>
-              <summary>{t.progressJsonLabel}</summary>
-              <pre data-tool-output>{notice ? notice : tickedJson(ticks)}</pre>
-            </details>
+                <details className="progress-json">
+                  <summary>{t.progressJsonLabel}</summary>
+                  <pre data-tool-output>{notice ? notice : tickedJson(ticks)}</pre>
+                </details>
             <form
               className="tick-by-id"
               onSubmit={(e) => {
@@ -316,18 +316,23 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
               }}
             >
               <label className="rail-label" htmlFor="tracker-tick-item">
-                {t.tickItemLabel}
+                {t.tickItemChooseLabel}
               </label>
               <div className="tick-row">
-                <input
+                <select
                   id="tracker-tick-item"
-                  type="text"
                   data-tool-input="tick-item"
-                  className="text-input"
-                  placeholder={t.tickItemPlaceholder}
+                  className="rail-select"
                   value={tickId}
                   onChange={(e) => setTickId(e.target.value)}
-                />
+                >
+                  <option value="">{t.tickItemPrompt}</option>
+                  {visible.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name}
+                    </option>
+                  ))}
+                </select>
                 <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
                   {t.tickButton}
                 </button>
@@ -450,6 +455,7 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
             value={listType}
             onChange={(e) => {
               setListType(e.target.value as ListType);
+              setListTickId("");
             }}
           >
             <option value="hidden-packages">{t.legendHiddenPackages}</option>
@@ -473,18 +479,23 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
           }}
         >
           <label className="rail-label" htmlFor="lists-tick-item">
-            {t.tickItemLabel}
+            {t.tickItemChooseLabel}
           </label>
           <div className="tick-row">
-            <input
+            <select
               id="lists-tick-item"
-              type="text"
               data-tool-input="tick-item"
-              className="text-input"
-              placeholder={t.tickItemPlaceholder}
+              className="rail-select"
               value={listTickId}
               onChange={(e) => setListTickId(e.target.value)}
-            />
+            >
+              <option value="">{t.tickItemPrompt}</option>
+              {listItems.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name}
+                </option>
+              ))}
+            </select>
             <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
               {t.tickButton}
             </button>

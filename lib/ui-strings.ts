@@ -49,6 +49,8 @@ const primary = {
   listLabel: "Checklist",
   tickItemLabel: "Item id to tick",
   tickItemPlaceholder: "e.g. collectible-card-12",
+  tickItemChooseLabel: "Item to tick",
+  tickItemPrompt: "Pick an item",
   tickButton: "Tick it",
   untickButton: "Untick it",
   marked: "Ticked {id}.",
