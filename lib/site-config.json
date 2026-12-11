@@ -2119,13 +2119,13 @@
     }
   ],
   "footerNote": "Gta6 is an independent fan-made tracker, not affiliated with Rockstar Games or Take-Two. Your checklist progress is stored only in your own browser.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "cloudflare": "7c8e8c8404cb4634a185b7d3dd456484",
     "plausible": {

@@ -1,8 +1,8 @@
 {
   "title": "GTA 6 Cash and Carry Walkthrough — Step-by-Step Guide | Gta6",
-  "description": "Cash and Carry walkthrough for GTA 6: the setup, what to watch for, and a free mission checklist that saves each tick in your browser. No sign-up.",
+  "description": "Cash and Carry walkthrough for GTA 6: where the Cash and Carry mission starts, its objectives step by step, the collectibles and rewards around it, and a free checklist that saves each tick in your browser. No sign-up.",
   "h1": "GTA 6 Cash and Carry Walkthrough",
-  "heroText": "Cash and Carry is a story mission in Grand Theft Auto VI's Leonida campaign. This page tells you what kind of job it is, how the game's systems shape your run through it, and how to mark it done on your free mission checklist — your ticks stay in your browser.",
+  "heroText": "The Cash and Carry mission is a story job in Grand Theft Auto VI's Leonida campaign. This page walks you through where it starts, what it asks of you, the collectibles you can sweep nearby, and the rewards it pays into — then marks it done on your free mission checklist. Your ticks stay in your browser.",
   "ctas": [
     {
       "label": "Tick it off on the missions list",
@@ -10,57 +10,49 @@
       "primary": true
     },
     {
-      "label": "Browse the money guide",
-      "href": "/money/",
+      "label": "Open the interactive map",
+      "href": "/#tool",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "answer",
-      "title": "Cash and Carry at a glance",
-      "body": "A [Cash and Carry](/missions/cash-and-carry/) job rewards the same discipline every GTA 6 score does: plan the exit before the take. The facts below are what the released game supports; anything we have not verified in a live session stays unconfirmed rather than guessed.",
+      "id": "location",
+      "title": "Where the Cash and Carry mission starts and how to trigger it",
+      "body": "The [Cash and Carry mission](/missions/cash-and-carry/) belongs to Grand Theft Auto VI's story campaign — 93 missions across five chapters in Leonida. Story jobs like this one open the same way: the campaign reaches them, a mission marker appears on your in-game map, and walking into the marker starts the job. The table below keeps what the released game supports apart from what we have not yet verified in a live run.",
       "table": {
-        "caption": "Cash and Carry, mission facts",
-        "columns": [
-          "Fact",
-          "What we know",
-          "Status"
-        ],
+        "caption": "Cash and Carry: where it starts and how it triggers",
+        "columns": ["Question", "What we know", "Status"],
         "rows": [
           {
             "cells": [
-              "Mission type",
-              "One of the 93 story missions across GTA VI's five chapters",
+              "How it triggers",
+              "Story missions across GTA VI's 93-mission, five-chapter campaign open from map markers as you progress",
               "working"
             ],
-            "recordKey": "cash-and-carry-type",
-            "evidenceRefs": [
-              "ev_048"
-            ],
+            "recordKey": "cash-and-carry-trigger",
+            "evidenceRefs": ["ev_048"],
             "observedAt": "2026-12-08",
             "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
           },
           {
             "cells": [
-              "Replayable",
-              "No standard replay for story missions; keep a manual save first",
-              "working"
-            ],
-            "recordKey": "cash-and-carry-replay",
-            "evidenceRefs": [
-              "ev_048"
-            ],
-            "observedAt": "2026-12-08",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
-          },
-          {
-            "cells": [
-              "Money earned",
-              "Story payouts feed the money guide's phase tracking; exact figures vary by run",
+              "Exact starting point",
+              "Not verified in a source we can cite yet; your in-game map marker list is the source of truth on the day you play",
               "unconfirmed"
             ],
-            "recordKey": "cash-and-carry-payout",
+            "recordKey": "cash-and-carry-start",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          },
+          {
+            "cells": [
+              "Can you lose it?",
+              "No evidence a story mission can be lost for good — but GTA VI has no standard replay, so keep a manual save before you start",
+              "working"
+            ],
+            "recordKey": "cash-and-carry-missable",
+            "evidenceRefs": ["ev_048"],
             "observedAt": "2026-12-08",
             "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
           }
@@ -69,34 +61,108 @@
       }
     },
     {
-      "id": "tips",
-      "title": "How to play it well",
-      "body": "Cash and Carry is a money job, and GTA 6's systems make the quiet route the profitable one.",
+      "id": "objectives",
+      "title": "Cash and Carry objectives, step by step",
+      "body": "A full objective list for this mission is not confirmed in a source we can cite yet, so these steps follow the shape every GTA 6 story job takes — each one applies safely to your run through Cash and Carry, and the money ones matter twice over on a score like this.",
       "steps": [
         {
-          "title": "Go in with a plan for the Heat",
-          "body": "The wanted meter responds to what police can prove: your look, your car, whether your partner was there. Cleaning up after a Cash and Carry score costs less than outrunning a five-star search."
+          "title": "Trigger it from the map",
+          "body": "Open your map, find the mission marker and start the Cash and Carry mission. Save first: story missions have no standard replay in GTA VI, so a manual save is your only route back into one."
         },
         {
-          "title": "Count the payout toward your next move",
-          "body": "Story money funds the purchases the [money guide](/money/) tracks by phase. A score like this one is a step in that ladder, not pocket change."
+          "title": "Follow the marked objectives",
+          "body": "The HUD points you at each objective in turn — stay with the marker and the mission keeps moving. If a choice appears, take it only after a save: decisions can affect both outcomes and Jason and Lucia's relationship."
         },
         {
-          "title": "Keep the manual save habit",
-          "body": "No story mission replays. Save before the mission's decision, and you can see both sides of any choice it offers."
+          "title": "Keep the Heat low on a money job",
+          "body": "Cash and Carry is a money job, and GTA 6's systems make the quiet route the profitable one: the wanted meter responds to what police can prove — your look, your car, whether your partner was there. Cleaning up after the score costs less than outrunning a five-star search."
+        },
+        {
+          "title": "Finish and tick it off",
+          "body": "When the mission's result screen settles, mark it done on the checklist below. The tick reaches your [missions list](/missions/) and the [interactive map](/) at the same time."
         }
       ]
     },
     {
-      "id": "track-it",
-      "title": "Track it on the missions list",
-      "body": "Tick Cash and Carry on the [missions list](/missions/) and your completion counts update immediately. The same saved progress drives the [interactive map](/) and the [100% checklist](/100-completion/), and your beginner questions belong on the [beginner's guide](/beginners-guide/). Progress never leaves your browser unless you export it as JSON yourself."
+      "id": "collectibles",
+      "title": "Cash and Carry collectibles and missable items",
+      "body": "Cash and Carry collectibles are the tickable map items you can sweep in and around the mission — collectible cards, stunt spots, vehicles and robberies all live on our [interactive map](/) as markers with names and sources. Exactly which of them sit inside this mission's own route is not confirmed yet, so the honest play is to sweep the surrounding markers with the map checklist before you move on. The checklist tool below is the same tracker the map uses: tick an item here and it counts there too.",
+      "items": [
+        {
+          "title": "Collectible cards",
+          "body": "Tickable markers on the [interactive map](/); the ones nearest this mission are on the checklist below."
+        },
+        {
+          "title": "Stunt spots",
+          "body": "Each stunt is one marker — tick it once you have landed it, and your completion counts update everywhere."
+        },
+        {
+          "title": "Vehicles",
+          "body": "Tracked per vehicle on the map; grabbing one near this mission is a two-second detour worth taking before you leave the area."
+        },
+        {
+          "title": "Robberies",
+          "body": "Register on the map as their own markers — a natural fit around a score like this one, and one tick each once done."
+        }
+      ]
+    },
+    {
+      "id": "rewards",
+      "title": "Cash and Carry rewards and what unlocks next",
+      "body": "Cash and Carry rewards come in two kinds: the story progress finishing a chapter job unlocks, and the money it pays into. The campaign side is confirmed; the payout is not, so we do not print a number we cannot stand behind — story income is best tracked against the phase goals in our [money guide](/money/), and a score like this one is a step in that ladder, not pocket change.",
+      "table": {
+        "caption": "Cash and Carry: rewards and unlocks",
+        "columns": ["Reward", "What we know", "Status"],
+        "rows": [
+          {
+            "cells": [
+              "Campaign progress",
+              "Finishing this story mission advances the chapter it belongs to and opens what comes next in the campaign",
+              "working"
+            ],
+            "recordKey": "cash-and-carry-progress",
+            "evidenceRefs": ["ev_048"],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          },
+          {
+            "cells": [
+              "Cash payout",
+              "No fixed figure for this mission is verified; treat story income as funding for the [money guide](/money/)'s phase goals",
+              "unconfirmed"
+            ],
+            "recordKey": "cash-and-carry-payout",
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          },
+          {
+            "cells": [
+              "Choices that carry over",
+              "Decisions can affect outcomes and the couple's relationship, and the campaign has multiple endings",
+              "working"
+            ],
+            "recordKey": "cash-and-carry-choices",
+            "evidenceRefs": ["ev_033"],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.ign.com/wikis/grand-theft-auto-6"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
     }
   ],
   "faq": [
     {
-      "question": "What is Cash and Carry in GTA 6?",
+      "question": "What is the Cash and Carry mission in GTA 6?",
       "answer": "Cash and Carry is one of the 93 story missions in Grand Theft Auto VI, played through Jason and Lucia's campaign in Leonida. It fits into the money-earning ladder our money guide tracks by phase, and you can mark it complete on the free missions list without signing up."
+    },
+    {
+      "question": "What rewards does Cash and Carry give?",
+      "answer": "Cash and Carry rewards the campaign first: finishing it advances its chapter and opens what comes next. A fixed cash figure is not verified, so we do not print one — treat the payout as funding for the phase goals in our money guide."
+    },
+    {
+      "question": "Are there collectibles in Cash and Carry I could miss?",
+      "answer": "Cash and Carry collectibles are the tickable map markers around the mission — collectible cards, stunts, vehicles and robberies. Which sit inside the route itself is unconfirmed, so sweep the surrounding markers with the interactive map checklist. Nothing ticks itself: every item needs its own tick, and your progress stays in your browser until you export it."
     },
     {
       "question": "How much money does Cash and Carry pay?",
