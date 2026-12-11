@@ -333,14 +333,14 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
                     </option>
                   ))}
                 </select>
-                <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
+                <button type="submit" className="button-primary" data-jtbd-action="tick-item">
                   {t.tickButton}
                 </button>
               </div>
             </form>
         <div className="progress-io">
               <div className="capability-actions">
-                <button type="button" className="button-primary" onClick={exportProgress}>
+                <button type="button" className="button-secondary" onClick={exportProgress}>
                   {t.exportButton}
                 </button>
                 <label className="dropzone">

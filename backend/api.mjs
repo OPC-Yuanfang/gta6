@@ -815,6 +815,7 @@ export async function handleApi(request, env, url) {
         if (request.method === "GET") return handleSyncGet(request, env);
         if (request.method === "PUT") return handleSyncPut(request, env);
         return methodNotAllowed();
+      case "contact":
       case "_site/contact":
         return request.method === "POST" ? handleContact(request, env) : methodNotAllowed();
       case "_site/events":

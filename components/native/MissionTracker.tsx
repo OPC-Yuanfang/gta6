@@ -236,14 +236,14 @@ export default function MissionTracker({
             value={tickId}
             onChange={(e) => setTickId(e.target.value)}
           />
-          <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
+          <button type="submit" className="button-primary" data-jtbd-action="tick-item">
             {t.tickButton}
           </button>
         </div>
       </form>
 
       <div className="capability-actions">
-        <button type="button" className="button-primary" onClick={exportProgress}>
+        <button type="button" className="button-secondary" onClick={exportProgress}>
           {t.exportButton}
         </button>
         <label className="dropzone">
