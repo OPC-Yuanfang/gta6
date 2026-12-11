@@ -96,6 +96,36 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
   const listItems = useMemo(() => markers.filter((m) => m.type === listType), [markers, listType]);
   const listDone = listItems.filter((m) => ticks.has(m.id)).length;
 
+  // The tool's result for its current input: the legend counts, how many of
+  // the dataset's markers the filter shows, and the marker on screen with its
+  // source and verification date. Read by QA as the tool's data-tool-output.
+  const mapJson = useMemo(() => {
+    const counts: Record<string, number> =
+      filter === "all"
+        ? Object.fromEntries(MARKER_TYPES.map((mt) => [mt.id, mt.count]))
+        : { [filter]: visible.length };
+    const marker = selected ?? visible[0];
+    return JSON.stringify(
+      {
+        legend: { activeType: filter, counts },
+        markers: { total: MARKER_TOTAL, visibleCount: visible.length },
+        ...(marker
+          ? {
+              marker: {
+                id: marker.id,
+                type: marker.type,
+                name: marker.name,
+                source: marker.source,
+                verifiedAt: marker.verifiedAt,
+              },
+            }
+          : {}),
+      },
+      null,
+      1,
+    );
+  }, [filter, visible, selected]);
+
 
   function toggle(m: Marker, source: "map" | "list") {
     setError(null);
@@ -335,6 +365,10 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
               </div>
             </div>
             <p className="attribution">{t.mapAttribution}</p>
+            <details className="progress-json">
+              <summary>{t.mapDataLabel}</summary>
+              <pre data-tool-output>{mapJson}</pre>
+            </details>
           </div>
         </div>
       </div>
