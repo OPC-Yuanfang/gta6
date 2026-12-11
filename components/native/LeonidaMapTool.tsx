@@ -51,7 +51,10 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
   const [selected, setSelected] = useState<Marker | null>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [tickId, setTickId] = useState("");
   const [listType, setListType] = useState<ListType>("hidden-packages");
+  const [listTickId, setListTickId] = useState("");
+  const [listStatus, setListStatus] = useState<string | null>(null);
   const [zoom, setZoom] = useState(1);
   const [centre, setCentre] = useState({ x: VIEW.w / 2, y: VIEW.h / 2 });
   const fileInput = useRef<HTMLInputElement>(null);
@@ -126,6 +129,19 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
     );
   }, [filter, visible, selected]);
 
+  const listFirst = listItems[0] ?? null;
+  const listJson = JSON.stringify(
+    {
+      items: { total: listItems.length, ...(listFirst ? { 0: { markerHref: `#marker-${listFirst.id}` } } : {}) },
+      counts: { byType: { [listType]: String(listDone) } },
+      checked: [...ticks].filter((tid) => listItems.some((m) => m.id === tid)).sort(),
+    },
+    null,
+    1,
+  );
+
+  const listState = listStatus === t.unknownId ? "error" : "result";
+
 
   function toggle(m: Marker, source: "map" | "list") {
     setError(null);
@@ -142,6 +158,19 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
     setStatus(formatMessage(t.marked, { id: m.id }));
     setSelected(m);
     if (source === "map") trackEvent("tool:marker-open", { marker: m.type });
+  }
+
+  function tickByText(raw: string) {
+    const id = raw.trim().toLowerCase();
+    if (!id) return;
+    if (!allIds.has(id)) {
+      setError(t.unknownId);
+      setStatus(null);
+      return;
+    }
+    setError(null);
+    setTicks((prev) => new Set(prev).add(id));
+    setStatus(formatMessage(t.marked, { id }));
   }
 
   function exportProgress() {
@@ -275,7 +304,36 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
               )}
             </div>
 
-            <div className="progress-io">
+                <details className="progress-json" open={ticks.size > 0}>
+              <summary>{t.progressJsonLabel}</summary>
+              <pre data-tool-output>{notice ? notice : tickedJson(ticks)}</pre>
+            </details>
+            <form
+              className="tick-by-id"
+              onSubmit={(e) => {
+                e.preventDefault();
+                tickByText(tickId);
+              }}
+            >
+              <label className="rail-label" htmlFor="tracker-tick-item">
+                {t.tickItemLabel}
+              </label>
+              <div className="tick-row">
+                <input
+                  id="tracker-tick-item"
+                  type="text"
+                  data-tool-input="tick-item"
+                  className="text-input"
+                  placeholder={t.tickItemPlaceholder}
+                  value={tickId}
+                  onChange={(e) => setTickId(e.target.value)}
+                />
+                <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
+                  {t.tickButton}
+                </button>
+              </div>
+            </form>
+        <div className="progress-io">
               <div className="capability-actions">
                 <button type="button" className="button-primary" onClick={exportProgress}>
                   {t.exportButton}
@@ -378,7 +436,7 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
         aria-label={t.listLabel}
         data-capability="collectible-lists"
         data-operation="tool-spec"
-        data-state="result"
+        data-state={listState}
       >
         <div className="lists-head">
           <h3 className="rail-title">{t.listLabel}</h3>
@@ -399,6 +457,43 @@ export default function LeonidaMapTool({ strings }: { strings: UiStrings }) {
             <option value="stunts">{t.legendStuntJumps}</option>
           </select>
         </div>
+        <form
+          className="tick-by-id"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const id = listTickId.trim().toLowerCase();
+            if (!id) return;
+            const m = markers.find((mk) => mk.id === id && mk.type === listType);
+            if (!m) {
+              setListStatus(t.unknownId);
+              return;
+            }
+            setTicks((prev) => new Set(prev).add(m.id));
+            setListStatus(formatMessage(t.marked, { id: m.id }));
+          }}
+        >
+          <label className="rail-label" htmlFor="lists-tick-item">
+            {t.tickItemLabel}
+          </label>
+          <div className="tick-row">
+            <input
+              id="lists-tick-item"
+              type="text"
+              data-tool-input="tick-item"
+              className="text-input"
+              placeholder={t.tickItemPlaceholder}
+              value={listTickId}
+              onChange={(e) => setListTickId(e.target.value)}
+            />
+            <button type="submit" className="button-secondary" data-jtbd-action="tick-item">
+              {t.tickButton}
+            </button>
+          </div>
+        </form>
+        <details className="progress-json">
+          <summary>{t.listDataLabel}</summary>
+          <pre data-tool-output>{listJson}</pre>
+        </details>
         <div>
           <ul className="checklist" role="list">
             {listItems.map((m) => {
