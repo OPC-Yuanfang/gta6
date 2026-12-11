@@ -1,0 +1,41 @@
+{
+  "title": "Cookies — Gta6",
+  "description": "How Gta6 uses cookies: no tracking cookies, progress stored in your browser, and payment cookies from Stripe during checkout only.",
+  "h1": "Cookies on Gta6",
+  "heroText": "This site runs without tracking cookies. Here is exactly what is stored on your device and when.",
+  "ctas": [
+    {
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What is stored on your device",
+      "body": "Your map progress and checklist checkmarks are saved in your browser's local storage, on your device only. Clearing your browser data erases them, so export a backup first if you want to keep your progress."
+    },
+    {
+      "id": "cookies-we-set",
+      "title": "Cookies this site sets",
+      "body": "None for everyday use. The pages you visit here are not tracked and no advertising cookies are set, for free visitors and Insider members alike."
+    },
+    {
+      "id": "payment-cookies",
+      "title": "Cookies from checkout",
+      "body": "If you buy Insider, the checkout runs on Stripe, which may set cookies needed to process the payment securely. Those cookies come from Stripe and are governed by Stripe's own policies."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookies on Gta6",
+    "url": "https://gta-6.online/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Gta6",
+      "url": "https://gta-6.online/"
+    }
+  }
+}

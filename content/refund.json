@@ -1,0 +1,57 @@
+{
+  "title": "Refund Policy — Gta6",
+  "description": "Gta6 refunds: request a full refund within 14 days of buying Insider, through the contact page form. No questions about your reasons asked.",
+  "h1": "Refund policy",
+  "heroText": "If Insider is not right for you, you can have your money back within 14 days of purchase.",
+  "ctas": [
+    {
+      "label": "Request a refund on the contact page",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Back to pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-refund",
+      "title": "How to request one",
+      "body": "Write to us through the message form on the contact page within 14 days of your purchase. Include the email address you used at checkout so we can find the payment.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email you paid with and, if you have it, the order confirmation. That is enough for us to process the refund."
+        },
+        {
+          "title": "What happens next",
+          "body": "We confirm and refund the full $9.99 to your original payment method. The plan ends with the refund; your saved progress stays in your browser."
+        }
+      ],
+      "image": {
+        "src": "/images/console-livingroom.png",
+        "alt": "A living room with a game console, where refunded players keep playing on the free plan",
+        "credit": "Abdullah Karataş via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/room-full-of-old-electronics-19518249/"
+      }
+    },
+    {
+      "id": "after-refund",
+      "title": "After a refund",
+      "body": "A refunded Insider plan ends immediately, and the site returns to the free experience: the full map and checklists, with progress saved locally as before. You can subscribe again at any time."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund policy",
+    "url": "https://gta-6.online/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Gta6",
+      "url": "https://gta-6.online/"
+    }
+  }
+}

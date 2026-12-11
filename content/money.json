@@ -1,0 +1,206 @@
+{
+  "title": "GTA 6 Money Guide — Ways to Make Money, Tracked by Phase",
+  "description": "A GTA 6 money guide organized by story phase: every way money comes in, each one a checklist item you tick off as you earn it. Free, no sign-up.",
+  "h1": "GTA 6 Money Guide",
+  "heroText": "This GTA 6 money guide lists every way money comes in across the story, sorted by phase. Each method is a checklist item: tick it off when the cash lands, and your progress stays in this browser. GTA 6 launched on November 19, 2026 for PlayStation 5 and Xbox Series X|S, and every earning method below is live in the shipped game. Nothing here costs anything and no account is needed.",
+  "ctas": [
+    {
+      "label": "Track my money methods",
+      "href": "/money/",
+      "primary": true
+    },
+    {
+      "label": "Open the interactive map",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "How the money guide works",
+      "body": "The page is a working tracker, not a wall of text. Pick your phase, read what each method pays and when it unlocks, and tick the box when you have done it. The counter at the top updates as you go, and the whole list exports as a JSON file you can back up or move to another device.",
+      "steps": [
+        {
+          "title": "Pick your phase",
+          "body": "Methods are grouped by where you are in the story, so the list only shows what is available to you right now. Starting out means missions and street-level work; mid-game opens businesses; endgame is about squeezing the last payouts."
+        },
+        {
+          "title": "Tick what you have earned",
+          "body": "Every method has a checkbox beside it. One click marks it done, and the completion count updates. Checked items stay checked when you close the tab, because the tracker writes to your browser's local storage and nothing leaves your device."
+        },
+        {
+          "title": "Back up or move your progress",
+          "body": "Export your checklist as a JSON file whenever you want a copy, and restore it on another device later. The same file format backs up the collectibles checklist and the mission tracker across the site, so one export covers everything you have ticked."
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "title": "Every way to make money, by phase",
+      "body": "The list below covers the earning methods the game gives you from the first hour to the credits. Each item names what you do, roughly when it unlocks, and what makes it worth your time. Tick each one in the tracker as you bank it.",
+      "items": [
+        {
+          "title": "Story mission payouts",
+          "body": "Every story mission you complete for Jason and Lucia pays out, and the amounts climb as the plot moves from small scores to the conspiracy that runs across Leonida. Replaying the story beats on this site's [mission walkthroughs](/missions/) tells you what each job asks before you start it."
+        },
+        {
+          "title": "Robberies and holdups",
+          "body": "The game lets you rob establishments and steal from people on the street, and a holdup pays instantly with no mission setup. Small hits add up early, and stores restock so the same target can pay again later."
+        },
+        {
+          "title": "Story-critical scores",
+          "body": "The main plot builds toward larger scores, including the job that goes wrong in the opening and the operations the conspiracy pulls Jason and Lucia into. These pay far more than street work and arrive on the game's schedule, so the tracker marks them as phase goals rather than busywork."
+        },
+        {
+          "title": "Vehicle sales",
+          "body": "Stolen vehicles can be sold, and your owned vehicles sell back for their value. GTA+ members on console get a 10% increase on owned vehicle sales, so a car worth $10,000 returns $11,000 with the membership active."
+        },
+        {
+          "title": "Business ownership",
+          "body": "As the story opens up Leonida you can own businesses, which work as their own income streams once they are yours. The plot offers them at set points, and each one you take on is a separate stream to run; the tracker treats each business as its own checklist item."
+        },
+        {
+          "title": "GTA+ membership perks",
+          "body": "GTA+ is an optional paid membership on console. Its money-relevant perks are a 10% boost on owned vehicle sales and a 10% discount at select stores across Leonida, including weapons and clothes shops and vehicle mod shops. Free scooter and bike rentals cut travel costs, though they save pennies next to the sales boost."
+        },
+        {
+          "title": "Side activities",
+          "body": "Fishing, scuba diving, kayaking and other free-roam activities around the state pay their own rewards. They are slower than a heist but always available, which makes them the filler between missions."
+        },
+        {
+          "title": "100% completion rewards",
+          "body": "Chasing the full completion list pays along the way: collectibles and completion goals each carry their own rewards. If you are aiming for the trophy anyway, the money follows from the same work, and the [100% completion checklist](/100-completion/) tracks the requirements item by item."
+        }
+      ],
+      "table": {
+        "caption": "GTA+ perks that change your money numbers",
+        "columns": [
+          "Perk",
+          "Effect on your money",
+          "Where it applies"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Increased sell value",
+              "10% more on owned vehicle sales",
+              "Console, active GTA+ membership"
+            ],
+            "status": "working",
+            "recordKey": "gtaplus-vehicle-sell-bonus",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.rockstargames.com/VI/gta-plus"
+          },
+          {
+            "cells": [
+              "Store discounts",
+              "10% off at select businesses, including weapons, clothes and vehicle mod shops",
+              "Console, active GTA+ membership"
+            ],
+            "status": "working",
+            "recordKey": "gtaplus-store-discounts",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.rockstargames.com/VI/gta-plus"
+          },
+          {
+            "cells": [
+              "Transit and rentals",
+              "Free scooter and bike rentals, rideshare perks, metro benefits",
+              "Console, active GTA+ membership"
+            ],
+            "status": "working",
+            "recordKey": "gtaplus-transit-bonuses",
+            "evidenceRefs": [
+              "ev_032"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.rockstargames.com/VI/gta-plus"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "early-game",
+      "title": "Your first hours: what actually pays",
+      "body": "Early money is mission money. The opening chapters hand you work in small, reliable doses, and the fastest path is to keep moving through the story instead of grinding street robberies for pocket change. Three early walkthroughs on this site cover the jobs most players hit first:",
+      "steps": [
+        {
+          "title": "Landing Bad",
+          "body": "The story's early job, walked through step by step in the [Landing Bad walkthrough](/missions/landing-bad/). Read it before you start so you know the objectives and the choices the mission offers."
+        },
+        {
+          "title": "Cash and Carry",
+          "body": "A cash-focused early mission. The [Cash and Carry walkthrough](/missions/cash-and-carry/) lists each objective in order, so you finish it in one run instead of restarting."
+        },
+        {
+          "title": "Alligator Alley",
+          "body": "A longer early job out in the state. The [Alligator Alley walkthrough](/missions/alligator-alley/) covers the route and the stages where players most often lose time or health."
+        },
+        {
+          "title": "Then open the map",
+          "body": "Once the story is moving, mark the collectible spawns near your route on the [interactive map](/) and grab them between missions. Collectibles count toward completion, so the detour is never wasted. New players who want the wider picture should start with the [beginner's guide](/beginners-guide/) instead of hunting payouts alone."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need GTA+ to make money in GTA 6?",
+      "answer": "No. Every earning method on this page works without any membership. GTA+ is an optional paid subscription on console whose money perks are a 10% boost on owned vehicle sales and 10% store discounts. It speeds things up; it does not unlock anything the base game withholds."
+    },
+    {
+      "question": "Where is my checklist progress saved?",
+      "answer": "In your own browser, in local storage. Nothing is uploaded and no account exists. Close the tab, come back next week, and your ticks are still there on the same device and browser."
+    },
+    {
+      "question": "Can I move my money guide progress to another device?",
+      "answer": "Yes. Export your checklist as a JSON file from the tracker and restore that file on the other device. The export also carries your collectibles and mission progress, because every tracker on the site shares the same saved file."
+    },
+    {
+      "question": "Is this money guide free to use?",
+      "answer": "Yes. The guide, the tracker and the map are free with no sign-up. The site sells one optional yearly plan, Insider, that adds cross-device sync so your progress follows you between devices; the free tracker already keeps everything on the device you are using."
+    },
+    {
+      "question": "What earns the most money in the fastest time?",
+      "answer": "Story-critical scores, once the plot reaches them. Early on, nothing beats simply playing the missions in order, because mission payouts scale with the story while street robberies stay small. The tracker's phase grouping keeps you on the highest-paying work available at your point in the game."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "GTA 6 Money Guide — Ways to Make Money, Tracked by Phase",
+        "description": "Every way money comes in across the GTA 6 story, sorted by phase, each method a checklist item you tick off. Free, no sign-up.",
+        "author": {
+          "@type": "Organization",
+          "name": "Gta6"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Gta6"
+        },
+        "url": "https://gta-6.online/money/",
+        "mainEntityOfPage": "https://gta-6.online/money/",
+        "about": {
+          "@type": "VideoGame",
+          "name": "Grand Theft Auto VI",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Rockstar Games"
+          },
+          "gamePlatform": "PlayStation 5, Xbox Series X|S",
+          "datePublished": "2026-11-19"
+        }
+      }
+    ]
+  }
+}

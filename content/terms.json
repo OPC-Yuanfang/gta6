@@ -1,72 +1,63 @@
 {
-  "title": "Terms of Use | Gta6",
-  "description": "The rules for using Gta6: what the site is, who owns the game content it describes, what Pro subscribers buy, and the limits of the site's liability.",
-  "h1": "Terms of Use",
-  "heroText": "Gta6 is an independent fan site run by its owner. By using the site you agree to the terms on this page.",
-  "ctas": [
-    {
-      "label": "Read the privacy policy",
-      "href": "/privacy/",
-      "primary": true
-    }
-  ],
+  "title": "Terms of Use — Gta6",
+  "description": "Gta6 is an independent guide site, not affiliated with Rockstar Games or Take-Two. These terms cover what the site provides, what it does not promise, and how its content may be used.",
+  "h1": "Terms of use for Gta6",
+  "heroText": "Gta6 is an independent companion site for Grand Theft Auto VI, run by its owner. By using it you accept the terms below.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-this-site-is",
-      "title": "What this site is",
-      "body": "Gta6 offers an interactive Leonida map, collectible checklists, mission walkthroughs and guides for Grand Theft Auto VI. It is not affiliated with, sponsored or endorsed by Rockstar Games. Grand Theft Auto, GTA and related marks belong to their owner; names are used here descriptively to help players find information."
+      "id": "what-the-site-provides",
+      "title": "What this site provides",
+      "body": "An interactive map, collectibles checklists, mission walkthroughs, a money guide and a cheat codes list, all offered free and without sign-up. The site's data is gathered from public sources and checked by hand; it is provided as-is, without a promise that every marker or step is correct. Spotted errors go through the [contact form](/contact/)."
     },
     {
-      "id": "site-content",
-      "title": "Content you may and may not do",
-      "body": "You may use the map, checklists and guides for your own play. You may quote short passages with a link back. You may not republish the site's marker dataset, walkthroughs or pages wholesale, or present them as your own work.",
-      "items": [
-        {
-          "title": "User progress",
-          "body": "Your checkmarks and exported files are yours; the site makes no claim over them."
-        },
-        {
-          "title": "Messages you send",
-          "body": "Messages through the contact form may be used to correct or improve the site's content, without publishing your identity."
-        }
-      ]
+      "id": "independence",
+      "title": "Independence and trademarks",
+      "body": "Gta6 is not affiliated with, endorsed by, or connected to Rockstar Games or Take-Two Interactive. Grand Theft Auto, GTA and all related names are trademarks of their owners, named here for identification only. Nothing on this site is official game material."
     },
     {
-      "id": "pro-terms",
-      "title": "Gta6 Pro",
-      "body": "Pro is a subscription that syncs checklist progress across up to 10 devices and removes ads. It costs $2.99 a month or $29.99 a year, billed in advance through the payment provider, and it can be cancelled anytime: access runs to the end of the paid period. The full billing terms sit on the [Pro pricing](/pricing/) page.",
-      "items": [
-        {
-          "title": "Refunds",
-          "body": "A request made shortly after a charge, through the contact page, is judged on its own facts; recurring charges already used are not refundable by default."
-        },
-        {
-          "title": "Fair use",
-          "body": "Sync is for one person's own devices, not for shared accounts."
-        }
-      ]
+      "id": "acceptable-use",
+      "title": "How you may use the site",
+      "body": "Use the tools and copy the progress file for your own play. You may not resell the site's data, republish its walkthrough pages as your own, or use the site to distribute cheats, pirated files or anything else unlawful. The checklist pages link out to sources; those sources carry their own terms."
     },
     {
       "id": "no-warranty",
-      "title": "Accuracy and liability",
-      "body": "Game content changes with updates, and the site's guide pages, including its money guide, may lag behind a patch. Content is provided as it is, without a warranty of accuracy or fitness for a purpose. The site is not liable for losses that follow from relying on it, to the fullest extent the law allows.",
-      "items": [
-        {
-          "title": "Corrections",
-          "body": "Spotted something wrong? The contact form is the fastest way to get it fixed."
-        }
-      ]
+      "title": "No warranty, no liability",
+      "body": "The site is provided without warranty of any kind. Game content changes with patches, so a marker position or a walkthrough step may be out of date; the site says when each piece was last checked. You play and plan with it at your own judgment, and the site's owner is not liable for time lost to a wrong marker.",
+      "image": {
+        "src": "/images/folded-street-map.png",
+        "alt": "A creased paper map opened on a table",
+        "credit": "Marina Leonova via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-creased-world-map-7634860/"
+      }
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may change as the site grows. The current version is always this page, and continued use after a change means you accept it. Questions about the terms go to the same [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Use",
-    "url": "https://gta-6.online/terms/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Gta6",
-      "url": "https://gta-6.online/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Terms of use for Gta6",
+        "author": {
+          "@type": "Organization",
+          "name": "Gta6"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Gta6",
+          "url": "https://gta-6.online/"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "url": "https://gta-6.online/terms/",
+        "name": "Terms of Use — Gta6"
+      }
+    ]
   }
 }

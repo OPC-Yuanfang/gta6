@@ -1,8 +1,8 @@
 {
-  "title": "GTA 6 Beginner's Guide — Tips & Tricks | Gta6",
-  "description": "New to GTA 6? This beginner's guide covers settings, money, early missions and collectibles, plus how the free Gta6 map and checklist track every step for you.",
-  "h1": "GTA 6 Beginner's Guide — Tips & Tricks",
-  "heroText": "Every GTA 6 player starts the same way: dropped into Leonida with two leads, a half-full wallet and no idea which collectible to chase first. This GTA 6 beginners guide walks your first hours in order, and every tip links back to the [free interactive map](/) and the checklists you can tick off as you play.",
+  "title": "GTA 6 Beginner's Guide — Starter Tips That Actually Help | Gta6",
+  "description": "A GTA 6 beginners guide for your first hours in Leonida: which missions to open first, how money actually arrives, and how to track every collectible you pick up for free.",
+  "h1": "GTA 6 Beginner's Guide — Starter Tips That Actually Help",
+  "heroText": "",
   "ctas": [
     {
       "label": "Open the interactive map",
@@ -10,79 +10,154 @@
       "primary": true
     },
     {
-      "label": "See the 100% completion checklist",
-      "href": "/100-completion/",
+      "label": "Plan your money grind",
+      "href": "/money/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "answer",
-      "title": "Start here",
-      "body": "If you just bought GTA 6 and want to start strong, the short answer is: set your controls and difficulty first, follow the story missions in order, and tick collectibles off a checklist as you pass them instead of hunting them at the end. This GTA 6 beginners guide gives you those steps in order, and the [free interactive map](/) keeps a checklist for every collectible type — [100% completion](/100-completion/) included — with your progress saved in this browser, no sign-up needed."
+      "title": "Start here: your first ten hours, in order",
+      "body": "GTA 6 is out now on PlayStation 5 and Xbox Series X|S, set in the state of Leonida, where Jason and Lucia work their way up from small scores to bigger ones. This GTA 6 beginners guide gives you the order that works: clear story missions first, let money follow from them, and mark every collectible on [the free interactive map](/) as you pass it. Money in this game arrives in phases, not all at once — the [money guide](/money/) lists every way to earn, sorted by the chapter that unlocks it, so you always know what is worth your time right now."
     },
     {
       "id": "tips",
-      "title": "Beginner tips, in the order you need them",
-      "body": "Eight tips for the first ten hours of GTA 6, written as a path: each one matters most at the moment you hit it.",
-      "steps": [
+      "title": "Starter tips that actually help",
+      "body": "Twenty-six tips, ordered the way a new player meets them: first the opening chapters, then money, then the map and the long chase. Each one stands on its own, so skim or read in order.",
+      "items": [
         {
-          "title": "Fix your settings before the first mission",
-          "body": "Ten minutes in the menus saves hours later. Turn on subtitles, set the mini-map to show route paths, and pick your difficulty you can live with for a whole playthrough, since GTA 6's story mixes driving, shooting and stealth and the right level differs by player. Turn on performance-friendly graphics presets if your console struggles in busy streets: a stable frame rate makes driving and gunfights far more forgiving. Do this before the opening scene so you never touch a menu mid-mission."
+          "title": "Push the story before side content",
+          "body": "The first few story missions unlock the map's regions, shops and travel options. Opening them early makes every later errand shorter, so spend your first evening on missions, not on chasing collectibles across a map you cannot cross yet."
         },
         {
-          "title": "Learn Leonida from the map, not by driving blind",
-          "body": "The state of Leonida is bigger than Vice City alone, and fuel, shops and mission markers are spread across it. Open the [free interactive map](/) on your phone while you play: it pans and zooms, filters by collectible type, and shows each marker's source and the date it was verified. IGN's official GTA 6 guide maintains [a map with thousands of locations](https://www.ign.com/wikis/gta-6/) for the same job; ours keeps your checklist in the same place as the map, so one tick marks a spot done everywhere. Knowing where the next gun shop or payphone is beats memorizing roads."
+          "title": "Learn how wanted levels cool down",
+          "body": "Police search an area, not a point. Drive out of the marked zone, stay off main roads, and the search shrinks. Sitting still inside the zone keeps the heat on; crossing its edge starts the timer."
         },
         {
-          "title": "Save your money for what pays back",
-          "body": "Early cash feels scarce, and it is meant to. Buy a decent weapon and body armor first, skip cosmetic purchases until a mission pays out big, and never sell a vehicle the story gives you. The game's shops, vehicles and properties cost real in-game money, so bank early windfalls instead of spending them on things you can earn later. Jason and Lucia start with little, and the game rewards players who treat the first hours as an investment: every dollar that buys a better gun now makes the harder missions of chapter two and three cheaper and shorter."
+          "title": "Save before anything risky",
+          "body": "Before a big score, a long collectible run or a decision the story will remember, make a save. GTA 6 tracks choices you make as Jason and Lucia, and a save from ten minutes earlier is the cheapest undo in the game."
         },
         {
-          "title": "Follow the story missions in order",
-          "body": "GTA 6's story moves through named missions, and skipping around them costs you: some side content only opens after specific story beats, and a mission you start underleveled ends in a repeat loadout run. Work through the [full mission list](/missions/), and when a specific one trips you up, use its walkthrough: the [Landing Bad](/missions/landing-bad/), [Cash and Carry](/missions/cash-and-carry/) and [Alligator Alley](/missions/alligator-alley/) pages each give the objectives, the pitfalls and a checklist of what the mission requires. Do them in the order the game offers them and nothing stays closed for long."
+          "title": "Rob what pays, skip what doesn't",
+          "body": "Store registers and ATMs pay small, fast amounts early on, but each one draws police attention. Take two or three when you are broke, then move on to work that pays more for the same risk."
         },
         {
-          "title": "Collect as you go, not at the end",
-          "body": "Hunting every collectible after the credits is the slowest way to fill a checklist, because the map is huge and some spawns sit inside areas you only visit once. Instead, check what your current story area hides before you start the mission in it: the map's filter by collectible type shows which markers are on your route. Tick each one as you grab it — the checklist lives beside the map and remembers it. For what every type is and which items you can lose forever, the [GTA 6 collectibles guide](/collectibles/) lists each type with its checklist and the order to hunt them in. Players who sweep as they go reach [100% completion](/100-completion/) in a fraction of the replay hours."
+          "title": "Sell stolen cars, don't hoard them",
+          "body": "A stolen car in your garage earns nothing. Selling them is steady early money and clears garage space for the vehicles you actually want to keep. Rockstar's optional GTA+ membership adds a 10% boost on owned vehicle sales, but the base sale alone funds your first upgrades."
         },
         {
-          "title": "Know what cheat codes can and cannot do",
-          "body": "Cheat codes return in GTA 6, and used right they are a training tool, not a shortcut that ruins the save. Test one in a quiet street before a mission, and check our [full cheat code list](/cheat-codes/) for the confirmed codes and what each triggers before you type anything. Note that a game this new still has codes being confirmed by the community, so the list is dated: anything not yet verified is marked that way rather than guessed. Keep your main save clean and practice on a spare one if you plan to chase 100% completion."
+          "title": "Spend early money on capacity, not style",
+          "body": "Body armor, a second weapon slot and a decent getaway car pay for themselves within a few missions. Paint jobs and clothes do not. Buy the boring things first and the game gets easier immediately."
         },
         {
-          "title": "Play the choices, not just the missions",
-          "body": "GTA 6 follows Jason and Lucia, and the choices you make affect more than the scene you are in. Rockstar's [official GTA VI page](https://www.rockstargames.com/VI) frames the story as the pair relying on each other inside a conspiracy across Leonida, and IGN's guide documents how decisions lead to different outcomes for the pair's relationship and the world around them. In practice: save before branching decisions, and pick the option you would defend afterwards. A second playthrough then explores the other branch instead of correcting one you regretted."
+          "title": "Claim what the game hands you for free",
+          "body": "Some rewards are claimable only from a certain chapter — Rockstar's [GTA+ benefits page](https://www.rockstargames.com/VI/gta-plus) lists a widebody sports car and a garage in the Crosstown District that members can claim from Chapter 3. Check what your account already includes before you spend cash on the same thing."
         },
         {
-          "title": "Track your way to 100%",
-          "body": "Full completion in GTA 6 means more than the story: collections, activities and side objectives all count toward it. Open the [100% completion checklist](/100-completion/) once you are a few missions in, so you know which categories the game tracks and can sweep each one region by region. The page mirrors the same progress the map's checklist holds, so a tick in either place updates both. When the count stalls, sort the checklist by what is left in your current area and close the nearest gaps first instead of crossing the whole state for one item."
+          "title": "Keep Jason's and Lucia's money in your head separately",
+          "body": "You switch between the two leads, and missions can cost one of them money while the other earns it. Before you switch, note who is holding the funds — it stops the confusion of planning a purchase with cash the other character does not have."
+        },
+        {
+          "title": "Choose story moments deliberately",
+          "body": "The official strategy guide from [IGN](https://www.ign.com/wikis/gta-6/) documents how decisions affect both the world of Leonida and Jason and Lucia's relationship, with different outcomes downstream. When the game asks, take a second: some choices are cheaper to redo than to regret."
+        },
+        {
+          "title": "Do business unlocks as soon as they appear",
+          "body": "Properties and businesses you unlock mid-story keep paying after you have moved on to other content. Buy them when they appear rather than at the end, and passive income covers your expenses for the whole back half of the game."
+        },
+        {
+          "title": "Stack errands along one route",
+          "body": "Group shops to rob, cars to steal and collectibles to grab into a single drive instead of three separate trips. One sweep of a district funds upgrades and fills the map at the same time."
+        },
+        {
+          "title": "Use water as a route, not a wall",
+          "body": "Leonida's coast and swamps are part of the road network. Boats and swimming shorten several trips, and scuba diving, fishing and kayaking are activities the game supports — [Wikipedia's overview](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) lists them among the free-roam options — so a detour through water is often the fast way."
+        },
+        {
+          "title": "Watch your character's condition",
+          "body": "The weight system returns from earlier games: characters gain or lose condition based on what you do between missions. It is a small system, but exercise and regular food keep your character's stats from drifting while you grind money."
+        },
+        {
+          "title": "Lose chases by breaking line of sight",
+          "body": "In a pursuit, the goal is not speed, it is distance without eyes on you. Take a turn the helicopter cannot follow, duck into a structure or an underpass, and stop. A still car out of sight loses the police faster than a fast one in the open."
+        },
+        {
+          "title": "Read patch notes after every title update",
+          "body": "Rockstar's Newswire publishes patch notes for each game update, and payouts, timers and spawn points change between versions. When an amount in any guide stops matching your screen, check the latest patch notes before assuming the guide is wrong."
+        },
+        {
+          "title": "Filter the map before you drive",
+          "body": "The [interactive map](/) lets you filter by collectible type, so you can sweep one category per trip instead of zigzagging between unrelated markers. Each marker names its source and the date it was verified, which keeps you from chasing a location an update moved."
+        },
+        {
+          "title": "Tick collectibles as you go, not later",
+          "body": "The [collectibles checklist](/collectibles/) shares its progress with the map and saves in your browser, so checking items off as you grab them means you never re-clear an area to work out what is left."
+        },
+        {
+          "title": "Track missions the same way",
+          "body": "The [missions list](/missions/) orders the story missions so you always know what comes next, and checking them off keeps the count honest when you jump between side content and the main path."
+        },
+        {
+          "title": "Use the walkthroughs when a mission stalls you",
+          "body": "Three early missions have step-by-step walkthroughs with the same checked-off progress: [Landing Bad](/missions/landing-bad/), [Cash and Carry](/missions/cash-and-carry/) and [Alligator Alley](/missions/alligator-alley/). Open the one you are stuck on, clear the blocking step, close it and keep playing."
+        },
+        {
+          "title": "Know what cheats are before you enter one",
+          "body": "The [cheat codes list](/cheat-codes/) shows every known code and how to enter it. Enter them on a save you keep for fun — past games have blocked achievements while cheats were active, so keep your clean save separate and cheat somewhere it costs nothing."
+        },
+        {
+          "title": "Earn in the phase you are in",
+          "body": "Every earning method has a chapter that unlocks it, and grinding a weak method early wastes hours. The [money guide](/money/) sorts earnings by phase, so the best method for your current chapter is always the first entry on its list."
+        },
+        {
+          "title": "Fund the expensive unlocks before the fun buys",
+          "body": "Late unlocks cost far more than anything early, so keep a reserve once businesses are running. A vehicle you bought for style is replaceable; a business you skipped is income you now have to earn by hand."
+        },
+        {
+          "title": "Plan 100% from the start, not the end",
+          "body": "Trophy requirements span every system in the game, and some are far slower to clean up afterwards. The [100% completion checklist](/100-completion/) breaks the requirements into trackable items, so you can fold a few into each session from day one."
+        },
+        {
+          "title": "Keep your progress portable",
+          "body": "Everything you check off lives in your browser and can be exported as a JSON file and restored on another device, so a progress file moves with you. No sign-up sits in front of it; the paid plan only adds cloud sync across devices."
+        },
+        {
+          "title": "Play the prologue area twice",
+          "body": "The opening region teaches the controls in a low-stakes space. Replay it once with attention on movement, aiming and the switch between Jason and Lucia, and the rest of the game's controls cost you no crashes."
+        },
+        {
+          "title": "Report what looks wrong",
+          "body": "Markers and checklist items come from sources, and sources can be stale. If a location is empty or a payout has changed, say so on the [contact page](/contact/) with the item's name and what you saw — corrections keep the dataset honest for everyone."
         }
-      ],
-      "image": {
-        "src": "/images/checklist-paper.png",
-        "alt": "A printed checklist of tasks with items ticked off, like a GTA 6 collectible checklist",
-        "credit": "Jakub Zerdzicki via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/writing-in-notebook-with-checklist-for-task-management-35719566/"
-      }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Beginner questions",
+      "body": "The questions new players ask that the tips above do not cover, answered in one place below. Anything about a specific method or item lives in its own guide, linked where it belongs."
     }
   ],
   "faq": [
     {
-      "question": "Is GTA 6 out now, and on which consoles?",
-      "answer": "Yes. GTA 6 launched on 19 November 2026 for PlayStation 5 and Xbox Series X|S, as listed on IGN's official strategy guide hub and Rockstar's own page. No PC version is confirmed yet, so anyone planning to play on a computer today cannot; the browser map and checklists on this site work on any device with a browser, including phones and laptops."
+      "question": "Is this GTA 6 beginners guide free to use?",
+      "answer": "Yes. Every guide, checklist and the interactive map on this site are free with no sign-up. Your checked-off progress is saved in your own browser, and the only paid option is an optional plan that adds cloud sync across devices for players who want their progress on more than one."
     },
     {
-      "question": "Where does my checklist progress live, and can I move it?",
-      "answer": "Your ticks are saved in this browser's local storage on your device, so they survive closing the tab but stay tied to the browser you used. To move progress, export it from the map page as a JSON file and import the same file on the other device's browser. The paid plan adds cloud sync so ticks follow you between devices without exporting anything."
+      "question": "Will my checklist progress be lost if I close the browser?",
+      "answer": "No. The tracker writes each check-off to your browser's local storage the moment you make it, so closing the tab or restarting the device does not clear it. For a second device, export your progress as a JSON file from the map and import it there, or use the sync plan."
     },
     {
-      "question": "Does using the map or checklist cost anything?",
-      "answer": "No. The interactive map, every collectible and mission checklist, and local progress tracking are free with no sign-up. The Pro plan, at $2.99 a month or $29.99 a year, adds cloud sync across up to 10 devices and removes ads; the [pricing page](/pricing/) lists everything each plan includes. Nothing on the free tier is time-limited, and checklists work fully offline once the page has loaded."
+      "question": "Do cheat codes stop me from finishing the game?",
+      "answer": "Past GTA titles blocked achievements while cheats were active, and GTA 6 has its own list. The safe pattern is simple: keep the save you are completing clean, and enter cheats on a separate save file where the fun costs nothing. The cheat codes page explains how each code is entered."
     },
     {
-      "question": "Something on the map or in a walkthrough looks wrong — what do I do?",
-      "answer": "Tell us through the [contact form](/contact/). Include the page, the collectible or mission, what you saw in game and what you expected, and we will re-check the marker against its source and correct it with a new verification date. Reports about a wrong location are the most useful ones we get, because the dataset is checked by hand and players find gaps first."
+      "question": "What is the fastest way to make money early on?",
+      "answer": "Early on, quick cash comes from small robberies and selling stolen cars, but the worthwhile methods unlock chapter by chapter — businesses, bigger scores and passive income arrive later. Follow the money guide's phase order: it names what unlocks when, so you never grind a weak method while a better one is already available."
+    },
+    {
+      "question": "Which collectibles should a beginner grab first?",
+      "answer": "Grab whatever sits along routes you already drive; detours cost more time than the items pay early. Once you are comfortable, sweep one collectible type at a time using the map's filter, and tick each one off on the collectibles checklist so the remaining count stays accurate without re-clearing areas."
     }
   ],
   "schema": {
@@ -91,21 +166,28 @@
       {
         "@type": "Article",
         "@id": "https://gta-6.online/beginners-guide/#article",
-        "headline": "GTA 6 Beginner's Guide — Tips & Tricks",
-        "description": "New to GTA 6? This beginner's guide covers settings, money, early missions and collectibles, plus how the free Gta6 map and checklist track every step for you.",
-        "url": "https://gta-6.online/beginners-guide/",
-        "inLanguage": "en",
+        "headline": "GTA 6 Beginner's Guide — Starter Tips That Actually Help",
+        "description": "Starter tips for your first hours in GTA 6: mission order, early money, collectible tracking and progress that saves in your browser.",
         "author": {
           "@type": "Organization",
-          "name": "Gta6",
-          "url": "https://gta-6.online/"
+          "name": "Gta6"
         },
         "publisher": {
           "@type": "Organization",
-          "name": "Gta6",
-          "url": "https://gta-6.online/"
+          "name": "Gta6"
         },
-        "mainEntityOfPage": "https://gta-6.online/beginners-guide/"
+        "url": "https://gta-6.online/beginners-guide/",
+        "isPartOf": {
+          "@id": "https://gta-6.online/#website"
+        },
+        "about": {
+          "@type": "VideoGame",
+          "name": "Grand Theft Auto VI",
+          "publisher": {
+            "@type": "Organization",
+            "name": "Rockstar Games"
+          }
+        }
       },
       {
         "@type": "FAQPage",
@@ -113,45 +195,45 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is GTA 6 out now, and on which consoles?",
+            "name": "Is this GTA 6 beginners guide free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. GTA 6 launched on 19 November 2026 for PlayStation 5 and Xbox Series X|S. No PC version is confirmed yet. The browser map and checklists on this site work on any device with a browser."
+              "text": "Yes. Every guide, checklist and the interactive map on this site are free with no sign-up. Your checked-off progress is saved in your own browser, and the only paid option is an optional plan that adds cloud sync across devices for players who want their progress on more than one."
             }
           },
           {
             "@type": "Question",
-            "name": "Where does my checklist progress live, and can I move it?",
+            "name": "Will my checklist progress be lost if I close the browser?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your ticks are saved in this browser's local storage on your device. Export progress as a JSON file from the map page and import it on another device, or use the paid plan's cloud sync."
+              "text": "No. The tracker writes each check-off to your browser's local storage the moment you make it, so closing the tab or restarting the device does not clear it. For a second device, export your progress as a JSON file from the map and import it there, or use the sync plan."
             }
           },
           {
             "@type": "Question",
-            "name": "Does using the map or checklist cost anything?",
+            "name": "Do cheat codes stop me from finishing the game?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The interactive map, every collectible and mission checklist, and local progress tracking are free with no sign-up. Pro, at $2.99 a month or $29.99 a year, adds cloud sync across up to 10 devices and removes ads."
+              "text": "Past GTA titles blocked achievements while cheats were active, and GTA 6 has its own list. The safe pattern is simple: keep the save you are completing clean, and enter cheats on a separate save file where the fun costs nothing. The cheat codes page explains how each code is entered."
             }
           },
           {
             "@type": "Question",
-            "name": "Something on the map or in a walkthrough looks wrong — what do I do?",
+            "name": "What is the fastest way to make money early on?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Tell us through the contact form. Include the page, the collectible or mission, what you saw in game and what you expected, and we will re-check the marker against its source."
+              "text": "Early on, quick cash comes from small robberies and selling stolen cars, but the worthwhile methods unlock chapter by chapter — businesses, bigger scores and passive income arrive later. Follow the money guide's phase order: it names what unlocks when, so you never grind a weak method while a better one is already available."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which collectibles should a beginner grab first?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Grab whatever sits along routes you already drive; detours cost more time than the items pay early. Once you are comfortable, sweep one collectible type at a time using the map's filter, and tick each one off on the collectibles checklist so the remaining count stays accurate without re-clearing areas."
             }
           }
         ]
-      }
-    ],
-    "assetCredits": [
-      {
-        "src": "/images/checklist-paper.png",
-        "credit": "Jakub Zerdzicki via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/writing-in-notebook-with-checklist-for-task-management-35719566/",
-        "license": "pexels-license"
       }
     ]
   }

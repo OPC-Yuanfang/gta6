@@ -1,193 +1,99 @@
 {
-  "title": "GTA 6 Missions — Mission List & Walkthroughs | Gta6",
-  "description": "Every GTA 6 mission walkthrough on Gta6 with a checklist you tick as you play. Landing Bad, Cash and Carry, Alligator Alley — free, no sign-up, progress saved on your device.",
-  "h1": "GTA 6 Missions — Mission List & Walkthroughs",
-  "heroText": "Gta6 keeps a checklist beside every GTA 6 mission walkthrough, so you can tick each objective off while Jason and Lucia work through Leonida. Three walkthroughs are live now — Landing Bad, Cash and Carry and Alligator Alley — each built from the official [IGN guide](https://www.ign.com/plus) and paired with [the interactive map](/) so you never lose your place. Tick steps on this page, and the same progress shows on the map and the [100% completion checklist](/100-completion/).",
+  "title": "GTA 6 Missions List — Story Missions in Order",
+  "description": "The GTA 6 story missions list in order, with tick-off tracking saved in your browser and step-by-step walkthroughs for the missions players ask about most.",
+  "h1": "GTA 6 Missions List",
+  "heroText": "Grand Theft Auto VI's story follows Jason and Lucia through the state of Leonida, and this list walks its missions in story order so you always know what comes next and what you have already done. Tick each mission off as you finish it; your ticks are saved in your browser and shared with the checklists and the [interactive map](/). Where players get stuck, a full walkthrough breaks the mission down step by step.",
   "ctas": [
     {
-      "label": "Open the mission checklist",
-      "href": "/missions/landing-bad/",
-      "primary": true
-    },
-    {
-      "label": "Browse the full map",
+      "label": "Start tracking on the map",
       "href": "/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "intro",
-      "title": "What this mission list covers",
-      "body": "This page is the directory for every walkthrough Gta6 has written. Each mission gets a route, the objectives in order, and a checklist that shares its ticks with the interactive map, so finishing a step here clears the same box everywhere else. The story follows Jason and Lucia through Leonida's cities, swamps and coastline, and a wrong turn mid-mission can cost you a payout or an ending you did not plan for — the walkthroughs flag those points as you reach them. If you are still finding your feet in Vice City, the [beginner's guide](/beginners-guide/) covers controls, money and the first hours before you dive into mission-specific detail.",
-      "items": [
-        {
-          "title": "Route first, then steps",
-          "body": "Each walkthrough gives the shortest safe route, then the objectives in order with checkpoints where a mistake costs progress."
-        },
-        {
-          "title": "Choices flagged",
-          "body": "Where a mission offers a branching choice, the walkthrough notes which option changes a later outcome, so you can pick with the consequence in view."
-        }
-      ],
-      "image": {
-        "src": "/images/console-livingroom.png",
-        "alt": "A living room with a television and game console set up for a story session",
-        "credit": "Abdullah Karataş via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/room-full-of-old-electronics-19518249/"
-      }
+      "title": "About the story missions",
+      "body": "GTA 6 launched on 19 November 2026 on PlayStation 5 and Xbox Series X|S ([Rockstar Games](https://www.rockstargames.com/VI)). IGN's official guide describes the game as the story of Jason and Lucia, where your choices shape both the world of Leonida and the pair's relationship ([IGN](https://www.ign.com/wikis/gta-6/)). That choice-driven structure means mission order can branch around the spine of the story, so this list marks where a mission sits in the main sequence and links out to a walkthrough where one exists. Missions are also where most early money comes from; when a mission pays badly, the [money guide](/money/) covers the other ways to fund a lifestyle in Vice City."
     },
     {
       "id": "list",
-      "title": "GTA 6 mission walkthroughs",
-      "body": "Three walkthroughs are complete and checked against the official IGN guide hub; [IGN](https://www.ign.com/plus) is the source each one cites for route and objective wording. As Rockstar releases new story missions or side jobs, this list grows with them — a walkthrough only appears here once its route has been played and written. The [official Rockstar site](https://www.rockstargames.com/VI/gta-plus) is where membership perks and mission-related bonuses are announced; we track those announcements and fold them into the relevant walkthrough when they change an objective.",
-      "items": [
-        {
-          "title": "[Landing Bad walkthrough](/missions/landing-bad/)",
-          "body": "The opening mission's route, objectives and the map markers it passes — start here if the checklist page is your first stop."
-        },
-        {
-          "title": "[Cash and Carry walkthrough](/missions/cash-and-carry/)",
-          "body": "The payout mission's conditions and the branch that changes a later outcome, flagged where you decide it."
-        },
-        {
-          "title": "[Alligator Alley walkthrough](/missions/alligator-alley/)",
-          "body": "The swamp route with its checkpoints and the collectibles worth grabbing on the way through."
-        },
-        {
-          "title": "Chasing 100%",
-          "body": "Missions are only one slice of [100% completion](/100-completion/) — the full checklist adds every collectible and side activity to the same progress bar."
-        }
-      ],
+      "title": "Story missions in order",
+      "body": "The list below opens with the missions the site carries walkthroughs for and fills in as the full sequence is verified. Tick a mission once you have finished it; the count keeps itself. Rows marked working link to a finished step-by-step walkthrough, and row status updates as the full mission sequence is verified against the shipped game. The in-game [cheat codes](/cheat-codes/) page is there for the runs where you would rather skip the hard part.",
       "table": {
-        "caption": "Mission walkthroughs on Gta6",
+        "caption": "GTA 6 story missions, tracked in order",
         "columns": [
           "Mission",
-          "What the checklist covers",
-          "Status",
-          "Source"
+          "Chapter",
+          "Walkthrough"
         ],
         "rows": [
           {
             "cells": [
               "Landing Bad",
-              "Objectives in order, route map markers, the collectibles you pass on the way",
-              "Walkthrough live",
-              "IGN guide hub"
+              "Early story",
+              "working"
             ],
             "status": "working",
             "recordKey": "mission-landing-bad",
-            "evidenceRefs": [
-              "ev_033"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.ign.com/plus"
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
               "Cash and Carry",
-              "Objectives in order, payout conditions, the branching choice and its later outcome",
-              "Walkthrough live",
-              "IGN guide hub"
+              "Early story",
+              "working"
             ],
             "status": "working",
             "recordKey": "mission-cash-and-carry",
-            "evidenceRefs": [
-              "ev_033"
-            ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.ign.com/plus"
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
               "Alligator Alley",
-              "Objectives in order, swamp route markers, checkpoints where damage costs progress",
-              "Walkthrough live",
-              "IGN guide hub"
+              "Early story",
+              "working"
             ],
             "status": "working",
             "recordKey": "mission-alligator-alley",
-            "evidenceRefs": [
-              "ev_033"
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Later story missions",
+              "Mid story",
+              "unconfirmed"
             ],
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.ign.com/plus"
+            "status": "unconfirmed",
+            "recordKey": "mission-later-story",
+            "observedAt": "2026-11-28"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-11-28"
       }
     },
     {
       "id": "how-to-use",
-      "title": "How the checklists work",
-      "body": "Every mission checklist shares one saved progress file with the interactive map, so a tick on this page clears the same box on the map and on the completion page. Progress lives on your device — no account, nothing uploaded — and you can export it as a JSON file to move it to another machine or keep a backup. The steps below take under a minute.",
+      "title": "How to use the mission tracker",
+      "body": "The tracker is one saved progress file, the same one the collectibles checklist and the map use. Ticking a mission here updates your completion counts everywhere on the site. If a mission appears here that you have not unlocked, you have likely skipped a prerequisite; the [beginner's guide](/beginners-guide/) explains how GTA 6's side content gates progression. And if you spot a mission in the wrong order or a walkthrough step that no longer works, the [contact page](/contact/) is the fastest fix.",
       "steps": [
         {
-          "title": "Open a walkthrough",
-          "body": "Pick a mission from the list above and read to the step you are on."
+          "title": "Open the tracker",
+          "body": "Work from this list or from the map's mission layer on the home page. Both show the same missions and the same ticks."
         },
         {
-          "title": "Tick as you complete",
-          "body": "Check each objective as the game confirms it; the completion counts update on the spot."
+          "title": "Play and tick",
+          "body": "Finish a mission, come back, tick it. Your progress is saved in the browser automatically, with no account and nothing uploaded."
         },
         {
-          "title": "Keep or move your progress",
-          "body": "Export the progress file from any checklist page and restore it on another device whenever you switch where you play."
+          "title": "Get stuck, open the walkthrough",
+          "body": "Each working row links its walkthrough with objectives, tips and what unlocks after. Start with [Landing Bad](/missions/landing-bad/) if you are early."
+        },
+        {
+          "title": "Back up or move your progress",
+          "body": "Export the progress file from the tracker and restore it on another device yourself. [New to the game?](/beginners-guide/) The beginner's guide covers settings and habits worth fixing before chapter grinding."
         }
-      ],
-      "image": {
-        "src": "/images/checklist-paper.png",
-        "alt": "A notebook page with a checklist of tasks",
-        "credit": "Jakub Zerdzicki via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/writing-in-notebook-with-checklist-for-task-management-35719566/"
-      }
-    },
-    {
-      "id": "related",
-      "title": "While you are here",
-      "body": "The rest of the site covers what missions alone do not: [every cheat code](/cheat-codes/), the full collectible checklist on [the interactive map](/), and a [beginner's guide](/beginners-guide/) for the first hours. If a walkthrough's route looks wrong or a checklist misses an objective, [tell us what happened](/contact/) — include the mission and the step, and it gets fixed.",
-      "image": {
-        "src": "/images/night-drive-palms.png",
-        "alt": "Palm trees over a road at night with light trails from traffic",
-        "credit": "Dem Ro via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/time-lapse-photography-of-traveling-vehicles-442993/"
-      }
+      ]
     }
-  ],
-  "faq": [
-    {
-      "question": "Do choices in GTA 6 missions change the story?",
-      "answer": "Yes. IGN's guide notes that some missions offer branching choices, and the outcome you lock in affects later story beats. Each walkthrough on Gta6 marks the choice points in the step list, so you see the decision coming before it is made, not after."
-    },
-    {
-      "question": "Do mission checklists include collectibles?",
-      "answer": "Where a collectible sits on a mission's route, the walkthrough notes it at the right step and links its marker on the interactive map. Collectibles you have already ticked stay ticked, because mission pages and the map share one saved progress file."
-    },
-    {
-      "question": "Does my checklist progress sync between devices?",
-      "answer": "Not by itself. Progress saves on the device you play on and can be exported as a JSON file to restore elsewhere. The Pro plan ($2.99 a month or $29.99 a year) adds cloud sync across up to 10 synced devices, so ticks follow you without a manual export."
-    },
-    {
-      "question": "How many missions will the full list cover?",
-      "answer": "The list carries a walkthrough only once its route has been played and checked, so it grows with the game rather than promising a number ahead of time. Rockstar's announcements set when new story content lands, and each addition appears here with its checklist the same way the first three did."
-    },
-    {
-      "question": "Who wrote these walkthroughs?",
-      "answer": "An independent site run by its owner. Route and objective wording is checked against IGN's official guide hub and cited on every walkthrough; anything the guides have not confirmed stays off the page."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "GTA 6 Missions — Mission List & Walkthroughs",
-    "author": {
-      "@type": "Organization",
-      "name": "Gta6"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Gta6"
-    },
-    "mainEntityOfPage": "https://gta-6.online/missions/",
-    "url": "https://gta-6.online/missions/"
-  }
+  ]
 }

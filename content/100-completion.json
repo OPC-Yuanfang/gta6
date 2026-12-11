@@ -1,0 +1,122 @@
+{
+  "title": "Gta6 — GTA 6 100% Completion Checklist & Trophy Requirements",
+  "description": "GTA 6 100% completion explained: the requirements, the order to do them in, and a free checklist that tracks every item in your browser. No sign-up.",
+  "h1": "GTA 6 100% Completion Checklist",
+  "heroText": "Grand Theft Auto VI needs more than the story for 100%. The campaign is 93 story missions across five chapters, but completion also covers the collectibles, activities and ending choices spread across Leonida. This page lists what counts, then hands you a free checklist that saves each tick in your browser — no account, no sign-up.",
+  "ctas": [
+    {
+      "label": "Open the 100% checklist",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See every collectible type",
+      "href": "/collectibles/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "answer",
+      "title": "What 100% takes",
+      "body": "A [GTA 6 100% completion](/100-completion/) run has three layers: finish the required story missions, clear the collectible and activity lists, and steer the ending so nothing stays locked. Jason and Lucia's story has [multiple endings shaped by your choices](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI), and one of those choices is close to permanent.",
+      "items": [
+        {
+          "title": "93 story missions",
+          "body": "Five chapters, 91 required missions plus two optional Chapter 2 jobs. [Wikipedia's GTA VI article](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI) counts them from the released game (observed 2026-12-08)."
+        },
+        {
+          "title": "Collectibles and activities",
+          "body": "Every collectible type has a checklist and a map marker on [our collectibles checklist](/collectibles/). Counts update as you tick items."
+        },
+        {
+          "title": "The ending choice",
+          "body": "There is no standard mission replay. Reloading an older save is the only way back, so leave the final mission until the rest is done."
+        }
+      ]
+    },
+    {
+      "id": "requirements",
+      "title": "The requirements, in order",
+      "body": "Do them in this order and you avoid the one trap in a GTA 6 100% run: a locked ending with a save you cannot step back from.",
+      "steps": [
+        {
+          "title": "1. Save the Criminal Profile",
+          "body": "GTA VI rates Jason and Lucia on a Criminal Profile scale from Professional up to Irredeemable. Reach Irredeemable and that character cannot lower it again, which locks off some endings permanently. Hunt collectibles calmly rather than ramming through the map at Psycho level."
+        },
+        {
+          "title": "2. Clear the map before the finale",
+          "body": "Tick every [collectible](/collectibles/) on the [interactive map](/). The map and the checklist share the same saved progress, so either screen shows the same counts."
+        },
+        {
+          "title": "3. Keep the two optional jobs",
+          "body": "Two optional Chapter 2 jobs count toward the mission total. Take them when they open instead of rushing to Chapter 3 — you cannot replay chapters later."
+        },
+        {
+          "title": "4. Save before the point of no return",
+          "body": "After the credits the game rewinds to just before the final mission so you can free-roam, but replaying the finale to see a different ending is the one exception to no replay. Keep a manual save from before it."
+        }
+      ]
+    },
+    {
+      "id": "checklist-links",
+      "title": "Track it with the free checklist",
+      "body": "Every list on this site feeds one progress tracker. You tick items, the counts update, and the whole record lives in your browser.",
+      "items": [
+        {
+          "title": "The full map",
+          "body": "[Open the interactive map](/) to tick collectibles where they sit, with each marker's source and verification date shown."
+        },
+        {
+          "title": "Missions in order",
+          "body": "The [missions list](/missions/) walks the story in chapter order, with walkthroughs for [Landing Bad](/missions/landing-bad/), [Cash and Carry](/missions/cash-and-carry/) and [Alligator Alley](/missions/alligator-alley/)."
+        },
+        {
+          "title": "Back it up as JSON",
+          "body": "Export your checklist as a JSON file before switching device, then restore it there. [How the tracker stores your progress](/privacy/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What do I need for 100% in GTA 6?",
+      "answer": "Three layers: the required story missions (91 of the 93 total are strictly required, per the game as documented on Wikipedia), every collectible type, and the in-world activities and choices the completion screen counts. The ending choice is the part you can only do once per playthrough, so leave it last. Our checklist covers each layer and keeps your ticks in your browser for free, with no sign-up."
+    },
+    {
+      "question": "Can you replay missions in GTA 6?",
+      "answer": "Not the normal way. Wikipedia's review-backed section on the released game notes there is no standard mission replay for earlier chapters. The final mission is the exception: after the credits you can replay it to reach a different ending, and the game otherwise rewinds to just before it so you can keep free-roaming."
+    },
+    {
+      "question": "Do cheat codes block 100% completion in GTA 6?",
+      "answer": "Rockstar has not published a documented penalty for using cheat codes against GTA 6's completion record, so this page does not claim one. If you are chasing the 100% trophy, the safe habit from earlier GTA titles is to play the tracked session without cheats and see our [cheat codes list](/cheat-codes/) for what exists."
+    },
+    {
+      "question": "Does the trophy require a clean Criminal Profile?",
+      "answer": "Irredeemable, the top of GTA VI's Criminal Profile scale, cannot be lowered once reached and locks off some endings permanently, according to the released game's coverage. Whatever the trophy's exact terms, a run that avoids Irredeemable keeps every ending reachable, which is what a 100% file wants."
+    },
+    {
+      "question": "Is the checklist really free?",
+      "answer": "Yes. The checklist, the map, and saving progress in your browser are all free with no account. A paid plan exists only for cross-device sync of that same progress, so a single-device player never pays anything."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "GTA 6 100% Completion Checklist",
+    "author": {
+      "@type": "Organization",
+      "name": "Gta6"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Gta6"
+    },
+    "url": "https://gta-6.online/100-completion/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Gta6",
+      "url": "https://gta-6.online/"
+    }
+  }
+}

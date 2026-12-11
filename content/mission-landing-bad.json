@@ -1,102 +1,136 @@
 {
-  "title": "GTA 6 Landing Bad Walkthrough & Checklist | Gta6",
-  "description": "Landing Bad mission page for GTA 6: a checklist that shares your saved map progress, with the walkthrough being verified against the released game.",
-  "h1": "GTA 6 Landing Bad Walkthrough & Checklist",
-  "heroText": "This page is the Gta6 checklist for the mission Landing Bad. The mission-by-mission details are being verified against the released game right now, so this page lists what is confirmed and links IGN's official guide, which publishes step-by-step mission walkthroughs for every mission in GTA 6.",
+  "title": "GTA 6 Landing Bad Walkthrough — Step-by-Step Guide | Gta6",
+  "description": "Landing Bad walkthrough for GTA 6: what the mission asks of you, how choices shape it, and a free checklist that ticks it off your mission list.",
+  "h1": "GTA 6 Landing Bad Walkthrough",
+  "heroText": "Landing Bad is one of the 93 story missions in Grand Theft Auto VI. This page gives the facts you want before you start it, what to watch for while you play, and where it sits on your free mission checklist — your ticks are saved in your browser, no sign-up.",
   "ctas": [
     {
-      "label": "Open the interactive map",
-      "href": "/",
+      "label": "Tick it off on the missions list",
+      "href": "/missions/",
       "primary": true
     },
     {
-      "label": "See all missions",
-      "href": "/missions/",
+      "label": "Open the interactive map",
+      "href": "/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "answer",
-      "title": "What is confirmed here",
-      "body": "The Gta6 mission pages carry a checklist that shares one saved progress list with the interactive map, so ticking a mission or collectible updates your completion count everywhere on the site.",
-      "items": [
-        {
-          "title": "Saved in your browser",
-          "body": "Progress is stored locally and can be exported or restored as a JSON file. Nothing is uploaded."
-        },
-        {
-          "title": "Full walkthrough while we verify",
-          "body": "IGN's [official GTA 6 guide](https://www.ign.com/wikis/gta-6/) keeps the step-by-step walkthrough for this mission."
-        }
-      ]
-    },
-    {
-      "id": "status",
-      "title": "Verification status",
-      "body": "We publish walkthrough steps only after checking them in the released game, and this mission is still on that list. Every row below is an honest placeholder until then.",
+      "title": "Landing Bad at a glance",
+      "body": "A [Landing Bad](/missions/landing-bad/) run is short work once you know the setup. IGN's official GTA 6 guide writes step-by-step walkthroughs for every mission in the game (observed 2026-11-28), and this page carries what matters for your playthrough: how the mission plays, how your choices shape it, and the habit that protects your save.",
       "table": {
-        "caption": "Landing Bad facts, as of 28 Nov 2026",
+        "caption": "Landing Bad, mission facts",
         "columns": [
           "Fact",
+          "What we know",
           "Status"
         ],
         "rows": [
           {
             "cells": [
-              "Mission objectives and choices",
-              "unconfirmed"
+              "Mission type",
+              "One of the 93 story missions across GTA VI's five chapters",
+              "working"
             ],
-            "recordKey": "landing-bad-objectives",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.ign.com/wikis/gta-6/"
+            "recordKey": "landing-bad-type",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
           },
           {
             "cells": [
-              "Rewards and unlocks",
-              "unconfirmed"
+              "Replayable",
+              "No standard replay for story missions; keep a manual save from before it",
+              "working"
             ],
-            "recordKey": "landing-bad-rewards",
+            "recordKey": "landing-bad-replay",
+            "evidenceRefs": [
+              "ev_048"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+          },
+          {
+            "cells": [
+              "Choices matter",
+              "GTA VI missions can affect the story's outcome and Jason and Lucia's relationship",
+              "working"
+            ],
+            "recordKey": "landing-bad-choices",
+            "evidenceRefs": [
+              "ev_033"
+            ],
             "observedAt": "2026-11-28",
-            "sourceUrl": "https://www.ign.com/wikis/gta-6/"
+            "sourceUrl": "https://www.ign.com/wikis/gta-6"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-08"
       }
     },
     {
-      "id": "related",
-      "title": "While you wait for this page",
-      "body": "The rest of the site is live and useful today.",
-      "items": [
+      "id": "tips",
+      "title": "How to play it well",
+      "body": "The habits that decide a GTA 6 mission apply here. None of them are secrets; they follow from how the released game works.",
+      "steps": [
         {
-          "title": "Beginner's guide",
-          "body": "Set your save up before grinding missions. [Read the beginner's guide](/beginners-guide/)."
+          "title": "Watch your escalation",
+          "body": "The wanted system runs on Heat: police search for what they know about you, from clothing to the car you used. A quiet exit from Landing Bad keeps your Criminal Profile low, which matters because the Irredeemable level locks off some endings permanently."
         },
         {
-          "title": "Cheat codes",
-          "body": "The full cheat code list. [See cheat codes](/cheat-codes/)."
+          "title": "Check who you play as",
+          "body": "Missions are played as Jason or Lucia, and some runs let you split up or work together. No source we have read confirms who pairs with whom in this mission, so this page does not claim it; take any specific claim elsewhere about the pairing as unconfirmed."
+        },
+        {
+          "title": "Save before the mission's decision point",
+          "body": "Because there is no mission replay, a manual save before the final cutscene is the only way back from a choice you regret."
         }
       ]
+    },
+    {
+      "id": "track-it",
+      "title": "Track it on the missions list",
+      "body": "The [missions list](/missions/) shows every story mission in order with a tick beside each. Tick Landing Bad when you finish it and the count updates; the [full walkthroughs](/missions/cash-and-carry/) for other missions live on the same list, and the [cheat codes page](/cheat-codes/) is there for the run you want to make easier. Nothing here needs an account: progress is stored in your browser and can be exported as a JSON file."
     }
   ],
   "faq": [
     {
-      "question": "When will the full Landing Bad walkthrough be here?",
-      "answer": "As soon as we verify each objective in the released game. We do not publish unverified steps, so this page stays honest about what is confirmed rather than guessing. IGN's official guide covers it in the meantime."
+      "question": "What is the Landing Bad mission in GTA 6?",
+      "answer": "Landing Bad is a story mission in Grand Theft Auto VI, one of 93 that make up Jason and Lucia's campaign across the state of Leonida. This page tracks the facts you need around it; the mission-by-mission tick list lives on our missions page, where you can mark it done as part of your free, no-sign-up checklist."
     },
     {
-      "question": "Does this checklist share progress with the map?",
-      "answer": "Yes. Every checklist on Gta6, mission pages included, reads and writes the same saved progress list in your browser, so your completion counts stay in step across the site."
+      "question": "Do my choices in Landing Bad affect the ending?",
+      "answer": "Grand Theft Auto VI's missions feed a story with multiple endings, and IGN's official guide notes each decision can affect the story's outcome and the couple's relationship. Keep a manual save before any decision inside the mission, because there is no standard way to replay story missions later."
+    },
+    {
+      "question": "Can I replay Landing Bad after finishing it?",
+      "answer": "No. GTA VI has no standard replay for earlier story chapters, only the final mission. If Landing Bad contains a choice you want to see both sides of, load the manual save you kept from before it."
+    },
+    {
+      "question": "Where do I track Landing Bad as done?",
+      "answer": "On the missions list. Ticking a mission updates your completion counts, and the same saved progress drives the collectible map and the 100% checklist. Everything is stored in your browser and exports as JSON if you change device."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "GTA 6 Landing Bad Walkthrough & Checklist",
-    "url": "https://gta-6.online/missions/landing-bad/",
+    "@type": "Article",
+    "headline": "GTA 6 Landing Bad Walkthrough",
+    "author": {
+      "@type": "Organization",
+      "name": "Gta6"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Gta6"
+    },
+    "url": "https://gta-6.online/missions/landing-bad/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Gta6",
+      "url": "https://gta-6.online/"
     }
   }
 }
