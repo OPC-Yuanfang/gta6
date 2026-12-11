@@ -1,99 +1,188 @@
 {
-  "title": "GTA 6 Interactive Map & Collectible Checklist | Gta6",
-  "description": "Use the free GTA 6 interactive map to find every collectible in Leonida and Vice City. Tick items off, keep progress in your browser, no account needed.",
-  "h1": "GTA 6 Interactive Map & Collectible Checklist",
-  "heroText": "Find every collectible in Leonida and tick it off as you go. The map, the checklists and your progress tracker all run right here in your browser. No account, no sign-up, nothing to install. Your checkmarks stay on your device.",
+  "title": "Gta6 — GTA 6 Interactive Map & Checklists, Free, No Sign-Up",
+  "description": "Free GTA 6 interactive map of Leonida with checklists for every collectible type. Tick items off as you find them — progress saves in your browser, no sign-up.",
+  "h1": "GTA 6 Interactive Map",
+  "heroText": "The Leonida map and every collectible checklist, open on this page. Filter by collectible type, tick items off as you find them, and your progress is saved in your browser — no account, nothing to install. Jason and Lucia's state of Leonida hides hundreds of spots; this tracker keeps the count for you.",
   "ctas": [
     {
-      "label": "Open the 100% completion checklist",
-      "href": "/100-completion/",
+      "label": "Browse every collectible type",
+      "href": "/collectibles/",
       "primary": true
     },
     {
-      "label": "Browse mission walkthroughs",
-      "href": "/missions/",
+      "label": "Start the beginner's guide",
+      "href": "/beginners-guide/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "tool",
-      "title": "The map and the checklists",
-      "body": "Everything sits on this first screen: the [GTA 6 interactive map](/) of Leonida with every marker the site tracks. The checklist lists beside it share the same saved progress.",
+      "title": "Find it, tick it, move on",
+      "body": "Open the map, pick a collectible type, and every known marker sits on a pan-and-zoom Leonida map with its source and the date it was verified. Each marker links to the matching item on the [collectibles checklists](/collectibles/), and both share the same saved progress, so a tick on the map ticks the list.",
       "items": [
         {
-          "title": "Find a spot fast",
-          "body": "Pan and zoom the Leonida map. Narrow it to one collectible type at a time, so the marker you need is the one you see."
+          "title": "Filter by type",
+          "body": "Show only the collectible type you are hunting right now — the map clears the rest out of your way."
         },
         {
-          "title": "Know where a marker came from",
-          "body": "Every marker carries its source and the date it was last verified. That way you can tell a checked location from a rumor."
+          "title": "Every marker names its source",
+          "body": "Each location carries the page it came from and when it was checked, so you can judge a marker before you ride across town for it."
         },
         {
-          "title": "Tick as you play",
-          "body": "Check off collectibles or missions and the completion counts update on the spot. Your progress tracker keeps the totals across every list on the site."
-        },
-        {
-          "title": "Take progress with you",
-          "body": "Export your checklist as a file when you switch devices, and bring it back in later. Details are in the section on [how your progress is kept](#progress-privacy)."
+          "title": "Progress that follows you",
+          "body": "Ticks update completion counts on the spot and export as a JSON file you can restore on another device."
         }
       ]
     },
     {
       "id": "intro",
-      "title": "What this site is for",
-      "body": "Grand Theft Auto VI came out on 19 November 2026 for PlayStation 5 and Xbox Series X|S ([Wikipedia](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI), [Rockstar Newswire](https://www.rockstargames.com/newswire/article/39akk424a9oo53)). It is set in the fictional state of Leonida and its Miami-inspired Vice City. You play Jason Duval and Lucia Caminos through a five-chapter story of 93 missions. The open world around that story is stuffed with collectibles, side activities and wildlife worth hunting down. That is the part this site works on: not news, not reviews — the hunting. Big guide sites cover the same ground, but the largest one locks its checklist behind an account. IGN's GTA 6 guide is free to read, yet saving your progress on its interactive map requires an IGN Plus sign-in ([ign.com/plus](https://www.ign.com/plus), read 28 Nov 2026). Here the whole job works without one, which is why regulars keep a tab open next to the game. Just starting out in Vice City? The [beginner's guide](/beginners-guide/) covers the basics, and the [cheat codes page](/cheat-codes/) tracks the honest status of cheats."
-    },
-    {
-      "id": "what-you-can-track",
-      "title": "Lists you can work through",
-      "body": "The same progress tracker runs under every list on the site. Each one you tick feeds one completion picture.",
-      "items": [
-        {
-          "title": "Mission walkthroughs",
-          "body": "Step-by-step guides for the story's tricky jobs, starting with [Landing Bad](/missions/landing-bad/), [Cash and Carry](/missions/cash-and-carry/) and [Alligator Alley](/missions/alligator-alley/)."
-        },
-        {
-          "title": "The full mission list",
-          "body": "Every story mission in order on the [missions hub](/missions/), each with its own checklist entry."
-        },
-        {
-          "title": "100% completion",
-          "body": "The [100% completion checklist](/100-completion/) gathers every requirement the game counts toward a finished file."
-        },
-        {
-          "title": "Guides",
-          "body": "The [beginner's guide](/beginners-guide/) covers your first hours. The [cheat codes status page](/cheat-codes/) tracks everything Rockstar has and has not confirmed."
-        }
-      ]
+      "title": "Why this map instead of the big guides",
+      "body": "GTA 6 arrived on November 19, 2026 on PlayStation 5 and Xbox Series X|S, and [Rockstar's own page](https://www.rockstargames.com/VI) walks players into Leonida, Vice City, USA — the story of Jason and Lucia, a couple whose easy score goes wrong. [IGN built the official strategy guide with Rockstar](https://www.ign.com/wikis/gta-6/), including a large interactive map, and its checklist asks you to create an IGN account to save progress. [MapGenie's GTA 6 map](https://mapgenie.io/grand-theft-auto-6) is account-based too, and its free progress tracking stops at 50 markers before it [pushes its membership](https://mapgenie.io/membership) (both read December 8, 2026). This site takes the other side of that trade: the whole tool works without a login. You open the map, you tick, your browser remembers. If you are early in the story, the [beginner's guide](/beginners-guide/) covers the habits worth forming in the first hours, and the [missions list](/missions/) keeps the story order straight."
     },
     {
       "id": "progress-privacy",
-      "title": "How your progress is kept",
-      "body": "Your checkmarks are saved in your own browser. Nothing is uploaded, and the site holds no copy. Clearing your browser's site data wipes them, so export a progress file first if you are switching browsers or devices; you can import it back in later. Prefer automatic syncing? [Pro](/pricing/) adds cloud sync across your devices and turns off ads. The free tools here never ask you to pay for that."
+      "title": "Your progress lives in your browser",
+      "body": "Every tick is written to your browser's local storage on your device. Nothing is uploaded, no account is created, and no tracker follows you around the site. When you want a backup or you are switching phones, export your progress as a JSON file and restore it later — the file is yours. The [privacy page](/privacy/) states exactly what is and is not stored. Want the same ticks on every device without exporting files? The paid Insider plan syncs progress; [pricing](/pricing/) has the details."
     },
     {
-      "id": "start",
-      "title": "Start tracking",
-      "body": "Pick a list, tick what you have already found, and watch the counts move."
+      "id": "whats-on-the-map",
+      "title": "What the map covers",
+      "body": "Categories come from the guide sites players already use, so the marker set grows as theirs do. Counts per category sit on the collectibles hub.",
+      "items": [
+        {
+          "title": "Collectible checklists beside it",
+          "body": "Every type above also lives as a checklist you can work through page by page on [the collectibles hub](/collectibles/)."
+        },
+        {
+          "title": "Completion beyond collectibles",
+          "body": "Chasing the trophy list too? The [100% completion checklist](/100-completion/) lines up what the game asks for."
+        }
+      ],
+      "table": {
+        "caption": "Map categories on Gta6, with where each set comes from",
+        "columns": [
+          "Category",
+          "What you find there",
+          "Source"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Vehicles",
+              "Unique and standout cars worth tracking down",
+              "IGN GTA 6 map"
+            ],
+            "status": "working",
+            "recordKey": "cat-vehicles",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/maps/gta-6/leonida"
+          },
+          {
+            "cells": [
+              "Stunts",
+              "Jump and stunt locations across Leonida",
+              "IGN GTA 6 map"
+            ],
+            "status": "working",
+            "recordKey": "cat-stunts",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/maps/gta-6/leonida"
+          },
+          {
+            "cells": [
+              "Illegal operations",
+              "Rackets and side businesses to take over",
+              "IGN GTA 6 map"
+            ],
+            "status": "working",
+            "recordKey": "cat-illegal",
+            "evidenceRefs": [
+              "ev_033"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ign.com/maps/gta-6/leonida"
+          },
+          {
+            "cells": [
+              "Businesses and shops",
+              "Banks, ATMs, jewelry stores, mod shops",
+              "MapGenie GTA 6 map"
+            ],
+            "status": "working",
+            "recordKey": "cat-businesses",
+            "evidenceRefs": [
+              "ev_038"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://mapgenie.io/grand-theft-auto-6"
+          },
+          {
+            "cells": [
+              "Collectibles",
+              "Collectible cards, murals, book swaps",
+              "MapGenie GTA 6 map"
+            ],
+            "status": "working",
+            "recordKey": "cat-collectibles",
+            "evidenceRefs": [
+              "ev_038"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://mapgenie.io/grand-theft-auto-6"
+          },
+          {
+            "cells": [
+              "Activities",
+              "Races, basketball hoops, pool tables, meditation spots",
+              "MapGenie GTA 6 map"
+            ],
+            "status": "working",
+            "recordKey": "cat-activities",
+            "evidenceRefs": [
+              "ev_038"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://mapgenie.io/grand-theft-auto-6"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "back-to-tool",
+      "title": "Back to the map",
+      "body": "The tracker is at the top of this page.",
+      "items": [
+        {
+          "title": "Tick your first marker",
+          "body": "Open a collectible type, find the nearest pin, tick it, and your count starts climbing."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to save my checklist progress?",
-      "answer": "No. The map and every checklist work without a sign-up, and your checkmarks are stored in your own browser on this device. Nothing is uploaded anywhere, and you can export a progress file whenever you want a backup or a move to another device."
+      "question": "Is this GTA 6 map really free?",
+      "answer": "Yes. The interactive map, every checklist and the progress tracker cost nothing and need no account. The only paid thing on the site is the optional Insider plan, which adds cross-device sync and removes ads — the core tool stays free either way."
     },
     {
-      "question": "What does Pro add over the free tools?",
-      "answer": "Pro syncs your checklist progress across up to 10 devices automatically and removes ads everywhere on the site. Everything you can do free today stays free. Current prices and the full plan comparison sit on the pricing page."
+      "question": "Where is my checklist progress stored?",
+      "answer": "In your own browser, on your own device, using local storage. Nothing is sent to a server when you tick an item, and you can export the whole progress as a JSON file whenever you want a backup."
     },
     {
-      "question": "Does the map work on my phone?",
-      "answer": "Yes. The whole site runs in a regular browser, so you can keep the map open on a phone next to your console and tick collectibles from the couch, the same saved progress as on any other device you have exported to."
+      "question": "How current are the map markers?",
+      "answer": "Each marker shows the page it came from and the date it was verified, so you always know how fresh a location is. When the guide sites the data comes from add or correct locations, the marker set is updated to match and a marker you reported as wrong is fixed fastest — send those through the contact page."
     },
     {
-      "question": "Will clearing my browser lose my checklist?",
-      "answer": "If you clear this site's data in your browser settings, the locally saved checkmarks go with it. Export a progress file from the map first and keep it somewhere safe; importing it restores your counts exactly as they were."
+      "question": "Will the map work on my phone while I play?",
+      "answer": "Yes. The map and checklists are built to use on a phone beside the TV: pan with a finger, filter by type, tick, and the progress sits in that browser until you export or sync it."
     }
   ],
   "schema": {
@@ -106,21 +195,18 @@
       },
       {
         "@type": "SoftwareApplication",
-        "name": "Gta6 — GTA 6 Interactive Map & Collectible Checklist",
+        "name": "Gta6 Interactive Map & Checklists",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web browser",
         "url": "https://gta-6.online/",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
         "publisher": {
           "@type": "Organization",
-          "name": "Gta6",
-          "url": "https://gta-6.online/"
+          "name": "Gta6"
         }
       },
       {
@@ -128,34 +214,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do I need an account to save my checklist progress?",
+            "name": "Is this GTA 6 map really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The map and every checklist work without a sign-up, and your checkmarks are stored in your own browser on this device."
+              "text": "Yes. The interactive map, every checklist and the progress tracker cost nothing and need no account. The only paid thing on the site is the optional Insider plan, which adds cross-device sync and removes ads — the core tool stays free either way."
             }
           },
           {
             "@type": "Question",
-            "name": "What does Pro add over the free tools?",
+            "name": "Where is my checklist progress stored?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro syncs your checklist progress across up to 10 devices automatically and removes ads everywhere on the site."
+              "text": "In your own browser, on your own device, using local storage. Nothing is sent to a server when you tick an item, and you can export the whole progress as a JSON file whenever you want a backup."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the map work on my phone?",
+            "name": "How current are the map markers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The whole site runs in a regular browser, so you can keep the map open on a phone next to your console."
+              "text": "Each marker shows the page it came from and the date it was verified, so you always know how fresh a location is. When the guide sites the data comes from add or correct locations, the marker set is updated to match and a marker you reported as wrong is fixed fastest — send those through the contact page."
             }
           },
           {
             "@type": "Question",
-            "name": "Will clearing my browser lose my checklist?",
+            "name": "Will the map work on my phone while I play?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Clearing this site's data in your browser removes the locally saved checkmarks. Export a progress file first to restore them later."
+              "text": "Yes. The map and checklists are built to use on a phone beside the TV: pan with a finger, filter by type, tick, and the progress sits in that browser until you export or sync it."
             }
           }
         ]

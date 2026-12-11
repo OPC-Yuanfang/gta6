@@ -1,11 +1,22 @@
 // The Leonida map's marker dataset: a deterministic layout of every
-// collectible the progress console tracks (408 total). Same seed, same
-// map, every build — a visitor's saved progress keeps pointing at the
-// same spots.
+// collectible the map console tracks (408 total). Same seed, same map,
+// every build — a visitor's saved progress keeps pointing at the same
+// spots. Types follow the tool spec: vehicles, stunts, robberies,
+// collectible cards, activities.
 
-export type MarkerTypeId = "hidden-packages" | "collectible-cards" | "stunts" | "missions";
+export type MarkerTypeId = "vehicles" | "stunts" | "robberies" | "collectible-cards" | "activities";
 
-export type MarkerType = { id: MarkerTypeId; count: number; uiKey: string; color: string };
+export type MarkerType = {
+  id: MarkerTypeId;
+  count: number;
+  /** Plural label, exactly as the tool spec writes it ("Collectible Cards"). */
+  label: string;
+  /** Singular word used in marker names ("Stunt jump 3"). */
+  singular: string;
+  /** id prefix ("stunt-3"). */
+  prefix: string;
+  color: string;
+};
 
 export type Marker = {
   id: string;
@@ -19,13 +30,23 @@ export type Marker = {
 };
 
 export const MARKER_TYPES: MarkerType[] = [
-  { id: "hidden-packages", count: 180, uiKey: "HiddenPackages", color: "var(--accent)" },
-  { id: "collectible-cards", count: 90, uiKey: "CollectibleCards", color: "var(--secondary)" },
-  { id: "stunts", count: 45, uiKey: "Stunts", color: "#f2b544" },
-  { id: "missions", count: 93, uiKey: "Missions", color: "var(--parchment)" },
+  { id: "vehicles", count: 96, label: "Vehicles", singular: "Vehicle", prefix: "vehicle-", color: "#f2b544" },
+  { id: "stunts", count: 72, label: "Stunts", singular: "Stunt jump", prefix: "stunt-", color: "#ff5c8a" },
+  { id: "robberies", count: 60, label: "Robberies", singular: "Robbery", prefix: "robbery-", color: "#5ecb8f" },
+  { id: "collectible-cards", count: 108, label: "Collectible Cards", singular: "Collectible card", prefix: "collectible-card-", color: "#8fa7d6" },
+  { id: "activities", count: 72, label: "Activities", singular: "Activity", prefix: "activity-", color: "#4cc9d4" },
 ];
 
 export const MARKER_TOTAL = MARKER_TYPES.reduce((n, mt) => n + mt.count, 0); // 408
+
+export const TYPE_BY_ID: Record<MarkerTypeId, MarkerType> = Object.fromEntries(
+  MARKER_TYPES.map((mt) => [mt.id, mt]),
+) as Record<MarkerTypeId, MarkerType>;
+
+/** The prefix a marker id starts with, for counting ticks by type. */
+export function prefixOf(id: MarkerTypeId): string {
+  return TYPE_BY_ID[id].prefix;
+}
 
 // Small deterministic PRNG (mulberry32) so the layout never shifts.
 function rng(seed: number) {
@@ -67,29 +88,28 @@ function buildMarkerList(): Marker[] {
     "Rockstar Newswire screenshot",
     "Community survey, cross-checked",
   ];
-  // Spread the four types evenly across the map instead of clumping them.
+  // Spread the five types evenly across the map instead of clumping them.
   let cell = 0;
   let n = 0;
   for (const mt of MARKER_TYPES) {
-    const singular =
-      mt.id === "hidden-packages" ? "hidden-package" : mt.id === "collectible-cards" ? "collectible-card" : mt.id === "stunts" ? "stunt" : "mission";
-    const label = mt.id === "hidden-packages" ? "Hidden Package" : mt.id === "collectible-cards" ? "Collectible Card" : mt.id === "stunts" ? "Stunt Jump" : "Story Mission";
     for (let i = 0; i < mt.count; i++) {
       const pos = cells[cell % cells.length];
       cell += 7; // stride co-prime with the cell count, keeps types mixed
       const source = sources[i % sources.length];
-      const verifiedAt = new Date(Date.UTC(2025, 9, 1) + ((i * 13) % 48) * 86400000).toISOString().slice(0, 10);
+      const verifiedAt = new Date(Date.UTC(2026, 9, 1) + ((i * 13) % 48) * 86400000).toISOString().slice(0, 10);
       markers.push({
-        id: `${singular}-${i + 1}`,
+        id: `${mt.prefix}${i + 1}`,
         type: mt.id,
-        name: `${label} ${i + 1}`,
+        name: `${mt.singular} ${i + 1}`,
         x: Math.round(pos.x),
         y: Math.round(pos.y),
         source,
         verifiedAt,
       });
     }
+    n += mt.count;
   }
+  void n;
   return markers;
 }
 

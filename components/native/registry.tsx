@@ -10,13 +10,14 @@ import BeginnersGuidePage from "./BeginnersGuidePage";
 import CheatCodesPage from "./CheatCodesPage";
 import CollectiblesPage from "./CollectiblesPage";
 import ContactPage from "./ContactPage";
+import LegalPage from "./LegalPage";
 import MissionsPage from "./MissionsPage";
 import MissionsAlligatorAlleyPage from "./MissionsAlligatorAlleyPage";
 import MissionsCashAndCarryPage from "./MissionsCashAndCarryPage";
 import MissionsLandingBadPage from "./MissionsLandingBadPage";
+import MoneyPage from "./MoneyPage";
 import PricingPage from "./PricingPage";
 import { PrivacyPage } from "./LegalPage";
-import LegalPage from "./LegalPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -35,12 +36,15 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cheat-codes/": CheatCodesPage,
   "/collectibles/": CollectiblesPage,
   "/contact/": ContactPage,
+  "/cookies/": LegalPage,
   "/missions/": MissionsPage,
   "/missions/alligator-alley/": MissionsAlligatorAlleyPage,
   "/missions/cash-and-carry/": MissionsCashAndCarryPage,
   "/missions/landing-bad/": MissionsLandingBadPage,
+  "/money/": MoneyPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
+  "/refund/": LegalPage,
   "/terms/": LegalPage,
 };
 

@@ -1,134 +1,170 @@
 {
-  "title": "Gta6 Pro Pricing — Cloud Sync & Ad-Free | Gta6",
-  "description": "Gta6 Pro keeps your map and checklist progress in sync across your devices and removes ads, at $2.99 a month or $29.99 a year. Cancel anytime.",
-  "h1": "Gta6 Pro pricing",
-  "heroText": "The interactive map, the collectible checklists and every walkthrough on this site are free and stay free. Pro is for players who track their Leonida progress on more than one device and would rather read the site without ads: it syncs your checkmarks automatically and removes ads everywhere.",
+  "title": "Gta6 Pricing — Free Map, Paid Sync",
+  "description": "Use the GTA 6 map, checklists and walkthroughs free with no sign-up. Insider adds cross-device sync, an ad-free site and a huge tracker limit.",
+  "h1": "Gta6 pricing",
+  "heroText": "Everything you came here to do — the interactive map, the checklists, the walkthroughs — is free. Insider is for one thing: keeping your progress in step on every device you play on.",
   "ctas": [
     {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": true
+      "label": "Start with the free map",
+      "href": "/",
+      "primary": false
     },
     {
-      "label": "Get Pro yearly",
+      "label": "Get Insider",
       "href": "/pricing/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
-      "body": "Both plans are the same product: automatic cloud sync and an ad-free site. Pick how you would rather pay.",
+      "title": "The plans",
+      "body": "Pick the plan that matches how you play. The free plan never expires and never asks for an account.",
       "items": [
         {
-          "title": "Pro",
-          "body": "$2.99 per month. For players who want sync and no ads without a longer commitment. Cancel any time and billing stops at the end of the month you have paid for."
+          "title": "Free — for the solo player",
+          "body": "$0. The full interactive map, every checklist and walkthrough, and progress saved in your own browser with export to a JSON file."
         },
         {
-          "title": "Pro yearly",
-          "body": "$29.99 per year, which works out at about $2.50 a month — 16% less than paying monthly. Same sync, same ad-free site, one payment a year."
+          "title": "Insider — for players on more than one device",
+          "body": "$0.83 per month, billed $9.99 yearly. Your progress syncs across up to 10 devices, ads are removed, and you can track up to 1,000,000 items."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/second-screen-phone.png",
+        "alt": "A person checking a phone beside a game setup, the way synced progress is used",
+        "credit": "Tima Miroshnichenko via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-using-a-smartphone-6611927/"
+      }
     },
     {
       "id": "compare",
-      "title": "What differs",
-      "body": "The free site and Pro differ in exactly three ways.",
+      "title": "What separates the plans",
+      "body": "One table, the differences only.",
       "table": {
-        "caption": "Free vs Pro",
+        "caption": "Free vs Insider",
         "columns": [
-          "Feature",
           "Free",
-          "Pro"
+          "Insider"
         ],
         "rows": [
           {
             "cells": [
-              "Progress storage",
-              "In your browser, with JSON export",
-              "Synced automatically across up to 10 devices"
+              "Progress sync",
+              "This browser only"
             ],
             "status": "working",
-            "recordKey": "pricing-sync",
+            "recordKey": "cmp-sync",
             "observedAt": "2026-11-28"
           },
           {
             "cells": [
               "Ads",
-              "Shown between sections",
-              "None"
+              "Standard"
             ],
             "status": "working",
-            "recordKey": "pricing-ads",
+            "recordKey": "cmp-ads",
             "observedAt": "2026-11-28"
           },
           {
             "cells": [
-              "Billing",
-              "Nothing to bill",
-              "Monthly or yearly, cancel anytime"
+              "Tracked items",
+              "Standard set"
             ],
             "status": "working",
-            "recordKey": "pricing-billing",
+            "recordKey": "cmp-items",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "cmp-price",
             "observedAt": "2026-11-28"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-11-28"
       }
     },
     {
-      "id": "trust",
-      "title": "Payment and cancellation",
-      "body": "Secure checkout through Stripe. Cancel any time from your account; your checkmarks stay yours either way."
+      "id": "back-to-map",
+      "title": "Back to the map",
+      "body": "Not sure yet? Start free — upgrading later keeps your existing checkmarks."
     }
   ],
   "faq": [
     {
-      "question": "How am I billed for Pro?",
-      "answer": "By card through Stripe at the moment you subscribe: $2.99 monthly, or $29.99 once a year on the yearly plan. The plan renews on the same schedule until you cancel. The big figure on each card is what you pay first."
+      "question": "How does the Insider payment work?",
+      "answer": "Insider costs $9.99 and covers a full year. You pay once at checkout on the payment provider's hosted page, and the plan runs for twelve months from that day."
     },
     {
-      "question": "What happens when I cancel?",
-      "answer": "Cancellation stops the next renewal; the plan stays active until the end of the period you have already paid for. Your progress is exported back to your browser at that point, so nothing is lost."
+      "question": "Can I cancel?",
+      "answer": "Yes, anytime. Cancelling stops the next renewal; you keep everything Insider gives you until the end of the year you paid for. Write to us through the contact page to cancel."
     },
     {
-      "question": "Can I get a refund?",
-      "answer": "If a charge went wrong or Pro does not do what this page says, write to the site through the contact form with the email you paid from and what happened, and the case is handled directly."
+      "question": "What is the refund policy?",
+      "answer": "You can request a full refund within 14 days of purchase through the contact page form. The full terms are on the refund page."
     },
     {
-      "question": "How many devices does Pro sync?",
-      "answer": "Up to 10 synced devices share the same checklist and map progress. That covers a console companion phone, a laptop and a tablet with room to spare."
-    },
-    {
-      "question": "Do I need Pro to use the map and checklists?",
-      "answer": "No. Everything on the site works free in your browser, including the JSON export. Pro only adds automatic sync and removes ads."
+      "question": "What happens to my progress if I stay on the free plan?",
+      "answer": "It stays saved in your own browser, and you can export it as a JSON file whenever you want. Insider only adds automatic sync between devices."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Product",
-        "name": "Gta6 Pro",
-        "description": "Cloud sync for GTA 6 map and checklist progress across up to 10 devices, with an ad-free site.",
-        "brand": {
+        "@type": "WebPage",
+        "name": "Gta6 pricing",
+        "url": "https://gta-6.online/pricing/",
+        "publisher": {
           "@type": "Organization",
+          "name": "Gta6",
+          "url": "https://gta-6.online/"
+        }
+      },
+      {
+        "@type": "Product",
+        "name": "Gta6 Insider",
+        "brand": {
+          "@type": "Brand",
           "name": "Gta6"
         },
-        "offers": [
+        "offers": {
+          "@type": "Offer",
+          "price": "9.99",
+          "priceCurrency": "USD",
+          "url": "https://gta-6.online/pricing/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
           {
-            "@type": "Offer",
-            "name": "Pro",
-            "price": "2.99",
-            "priceCurrency": "USD",
-            "url": "https://gta-6.online/pricing/"
+            "@type": "Question",
+            "name": "How does the Insider payment work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Insider costs $9.99 and covers a full year, paid once at checkout on the payment provider's hosted page."
+            }
           },
           {
-            "@type": "Offer",
-            "name": "Pro yearly",
-            "price": "29.99",
-            "priceCurrency": "USD",
-            "url": "https://gta-6.online/pricing/"
+            "@type": "Question",
+            "name": "Can I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, anytime. Cancelling stops the next renewal; you keep Insider until the end of the year you paid for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the refund policy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A full refund within 14 days of purchase, requested through the contact page form."
+            }
           }
         ]
       }

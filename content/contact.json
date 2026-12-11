@@ -1,69 +1,67 @@
 {
-  "title": "Contact Gta6",
-  "description": "Write to the people behind the Gta6 map and checklists. Report a wrong marker, a missing collectible, a billing question or a privacy request, and see what to include.",
+  "title": "Contact Gta6 — Report a Map Error or Wrong Item",
+  "description": "Message Gta6 about a wrong map marker, a missing collectible or a mission walkthrough step that does not match your game. The form on this page reaches the owner.",
   "h1": "Contact Gta6",
-  "heroText": "This site is an independent fan site run by its owner. The message form below goes straight to that owner, who reads every message and replies to the ones this site can act on.",
-  "ctas": [
-    {
-      "label": "Back to the GTA 6 map",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This site is run by its owner, not a company with a support desk. Use the message form below and you will reach the person who maintains the map, the checklists and the mission walkthroughs.",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-to-write-about",
+      "id": "what-to-write",
       "title": "What to write about",
-      "body": "Each message gets answered faster when it arrives with the details needed to check it. Pick the kind that fits.",
+      "body": "Three kinds of message are useful, and each one needs a different detail from you. Before you write about progress data, skim [how the site stores your progress](/privacy/).",
       "items": [
         {
-          "title": "A marker or result that looks wrong",
-          "body": "Say which Leonida map marker or checklist entry is wrong, what the game shows instead, and what you expected. If you can, name the platform you play on and the date you checked."
+          "title": "A wrong map marker or checklist item",
+          "body": "Say which page you were on, the item's name, and what is wrong about it: the position is off, the item does not exist in your game, or the count does not match what you see."
         },
         {
-          "title": "A missing collectible or feature",
-          "body": "Tell us the collectible type, mission or checklist you expected to find, and where in the game it sits. Requests are noted and the clearest ones shape the next map update."
+          "title": "A mission walkthrough step that does not work",
+          "body": "Name the mission and the step number. If you play the pc version and the step behaves differently for you, say what your input was and what happened instead."
         },
         {
-          "title": "A Gta6 Pro or billing question",
-          "body": "Include the email address on the account and roughly when the charge appeared. For refunds and cancellation steps, see the FAQ on the [Pro pricing](/pricing/) page first."
-        },
-        {
-          "title": "A privacy or deletion request",
-          "body": "Say what you want deleted. Progress lives in your own browser storage; see the [privacy policy](/privacy/) for what the site itself keeps."
+          "title": "A privacy or deletion question",
+          "body": "Ask anything about what this site stores. Note that your checklist progress already lives in your browser and never reaches this site's server unless you pay for sync."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A message the owner can act on contains the page you were on, what you expected, and what you actually got. A screenshot file name or the exact wording of an error helps; a message that only says \"it's wrong\" cannot be fixed.",
+      "image": {
+        "src": "/images/checklist-paper.png",
+        "alt": "A written checklist on paper beside a pen",
+        "credit": "Jakub Zerdzicki via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/writing-in-notebook-with-checklist-for-task-management-35719566/"
+      }
+    },
+    {
+      "id": "what-not-to-send",
       "title": "What this site cannot help with",
-      "body": "The site publishes guides, checklists and maps. It is not a support line for the game itself.",
-      "items": [
-        {
-          "title": "Game support",
-          "body": "Crashes, account bans, purchases inside the game and technical faults belong with Rockstar Support, not here."
-        },
-        {
-          "title": "Money guide and gameplay coaching",
-          "body": "We write about earning money in Leonida, but we cannot recover in-game cash, trade items or play on your behalf."
-        }
-      ]
-    },
-    {
-      "id": "how-it-works",
-      "title": "How the form works",
-      "body": "Use the form on this page: it saves your message on the site's own backend for the owner to read. No account is needed. Expect a reply within a few days for messages the site can act on."
+      "body": "Gta6 is an independent fan-made companion site. It is not Rockstar Games and cannot answer questions about game bugs, account bans, purchases inside the game, or support for the console or pc version of the game itself. Those go to the publisher's own support. Messages about leaks, pirated copies or cheat software are deleted without a reply."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact Gta6",
-    "url": "https://gta-6.online/contact/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Gta6",
-      "url": "https://gta-6.online/"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Contact Gta6",
+        "author": {
+          "@type": "Organization",
+          "name": "Gta6"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Gta6",
+          "url": "https://gta-6.online/"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "url": "https://gta-6.online/contact/",
+        "name": "Contact Gta6"
+      }
+    ]
   }
 }

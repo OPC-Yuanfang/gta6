@@ -1,11 +1,20 @@
-// Gta6's own API: Google sign-in sessions, Pro cloud sync, the contact form,
-// Stripe checkout/portal/webhook and the site's event log. Every route the
+// Gta6's own API: Google sign-in sessions, cloud sync, the contact form,
+// Waffo checkout/portal/webhook (backend/payments.mjs) and the site's event log. Every route the
 // plan's backend contract declares lives here; worker.mjs calls handleApi()
 // before serving assets and wraps the answer in the site's transport headers.
 // The store is the site's own D1 database (binding DB). Where the owner has
-// not connected a service yet (Google sign-in, Stripe), a browser navigation
+// not connected a service yet (Google sign-in, Waffo), a browser navigation
 // gets an honest human page — never raw JSON — and an API client gets a
 // small JSON error; nothing pretends success.
+
+import {
+  handlePayStatus,
+  handlePayPlan,
+  handlePayCheckout,
+  handlePayReturn,
+  handlePayWebhook,
+  handlePayPortal,
+} from "./payments.mjs";
 
 const SESSION_COOKIE = "gta6_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 days; matches the session expiry column
@@ -14,55 +23,6 @@ const SYNC_PROFILE_MAX_BYTES = 100 * 1024;
 const CONTACT_WINDOW_MS = 10 * 60 * 1000;
 const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// The plans contract, verbatim from the pricing contract's tiers: every tier
-// for sale with its price, its limits (an object, never null) and its
-// entitlements, so /api/pay/plan answers QA's contract read and the pricing
-// page never promises anything the API does not sell.
-const PLANS = [
-  {
-    id: "free",
-    name: "Free",
-    billing_period: "none",
-    price_usd: 0,
-    checkout: "disabled",
-    limits: { synced_devices: 0 },
-    entitlements: [
-      "Full interactive Leonida map with all markers",
-      "All collectible checklists with checkboxes",
-      "Progress saved in your browser (localStorage) — no account needed",
-      "Ad-supported pages",
-    ],
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    billing_period: "month",
-    price_usd: 2.99,
-    checkout: "enabled",
-    most_popular: true,
-    limits: { synced_devices: 10 },
-    entitlements: [
-      "Everything in Free, ad-free",
-      "Cloud sync: your checklist progress follows you across up to 10 devices",
-      "One account for all your devices",
-    ],
-  },
-  {
-    id: "pro-annual",
-    name: "Pro",
-    billing_period: "year",
-    annual_of: "pro",
-    price_usd: 29.99,
-    checkout: "enabled",
-    limits: { synced_devices: 10 },
-    entitlements: [
-      "Everything in Free, ad-free",
-      "Cloud sync: your checklist progress follows you across up to 10 devices",
-      "One account for all your devices",
-    ],
-  },
-];
 
 // ---------- small helpers ----------
 
@@ -97,11 +57,11 @@ function noticePage(title, message, status, links = [["Back to the map", "/"], [
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} — Gta6</title>
 <style>
-  body { margin: 0; background: #14100d; color: #f2e9df; font: 16px/1.6 Inter, system-ui, sans-serif; }
+  body { margin: 0; background: #131a26; color: #eef2f9; font: 16px/1.6 "Hanken Grotesk", system-ui, sans-serif; }
   main { max-width: 34rem; margin: 0 auto; padding: 4rem 1.5rem; }
-  h1 { font-family: "Bebas Neue", Inter, system-ui, sans-serif; font-size: 2rem; font-weight: 400; letter-spacing: 0.02em; color: #ff8d4d; margin: 0 0 0.75rem; }
-  p { margin: 0 0 1.25rem; color: #cbc0b3; }
-  a { display: inline-block; margin-right: 1rem; color: #ff8d4d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  h1 { font-family: "Chakra Petch", system-ui, sans-serif; font-size: 2rem; font-weight: 600; color: #ff5c8a; margin: 0 0 0.75rem; }
+  p { margin: 0 0 1.25rem; color: #b8c2d4; }
+  a { display: inline-block; margin-right: 1rem; color: #ff5c8a; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -502,299 +462,30 @@ async function handleEvents(request, env) {
   return json({ ok: true, stored: true });
 }
 
-// ---------- payments (Stripe) ----------
+// ---------- payments (Waffo) ----------
 
-// Preview (and any non-production environment) charges in Stripe test mode;
-// production in live mode. One mode per Worker, and no cross-mode fallback:
-// a missing key is an honest "not set up yet", never a live charge from a
-// test page.
-function stripeKeys(env) {
-  const test = env.SHIPSITE_ENVIRONMENT !== "production";
-  const secret = String((test ? env.PAYMENT_TEST_SECRET_KEY : env.PAYMENT_SECRET_KEY) ?? "").trim();
-  const webhookSecret = String((test ? env.PAYMENT_TEST_WEBHOOK_SECRET : env.PAYMENT_WEBHOOK_SECRET) ?? "").trim();
-  return { test, secret, webhookSecret };
-}
+// backend/payments.mjs is the whole payment channel: the plans contract
+// (free + Insider $9.99 a year), checkout on Waffo's hosted page, the return
+// page that activates the plan, the webhook that keeps subscription state
+// current, /api/pay/plan (the contract read) and /api/pay/status. The
+// handlers take this file's helpers so their answers keep the shapes the
+// rest of the site uses: sessions, subscription state, the event log.
 
-async function stripeApi(secret, path, method = "GET", body = null) {
-  const response = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method,
-    headers: { Authorization: `Bearer ${secret}`, ...(body ? { "Content-Type": "application/x-www-form-urlencoded" } : {}) },
-    body: body ? new URLSearchParams(body) : undefined,
-  });
-  const data = await response.json().catch(() => null);
-  return { ok: response.ok, status: response.status, data };
-}
-
-async function handlePayCheckout(request, env, url) {
-  const keys = stripeKeys(env);
-  const plan = PLANS.find((p) => p.id === (url.searchParams.get("plan") ?? "") && p.checkout === "enabled");
-  if (!plan) return Response.redirect(`${url.origin}/pricing/`, 302);
-  if (!keys.secret) {
-    const message = "Checkout is not set up yet. The site owner connects the payment platform, and then this button starts the subscription. The map and checklists need no account meanwhile.";
-    return wantsHtml(request)
-      ? noticePage("Payments are not set up yet", message, 503, [["Back to the map", "/"], ["Pricing", "/pricing/"]])
-      : json({ error: "payments_not_set_up" }, 503);
-  }
-  const db = requireDb(env);
-  if (!db) return json({ error: "storage_unavailable" }, 500);
-  const session = await readSession(env, request);
-  if (!session) {
-    // Pro sync is an account feature: checkout first signs the visitor in,
-    // then returns straight to this checkout.
-    const landing = url.searchParams.get("landing");
-    const start = new URL(`${url.origin}/api/auth/google/start`);
-    start.searchParams.set("return", `/api/pay/checkout?plan=${plan.id}${landing ? `&landing=${encodeURIComponent(landing)}` : ""}`);
-    return Response.redirect(start.toString(), 302);
-  }
-  const metadata = {
-    shipsite_project_id: String(env.SHIPSITE_PROJECT_ID ?? ""),
-    shipsite_tier_id: plan.id,
-    shipsite_user_id: session.user_id,
-    shipsite_landing: url.searchParams.get("landing") ?? "",
-  };
-  const body = {
-    mode: "subscription",
-    "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": "usd",
-    "line_items[0][price_data][unit_amount]": String(Math.round(plan.price_usd * 100)),
-    "line_items[0][price_data][recurring][interval]": plan.billing_period,
-    "line_items[0][price_data][product_data][name]": "Gta6 Pro",
-    "line_items[0][price_data][product_data][description]": "Checklist progress sync across devices and an ad-free map",
-    client_reference_id: session.user_id,
-    success_url: `${url.origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${url.origin}/pricing/`,
-  };
-  if (session.email) body.customer_email = session.email;
-  for (const [key, value] of Object.entries(metadata)) {
-    body[`metadata[${key}]`] = value;
-    body[`subscription_data[metadata][${key}]`] = value;
-  }
-  const created = await stripeApi(keys.secret, "checkout/sessions", "POST", body);
-  if (!created.ok || !created.data?.url) {
-    console.error(`checkout-failed: ${created.status} ${JSON.stringify(created.data?.error?.message ?? "")}`);
-    return wantsHtml(request)
-      ? noticePage("Checkout could not start", "Stripe refused the checkout for this plan. Try again in a minute; if it keeps failing, write to us from the contact page.", 502, [["Pricing", "/pricing/"], ["Contact", "/contact/"]])
-      : json({ error: "checkout_failed" }, 502);
-  }
-  return new Response(null, { status: 303, headers: { Location: created.data.url } });
-}
-
-async function handlePayReturn(request, env, url) {
-  const keys = stripeKeys(env);
-  if (!keys.secret) {
-    return noticePage("Payments are not set up yet", "Checkout is not set up yet. The map and checklists need no account meanwhile.", 503, [["Back to the map", "/"], ["Pricing", "/pricing/"]]);
-  }
-  const sessionId = url.searchParams.get("session_id") ?? "";
-  if (!/^cs_[A-Za-z0-9]+$/.test(sessionId)) {
-    return noticePage("This checkout link is incomplete", "The checkout session id is missing. Start again from the pricing page.", 400, [["Pricing", "/pricing/"]]);
-  }
-  const result = await stripeApi(keys.secret, `checkout/sessions/${sessionId}`);
-  if (!result.ok || !result.data) {
-    return noticePage("We could not read this checkout", "The payment provider did not confirm it. If you paid, give it a minute and reload this page.", 502, [["Pricing", "/pricing/"]]);
-  }
-  const checkout = result.data;
-  const paid = checkout.payment_status === "paid";
-  const userId = checkout.client_reference_id || checkout.metadata?.shipsite_user_id || "";
-  if (paid && userId) {
+const payHelpers = {
+  json,
+  noticePage,
+  wantsHtml,
+  readSession,
+  requireDb,
+  setSubscriptionState,
+  nowIso,
+  // payments.mjs addresses the event log by env so it works wherever it is
+  // imported; this file's own logger takes the resolved database handle.
+  recordStoreEvent: (env, name, props) => {
     const db = requireDb(env);
-    if (db) {
-      let renewalAt = "";
-      if (checkout.subscription) {
-        const sub = await stripeApi(keys.secret, `subscriptions/${checkout.subscription}`);
-        if (sub.ok && sub.data?.current_period_end) renewalAt = new Date(sub.data.current_period_end * 1000).toISOString();
-      }
-      await setSubscriptionState(db, userId, checkout.metadata?.shipsite_tier_id || "pro", "active", renewalAt);
-    }
-    return noticePage(
-      "Pro is active",
-      "Your checklist progress now syncs through your Google account: sign in on your next device and pull the same ticks down from Cloud sync. Manage or cancel any time from the pricing page.",
-      200,
-      [["Open the map", "/"], ["Pricing", "/pricing/"]],
-    );
-  }
-  return noticePage("Payment is processing", "Stripe has your checkout; Pro activates the moment it confirms — usually seconds. Reload this page in a minute.", 200, [["Pricing", "/pricing/"]]);
-}
-
-async function handlePayPlan(request, env, url) {
-  const keys = stripeKeys(env);
-  const db = requireDb(env);
-  const limitsFor = new Map(PLANS.map((p) => [p.id, p.limits]));
-  // A visitor who is not signed in gets their own limits as an object —
-  // never null — and a signed-in, active Pro account sees its own plan there.
-  const visitor = { plan: "free", limits: limitsFor.get("free") };
-  if (db) {
-    const session = await readSession(env, request);
-    if (session) {
-      const state = await db.prepare("SELECT plan, status FROM subscription_state WHERE user_id = ?").bind(session.user_id).first();
-      if (state && state.status === "active" && limitsFor.has(state.plan)) {
-        visitor.plan = state.plan;
-        visitor.limits = limitsFor.get(state.plan);
-      }
-    }
-  }
-  const payload = {
-    provider: "stripe",
-    test_mode: keys.test,
-    connected: Boolean(keys.secret),
-    plans: PLANS,
-    visitor,
-    offers: [],
-  };
-  const sessionId = url.searchParams.get("session_id");
-  if (sessionId && keys.secret) {
-    const result = await stripeApi(keys.secret, `checkout/sessions/${sessionId}`);
-    payload.order = result.ok && result.data
-      ? {
-          id: result.data.id,
-          tier: result.data.metadata?.shipsite_tier_id ?? null,
-          payment_status: result.data.payment_status ?? null,
-          granted: result.data.payment_status === "paid",
-        }
-      : { id: sessionId, granted: false };
-  }
-  return json(payload);
-}
-
-async function handlePayPortal(request, env, url) {
-  const keys = stripeKeys(env);
-  const html = wantsHtml(request);
-  if (!keys.secret) {
-    const message = "The billing portal is not set up yet. The site owner connects the payment platform, and then this page manages or cancels your plan.";
-    return html ? noticePage("Payments are not set up yet", message, 503, [["Pricing", "/pricing/"]]) : json({ error: "payments_not_set_up" }, 503);
-  }
-  const db = requireDb(env);
-  if (!db) return json({ error: "storage_unavailable" }, 500);
-  const session = await readSession(env, request);
-  if (!session) {
-    if (html) {
-      const start = new URL(`${url.origin}/api/auth/google/start`);
-      start.searchParams.set("return", "/api/pay/portal");
-      return Response.redirect(start.toString(), 302);
-    }
-    return json({ error: "no_session" }, 401);
-  }
-  const search = await stripeApi(keys.secret, `customers/search?limit=1&query=${encodeURIComponent(`metadata['shipsite_user_id']:'${session.user_id}'`)}`);
-  const customer = search.ok && search.data?.data?.[0]?.id;
-  if (!customer) {
-    const message = "This account has no subscription yet. Subscribe from the pricing page and this page will manage or cancel it.";
-    return html ? noticePage("No subscription on this account yet", message, 404, [["Pricing", "/pricing/"]]) : json({ error: "no_subscription" }, 404);
-  }
-  const portal = await stripeApi(keys.secret, "billing_portal/sessions", "POST", { customer, return_url: `${url.origin}/pricing/` });
-  if (!portal.ok || !portal.data?.url) {
-    return html
-      ? noticePage("The billing portal could not start", "Try again in a minute; if it keeps failing, write to us from the contact page.", 502, [["Pricing", "/pricing/"], ["Contact", "/contact/"]])
-      : json({ error: "portal_failed" }, 502);
-  }
-  return new Response(null, { status: 303, headers: { Location: portal.data.url } });
-}
-
-// ---------- webhook ----------
-
-// Each event id is applied once — remembered in D1 when the database is
-// bound, in this Worker's memory otherwise — so a redelivery cannot grant or
-// cancel twice.
-const appliedWebhookIds = new Set();
-
-async function verifyStripeSignature(raw, header, secret) {
-  if (!header || !secret) return false;
-  const fields = {};
-  for (const part of header.split(",")) {
-    const [key, ...rest] = part.split("=");
-    if (key && rest.length) fields[key.trim()] = rest.join("=");
-  }
-  const t = fields.t;
-  const v1 = fields.v1;
-  if (!t || !v1) return false;
-  const expected = await hmacHex(secret, `${t}.${raw}`);
-  return timingSafeEqual(v1, expected);
-}
-
-async function handlePayWebhook(request, env) {
-  const keys = stripeKeys(env);
-  if (!keys.webhookSecret) return json({ error: "webhook_not_configured" }, 503);
-  const raw = await request.text();
-  const signature = request.headers.get("Stripe-Signature") ?? "";
-  if (!(await verifyStripeSignature(raw, signature, keys.webhookSecret))) return json({ error: "invalid_signature" }, 400);
-  let event;
-  try {
-    event = JSON.parse(raw);
-  } catch {
-    return json({ error: "invalid_payload" }, 400);
-  }
-  const eventId = String(event?.id ?? "");
-  if (eventId) {
-    if (appliedWebhookIds.has(eventId)) return json({ received: true });
-    const db = requireDb(env);
-    if (db) {
-      const applied = await db.prepare("INSERT OR IGNORE INTO shipsite_applied_webhooks (event_id, applied_at) VALUES (?, ?)").bind(eventId, nowIso()).run();
-      if (!applied.meta?.changes) return json({ received: true });
-    }
-    appliedWebhookIds.add(eventId);
-  }
-  const db = requireDb(env);
-  const obj = event?.data?.object ?? {};
-  try {
-    switch (event?.type) {
-      case "checkout.session.completed": {
-        const userId = obj.client_reference_id || obj.metadata?.shipsite_user_id || "";
-        const tier = obj.metadata?.shipsite_tier_id || "pro";
-        if (userId && db) {
-          await setSubscriptionState(db, userId, tier, "active", "");
-          if (obj.customer) {
-            // The billing portal finds the customer by this tag.
-            await fetch(`https://api.stripe.com/v1/customers/${obj.customer}`, {
-              method: "POST",
-              headers: { Authorization: `Bearer ${keys.secret}`, "Content-Type": "application/x-www-form-urlencoded" },
-              body: new URLSearchParams({ "metadata[shipsite_user_id]": userId }),
-            }).catch(() => undefined);
-          }
-          const landing = obj.metadata?.shipsite_landing;
-          await recordStoreEvent(db, "purchase", {
-            plan: tier,
-            amount_usd: (obj.amount_total ?? 0) / 100,
-            ...(landing ? { landing } : {}),
-            test: keys.test,
-          });
-        }
-        break;
-      }
-      case "customer.subscription.updated":
-      case "customer.subscription.deleted": {
-        const userId = obj.metadata?.shipsite_user_id || "";
-        if (userId && db) {
-          const status = obj.status === "active" || obj.status === "trialing" ? "active" : obj.status === "past_due" || obj.status === "unpaid" ? "past_due" : "canceled";
-          const renewalAt = obj.current_period_end ? new Date(obj.current_period_end * 1000).toISOString() : "";
-          await setSubscriptionState(db, userId, obj.metadata?.shipsite_tier_id || "pro", status, renewalAt);
-        }
-        break;
-      }
-      case "invoice.payment_failed": {
-        const userId = obj.subscription_details?.metadata?.shipsite_user_id || "";
-        if (userId && db) await setSubscriptionState(db, userId, "pro", "past_due", "");
-        break;
-      }
-      case "charge.refunded": {
-        // A refund ends the plan it paid for, and the refund lands in the
-        // event log for the owner's revenue read.
-        let userId = obj.metadata?.shipsite_user_id || "";
-        if (!userId && obj.subscription && keys.secret) {
-          const sub = await stripeApi(keys.secret, `subscriptions/${obj.subscription}`);
-          userId = sub.data?.metadata?.shipsite_user_id || "";
-        }
-        if (userId && db) {
-          await setSubscriptionState(db, userId, "pro", "canceled", "");
-          await recordStoreEvent(db, "refund", { plan: "pro", amount_usd: (obj.amount_refunded ?? 0) / 100, test: keys.test });
-        }
-        break;
-      }
-      default:
-        break;
-    }
-  } catch (error) {
-    console.error(`webhook-handler-error:${event?.type}: ${error?.message ?? error}`);
-  }
-  return json({ received: true });
-}
+    return db ? recordStoreEvent(db, name, props) : undefined;
+  },
+};
 
 // ---------- dispatch ----------
 
@@ -820,16 +511,18 @@ export async function handleApi(request, env, url) {
         return request.method === "POST" ? handleContact(request, env) : methodNotAllowed();
       case "_site/events":
         return request.method === "POST" ? handleEvents(request, env) : methodNotAllowed();
+      case "pay/status":
+        return request.method === "GET" ? handlePayStatus(request, env, url, payHelpers) : methodNotAllowed();
       case "pay/checkout":
-        return request.method === "GET" ? handlePayCheckout(request, env, url) : methodNotAllowed();
+        return request.method === "GET" ? handlePayCheckout(request, env, url, payHelpers) : methodNotAllowed();
       case "pay/return":
-        return request.method === "GET" ? handlePayReturn(request, env, url) : methodNotAllowed();
+        return request.method === "GET" ? handlePayReturn(request, env, url, payHelpers) : methodNotAllowed();
       case "pay/webhook":
-        return request.method === "POST" ? handlePayWebhook(request, env) : methodNotAllowed();
+        return request.method === "POST" ? handlePayWebhook(request, env, url, payHelpers) : methodNotAllowed();
       case "pay/plan":
-        return request.method === "GET" ? handlePayPlan(request, env, url) : methodNotAllowed();
+        return request.method === "GET" ? handlePayPlan(request, env, url, payHelpers) : methodNotAllowed();
       case "pay/portal":
-        return request.method === "GET" ? handlePayPortal(request, env, url) : methodNotAllowed();
+        return request.method === "GET" ? handlePayPortal(request, env, url, payHelpers) : methodNotAllowed();
       default:
         return null;
     }

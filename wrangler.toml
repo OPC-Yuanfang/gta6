@@ -24,9 +24,13 @@ binding = "CF_VERSION_METADATA"
 # to the preview.
 NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-f1873941-b5c-gta6.shipsolo2026.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
-# Tags every Stripe checkout with the site's project id, so QA and later runs
+# Tags every checkout with the site's project id, so QA and later runs
 # can find this site's products and prices.
-SHIPSITE_PROJECT_ID = "prj-f1873941-b5c-gta6"
+SHIPSITE_PROJECT_ID = "prj_f1873941-b5c"
+# The site's one Waffo store (owner-accounts.md: the same id in all three
+# var tables).
+WAFFO_STORE_ID = "STO_5OiLaB5ESTotDaPSVKGvAO"
+WAFFO_INSIDER_PRODUCT_ID = "PROD_3lEaW2gpFmHMKhe4X0r2L1"
 
 [env.preview]
 name = "shipsite-site-prj-f1873941-b5c-gta6-preview"
@@ -47,7 +51,9 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-f1873941-b5c-gta6.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
-SHIPSITE_PROJECT_ID = "prj-f1873941-b5c-gta6"
+SHIPSITE_PROJECT_ID = "prj_f1873941-b5c"
+WAFFO_STORE_ID = "STO_5OiLaB5ESTotDaPSVKGvAO"
+WAFFO_INSIDER_PRODUCT_ID = "PROD_3lEaW2gpFmHMKhe4X0r2L1"
 
 # The site's own D1 store (sign-in sessions, Pro sync profiles, subscription
 # state, the contact inbox, the event log, applied webhook ids).
@@ -77,9 +83,11 @@ binding = "CF_VERSION_METADATA"
 # The production Worker's own address until the owner connects a domain: a
 # workers.dev host must never 301 to the preview (transport rule), so the
 # redirect-to-NEXT_PUBLIC_SITE_URL in the Worker is a no-op here.
-NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-f1873941-b5c-gta6.shipsolo2026.workers.dev"
+NEXT_PUBLIC_SITE_URL = "https://gta-6.online"
 SHIPSITE_ENVIRONMENT = "production"
-SHIPSITE_PROJECT_ID = "prj-f1873941-b5c-gta6"
+SHIPSITE_PROJECT_ID = "prj_f1873941-b5c"
+WAFFO_STORE_ID = "STO_5OiLaB5ESTotDaPSVKGvAO"
+WAFFO_INSIDER_PRODUCT_ID = "PROD_3lEaW2gpFmHMKhe4X0r2L1"
 
 # Production's own database, separate from the preview's, so QA's test rows
 # never reach visitor data.
