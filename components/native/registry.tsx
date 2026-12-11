@@ -8,6 +8,7 @@ import HomePage from "./HomePage";
 import Page100CompletionPage from "./Page100CompletionPage";
 import BeginnersGuidePage from "./BeginnersGuidePage";
 import CheatCodesPage from "./CheatCodesPage";
+import CollectiblesPage from "./CollectiblesPage";
 import ContactPage from "./ContactPage";
 import MissionsPage from "./MissionsPage";
 import MissionsAlligatorAlleyPage from "./MissionsAlligatorAlleyPage";
@@ -32,6 +33,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/100-completion/": Page100CompletionPage,
   "/beginners-guide/": BeginnersGuidePage,
   "/cheat-codes/": CheatCodesPage,
+  "/collectibles/": CollectiblesPage,
   "/contact/": ContactPage,
   "/missions/": MissionsPage,
   "/missions/alligator-alley/": MissionsAlligatorAlleyPage,

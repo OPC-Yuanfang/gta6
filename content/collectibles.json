@@ -1,0 +1,113 @@
+{
+  "title": "GTA 6 Collectibles Guide — Every Type & 100% Checklist | Gta6",
+  "description": "Every known GTA 6 collectible type with a checklist you can tick off, how each counts toward 100% completion, missables to watch and beginner order tips.",
+  "h1": "GTA 6 Collectibles Guide: Every Type, Checklist & 100% Tracking",
+  "heroText": "This page covers every collectible type our data tracks for GTA 6 — hidden packages, story collectibles and side activities — how each one feeds completion, which items you can lose forever, and the order to hunt them in. Every count and location on this site is confirmed against a named source and carries a check date; after any patch we re-verify the full set within 48 hours and publish the result, so what you read here matches what is in the game today.",
+  "ctas": [
+    {
+      "label": "Open the interactive map & checklist",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the 100% completion checklist",
+      "href": "/100-completion/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "checklist",
+      "title": "Your follow-along checklist",
+      "body": "Each group below is a live, checkable list on the [homepage interactive map](/), not a static table you have to copy into a notebook. Open it, tick items as you collect them, and your progress saves in your browser — no sign-in, no account, nothing to set up. This page explains how to collect well; the map does the tracking.",
+      "items": [
+        {
+          "title": "Hidden packages",
+          "body": "The free-roam stash scattered across Leonida that nobody hands you — track and tick them on the [map](/)."
+        },
+        {
+          "title": "Story collectibles",
+          "body": "Items tied to missions and named characters that only become available as the plot opens up — also on the [map](/)."
+        },
+        {
+          "title": "Side activities",
+          "body": "Repeatable and one-off diversions around Vice City and the wider state that some completion runs require — tick them off on the [map](/)."
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "title": "Every collectible type, explained",
+      "body": "The three groups our data lists, one at a time. Where a type's exact count or spread is not yet confirmed by a source we can cite, we say so rather than invent a number — that is why no totals appear here.",
+      "items": [
+        {
+          "title": "Hidden packages",
+          "body": "These sit out in the open world of Leonida, usually off the main path, and are available from the moment you can free-roam. They are the safest type for a completion run precisely because nothing gates them — but whether every one of them feeds the 100% total is exactly the kind of detail we verify per item and mark on the [map](/), so check the note on each pin before you detour an hour for it."
+        },
+        {
+          "title": "Story collectibles",
+          "body": "These arrive with the plot: a mission unlocks an area, a character offers an item, a window opens. That makes them the type to stay alert on — several are only obtainable during or shortly after specific missions, and a few can be missed permanently once the story moves on. Each such item is flagged as missable on its [map pin](/) so you know before, not after."
+        },
+        {
+          "title": "Side activities",
+          "body": "The diversions dotted around Vice City and beyond — the things you would otherwise do once and forget. Some count toward completion and some do not; that split is where most runners lose hours. Rather than guess, filter the type on the [map](/) and let the completion column on each pin tell you whether this activity is one the 100% total actually asks for."
+        }
+      ]
+    },
+    {
+      "id": "completion",
+      "title": "How collectibles feed 100% completion",
+      "body": "Not every collectible counts, and treating them all as required is the classic way to burn a weekend. Rockstar has not published the exact 100% formula for GTA 6, so this site builds its completion view from what sources confirm, item by item. The practical version: hidden packages and story collectibles are the types most consistently tied to the completion total, while side activities split into those that count and those that are simply there to enjoy. Rather than reconcile it by hand, open the [100% completion checklist](/100-completion/) alongside this page — it shows the gap between what you have ticked and what a finished file needs, so the remaining work is a list, not a feeling."
+    },
+    {
+      "id": "missables",
+      "title": "Missables and watch-outs",
+      "body": "Two things can take a collectible off the table permanently. The first is a story progression gate: some story collectibles only appear during a mission window, and once that window closes, the item closes with it. The second is a point of no return — a late-story boundary after which parts of the map or certain characters are no longer accessible the same way. Both kinds are flagged on their [map pins](/), so before any late-game mission, sort the map for missable items in the region you are about to leave. If a pin is marked missable and you have not collected it, collect it first. That single habit is the difference between a clean completion run and a replay."
+    },
+    {
+      "id": "order",
+      "title": "Beginner collection order",
+      "body": "You do not need a spreadsheet to collect efficiently across Leonida — you need the right sequence. This order minimizes backtracking and keeps every missable inside its window.",
+      "items": [
+        {
+          "title": "Early: grab what the open world offers",
+          "body": "As soon as free-roam opens, work hidden packages region by region rather than chasing pins across the whole state — clear one district of Vice City before driving to the next. Ticking as you go on the [map](/) means your progress is already saved when you put the phone down."
+        },
+        {
+          "title": "During the story: collect on the doorstep",
+          "body": "Whenever a mission hands you a story collectible, take it immediately rather than 'later'. Later is where missables die. The [missions hub](/missions/) tells you which story beats open which collectible windows."
+        },
+        {
+          "title": "Before the finale: run the missable sweep",
+          "body": "Prior to any point of no return, sort the map for missable pins and sweep them. If you are unsure what counts as the point of no return, the [beginner's guide](/beginners-guide/) covers how the endgame is structured."
+        },
+        {
+          "title": "Post-story: the counting mop-up",
+          "body": "With the story settled and nothing left to miss, open the [100% completion checklist](/100-completion/), see exactly which collectible types still show gaps, and clean them up without time pressure. Side activities that you skipped for plot reasons belong here."
+        }
+      ]
+    },
+    {
+      "id": "explore-more",
+      "title": "Where to go next on this site",
+      "body": "Collecting is one leg of a completion run. The [beginner's guide](/beginners-guide/) covers the first hours so your early routes are right from the start, the [100% completion checklist](/100-completion/) turns your remaining gaps into a short list, and the [cheat codes page](/cheat-codes/) tracks whether Rockstar has published any official cheats that could affect a completion file. For the story itself, the [missions hub](/missions/) indexes every mission with a walkthrough, and the [interactive map](/) is where all of this gets ticked off. Each of those pages links back here when you need the collectible picture again."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do collectibles carry across save slots in GTA 6?",
+      "answer": "Collectible progress belongs to the save file you earned it on — an item collected on one slot shows as collected on that slot only. Rockstar has not documented any cross-slot transfer for GTA 6, so plan each save slot as its own completion run rather than assuming one file's collectibles fill another's gaps."
+    },
+    {
+      "question": "Can a missable collectible be recovered after the story moves on?",
+      "answer": "In most cases, no — that is what makes it missable. If a source confirms a specific item resurfaces post-story, we mark it that way on its pin; anything not marked that way should be treated as gone once its window closes. This is exactly why the missable sweep before the finale matters more than any other step in the order above."
+    },
+    {
+      "question": "How is my progress tracked on this site without an account?",
+      "answer": "Ticks are stored in your own browser and reload the next time you open the site on that device — there is nothing to register and nothing sent anywhere. Clearing your browser data resets it, so tick on the device you play beside."
+    },
+    {
+      "question": "Are the collectible counts on this page final?",
+      "answer": "They are as confirmed as our sources allow, and every pin carries the source and the date we checked it. When Rockstar ships a patch, we re-verify the full set within 48 hours and update anything that changed — if a count on the map disagrees with your game, check the pin's date first, then [tell us](/contact/)."
+    }
+  ]
+}

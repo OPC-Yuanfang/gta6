@@ -352,12 +352,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-08"
+    },
+    {
+      "path": "/collectibles/",
+      "contentKey": "collectibles",
+      "role": "guide",
+      "title": "GTA 6 Collectibles Guide — Every Type & 100% Checklist",
+      "description": "Every known GTA 6 collectible type with a checklist you can tick off, how each counts toward 100% completion, missables to watch and beginner order tips.",
+      "index": true,
+      "navLabel": "Collectibles",
+      "lastModified": "2026-12-11",
+      "canonical": "/collectibles/"
     }
   ],
   "nav": [
     {
       "label": "Map",
       "href": "/"
+    },
+    {
+      "label": "Collectibles",
+      "href": "/collectibles/"
     },
     {
       "label": "Pricing",
@@ -375,6 +390,10 @@
         {
           "label": "Missions",
           "href": "/missions/"
+        },
+        {
+          "label": "Collectibles",
+          "href": "/collectibles/"
         }
       ]
     }
@@ -2247,6 +2266,10 @@
         {
           "label": "Beginner's guide",
           "href": "/beginners-guide/"
+        },
+        {
+          "label": "Collectibles guide",
+          "href": "/collectibles/"
         },
         {
           "label": "Cheat code status",
