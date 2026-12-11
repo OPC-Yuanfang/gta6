@@ -3,8 +3,9 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { buildMarkers } from "@/lib/markers";
 
-// Landing Bad walkthrough: the tracker rides right after the status table.
-// Checklist ids are real map-item ids, so a tick here is a tick on the map.
+// Landing Bad walkthrough: the tracker rides right after the collectibles
+// section. Checklist ids are real map-item ids, so a tick here is a tick on
+// the map.
 
 const nameOf = (id: string) => buildMarkers().find((m) => m.id === id)?.name ?? id;
 
@@ -19,5 +20,5 @@ const mission: MissionSpec = {
 };
 
 export default function MissionsLandingBadPage({ content, config, route }: NativeRouteProps) {
-  return <WalkthroughPage content={content} config={config} route={route} strings={uiStringsFor("en")} mission={mission} toolAfter="status" />;
+  return <WalkthroughPage content={content} config={config} route={route} strings={uiStringsFor("en")} mission={mission} toolAfter="collectibles" />;
 }
