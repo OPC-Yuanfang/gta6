@@ -142,15 +142,26 @@ export default function LeonidaMapTool({
     [ticks, error],
   );
 
+  // Anchors are passed as CSS custom properties so the stylesheet can dock
+  // the popup below the canvas at narrow widths without fighting inline styles.
   const popupStyle = (m: Marker): CSSProperties => {
     const leftPct = ((m.x - (cx - halfW)) / (VIEW.w / zoom)) * 100;
     const topPct = ((m.y - (cy - halfH)) / (VIEW.h / zoom)) * 100;
     const flip = leftPct > 58;
+    const below = topPct <= 55;
     return {
-      left: `${Math.min(96, Math.max(4, leftPct))}%`,
-      top: `${Math.min(86, Math.max(14, topPct))}%`,
-      transform: flip ? "translate(calc(-100% - 14px), -50%)" : "translate(14px, -50%)",
-    };
+      "--pop-x": `${Math.min(94, Math.max(4, leftPct))}%`,
+      "--pop-y": below
+        ? `${Math.min(55, Math.max(8, topPct))}%`
+        : `${Math.min(92, Math.max(45, topPct))}%`,
+      "--pop-tf": flip
+        ? below
+          ? "translate(calc(-100% - 14px), 16px)"
+          : "translate(calc(-100% - 14px), calc(-100% - 16px))"
+        : below
+          ? "translate(14px, 16px)"
+          : "translate(14px, calc(-100% - 16px))",
+    } as CSSProperties;
   };
 
   const ticked = selected ? ticks.has(selected.id) : false;
@@ -187,6 +198,7 @@ export default function LeonidaMapTool({
       </aside>
 
       <div className="map-frame" data-tool-output>
+        <div className="map-stage">
         <div className="map-canvas">
           <svg
             className="leonida-svg"
@@ -238,6 +250,7 @@ export default function LeonidaMapTool({
             <button type="button" className="zoombtn" aria-label={t.zoomOut} onClick={() => zoomBy(-0.25)}>−</button>
             <button type="button" className="zoombtn zoombtn-wide" onClick={resetView}>{t.resetView}</button>
           </div>
+        </div>
           {selected ? (
             <div className="popup" style={popupStyle(selected)} data-marker-popup>
               <p className="popup-type">
@@ -252,8 +265,7 @@ export default function LeonidaMapTool({
               </dl>
               <button
                 type="button"
-                className={ticked ? "button-secondary popup-tick" : "button-primary popup-tick"}
-                data-jtbd-action="tick-marker"
+                className={ticked ? "button-secondary popup-tick" : "button-tonal popup-tick"}
                 aria-pressed={ticked}
                 onClick={() => {
                   toggle(selected.id);

@@ -132,7 +132,8 @@
 
 /* ————— Buttons ————— */
 .button-primary,
-.button-secondary {
+.button-secondary,
+.button-tonal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -168,6 +169,12 @@
 }
 .button-secondary:hover { border-color: var(--accent); color: var(--accent-hover); }
 .button-secondary:active { background: var(--accent-soft); }
+.button-tonal {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 0;
+}
+.button-tonal:hover { background: var(--accent); color: var(--on-accent); }
 .quiet-link {
   background: none;
   border: none;
@@ -241,6 +248,10 @@
   gap: 10px;
   min-width: 0;
 }
+.map-stage {
+  position: relative;
+  min-width: 0;
+}
 .map-canvas {
   position: relative;
   background: var(--canvas);
@@ -309,6 +320,9 @@
 /* marker popup */
 .popup {
   position: absolute;
+  left: var(--pop-x);
+  top: var(--pop-y);
+  transform: var(--pop-tf);
   z-index: 5;
   width: 264px;
   background: var(--surface);
@@ -529,7 +543,7 @@ table.data tbody tr:nth-child(even) { background: var(--surface-alt); }
   .map-console { grid-template-columns: 1fr; padding: 16px; }
   .ribbon { grid-template-columns: 1fr; }
   .map-canvas { min-height: 340px; }
-  .popup { width: min(264px, 72%); }
+  .popup { position: static; transform: none; width: 100%; margin-top: 10px; }
   .tick-row { flex-direction: column; }
   .tick-row .capability-actions { justify-content: stretch; }
   .tick-row .capability-actions .button-primary { width: 100%; }
