@@ -195,6 +195,13 @@ export default function LeonidaMapTool({
           ))}
         </ul>
         <p className="rail-hint">{t.mapHint}</p>
+        {/* Docked beside the canvas, not over it: the popup layer spans the
+            whole stage, so an overlay strip here would sit under popups. */}
+        <div className="map-tools">
+          <button type="button" className="zoombtn" aria-label={t.zoomIn} onClick={() => zoomBy(0.25)}>+</button>
+          <button type="button" className="zoombtn" aria-label={t.zoomOut} onClick={() => zoomBy(-0.25)}>−</button>
+          <button type="button" className="zoombtn zoombtn-wide" onClick={resetView}>{t.resetView}</button>
+        </div>
       </aside>
 
       <div className="map-frame" data-tool-output>
@@ -245,11 +252,6 @@ export default function LeonidaMapTool({
               </g>
             ))}
           </svg>
-          <div className="map-tools">
-            <button type="button" className="zoombtn" aria-label={t.zoomIn} onClick={() => zoomBy(0.25)}>+</button>
-            <button type="button" className="zoombtn" aria-label={t.zoomOut} onClick={() => zoomBy(-0.25)}>−</button>
-            <button type="button" className="zoombtn zoombtn-wide" onClick={resetView}>{t.resetView}</button>
-          </div>
         </div>
           {selected ? (
             <div className="popup" style={popupStyle(selected)} data-marker-popup>
