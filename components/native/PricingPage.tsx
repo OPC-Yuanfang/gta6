@@ -3,6 +3,7 @@ import type { NativeRouteProps } from "./registry";
 import { ContentSections, FaqList, type PageCta } from "./Content";
 import RichText, { richLine } from "./RichText";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import WeeklyUseCount from "@/components/WeeklyUseCount";
 
 // Pricing: two plan cards side by side, each one straight to its own Stripe
 // checkout, then the comparison table and the FAQ. No essay.
@@ -25,7 +26,7 @@ function PlanCards({ items, ctas }: { items: PlanItem[]; ctas: PageCta[] }) {
               aria-disabled="true"
               title="Paid plans launch soon — nothing to buy today"
             >
-              {cta?.label ? `${cta.label} — coming soon` : "Coming soon"}
+              {cta?.label ? `${cta.label} · coming soon` : "Coming soon"}
             </span>
           </div>
         );
@@ -53,6 +54,13 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
               <h2>{plans.title}</h2>
               <p className="sec-lead">{richLine(plans.body)}</p>
               <PlanCards items={plans.items ?? []} ctas={content.ctas ?? []} />
+              <p className="plan-note">
+                Refunds and cancellation, beside the price: ask within 14 days of a charge, before you have used the
+                paid allowance it covers, and you get a full refund — and you can cancel anytime, keeping everything
+                Insider gives you until the period you paid for ends. Full terms on the{" "}
+                <a href="/refund/">refund &amp; cancellation page</a>.
+              </p>
+              <WeeklyUseCount />
             </section>
           ) : null}
           <ContentSections sections={rest} />

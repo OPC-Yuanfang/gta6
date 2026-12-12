@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { buildMarkers } from "@/lib/markers";
 import { MISSIONS } from "@/lib/missions";
+import { markToolUsed } from "@/lib/tool-analytics";
 
 // The one saved progress file. The map, the collectibles checklists and the
 // mission ledger all read and write this key in the visitor's browser, so a
@@ -143,6 +144,9 @@ export function useSharedProgress() {
   }, [ticks, loaded]);
 
   const addIds = useCallback((ids: string[]) => {
+    // A tracked add is a real use of a tool: record the conversion step once
+    // per session (markToolUsed dedupes).
+    if (ids.length) markToolUsed("track");
     setTicks((prev) => {
       const next = new Set(prev);
       for (const id of ids) next.add(id);
@@ -152,6 +156,9 @@ export function useSharedProgress() {
 
   const toggle = useCallback((id: string) => {
     setTicks((prev) => {
+      // A tick the visitor makes is a real use of a tool; restoring saved
+      // progress never is, so this fires only when the tick is new.
+      if (!prev.has(id)) markToolUsed("tick");
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
