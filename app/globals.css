@@ -561,3 +561,17 @@ table.data tbody tr:nth-child(even) { background: var(--surface-alt); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Notes under the pricing cards: the refund/cancellation line and the week's
+   real tool-use count from the site's own event log. */
+.plan-note {
+  max-width: 70ch;
+  margin-top: var(--space-related);
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.plan-note a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}

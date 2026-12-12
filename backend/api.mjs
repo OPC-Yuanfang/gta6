@@ -456,10 +456,29 @@ async function handleEvents(request, env) {
     if (Math.random() < 0.02) {
       await db.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()).run();
     }
-  } catch {
+  } catch (error) {
+    console.error(`events-store-failed: ${error?.message ?? error}`);
     return json({ ok: true, stored: false }, 202);
   }
   return json({ ok: true, stored: true });
+}
+
+// Conversion measurement: the week's real tool-use count, read straight from
+// the site's own event log. The pricing page shows it beside the offer and
+// hides it on a zero — never a placeholder. Read-only; no-store so a number
+// shown to a visitor is the number in the log.
+async function handleStats(request, env) {
+  const db = requireDb(env);
+  if (!db) return json({ tool_sessions_7d: null }, 200, { "cache-control": "no-store" });
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  try {
+    const row = await db.prepare("SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'tool_used' AND occurred_at >= ?").bind(since).first();
+    return json({ tool_sessions_7d: Number(row?.n ?? 0) }, 200);
+  } catch (error) {
+    // Not migrated yet (or the log is briefly unavailable): no number, never a 5xx.
+    console.error(`stats-read-failed: ${error?.message ?? error}`);
+    return json({ tool_sessions_7d: null }, 200, { "cache-control": "no-store" });
+  }
 }
 
 // ---------- payments (Waffo) ----------
@@ -511,6 +530,8 @@ export async function handleApi(request, env, url) {
         return request.method === "POST" ? handleContact(request, env) : methodNotAllowed();
       case "_site/events":
         return request.method === "POST" ? handleEvents(request, env) : methodNotAllowed();
+      case "_site/stats":
+        return request.method === "GET" ? handleStats(request, env) : methodNotAllowed();
       case "pay/status":
         return request.method === "GET" ? handlePayStatus(request, env, url, payHelpers) : methodNotAllowed();
       case "pay/checkout":
