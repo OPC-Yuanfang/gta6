@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { buildMarkers } from "@/lib/markers";
 import { MISSIONS } from "@/lib/missions";
 import { markToolUsed } from "@/lib/tool-analytics";
+import { track } from "@/lib/shipsite-events";
 
 // The one saved progress file. The map, the collectibles checklists and the
 // mission ledger all read and write this key in the visitor's browser, so a
@@ -12,6 +13,18 @@ import { markToolUsed } from "@/lib/tool-analytics";
 export const PROGRESS_STORE_KEY = "gta6-progress";
 
 let knownIdCache: string[] | null = null;
+
+// The selling funnel's task_start (moment tool_start): once per page load, on
+// the visitor's first new tick — a map marker, a checklist item, or ticks
+// arriving from an imported file. The funnel kit (lib/shipsite-events) records
+// it in-page, forwards it to the analytics the page loads and the site's own
+// event record, and stamps it with the page load's attempt id.
+let funnelStartSent = false;
+function noteFunnelStart() {
+  if (funnelStartSent) return;
+  funnelStartSent = true;
+  track("task_start", { moment: "tool_start" });
+}
 
 /** Every item id the site can tick: map markers plus story missions. */
 export function knownProgressIds(): string[] {
@@ -134,13 +147,19 @@ export function useSharedProgress() {
     setLoaded(true);
   }, []);
 
+  const lastSaved = useRef<string | null>(null);
   useEffect(() => {
     if (!loaded) return;
+    const signature = [...ticks].sort().join("\n");
     try {
       window.localStorage.setItem(PROGRESS_STORE_KEY, JSON.stringify({ version: 1, ticked: [...ticks].sort() }));
     } catch {
       // private mode: progress lives for the session only
     }
+    // A save that follows an edit reports the funnel's task_complete; writing
+    // the restored progress back on load is not an edit and reports nothing.
+    if (lastSaved.current !== null && signature !== lastSaved.current) track("task_complete");
+    lastSaved.current = signature;
   }, [ticks, loaded]);
 
   const addIds = useCallback((ids: string[]) => {
@@ -149,7 +168,14 @@ export function useSharedProgress() {
     if (ids.length) markToolUsed("track");
     setTicks((prev) => {
       const next = new Set(prev);
-      for (const id of ids) next.add(id);
+      let added = false;
+      for (const id of ids) {
+        if (!next.has(id)) {
+          next.add(id);
+          added = true;
+        }
+      }
+      if (added) noteFunnelStart();
       return next;
     });
   }, []);
@@ -158,7 +184,10 @@ export function useSharedProgress() {
     setTicks((prev) => {
       // A tick the visitor makes is a real use of a tool; restoring saved
       // progress never is, so this fires only when the tick is new.
-      if (!prev.has(id)) markToolUsed("tick");
+      if (!prev.has(id)) {
+        markToolUsed("tick");
+        noteFunnelStart();
+      }
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
@@ -166,7 +195,12 @@ export function useSharedProgress() {
     });
   }, []);
 
-  const replaceAll = useCallback((ids: string[]) => setTicks(new Set(ids)), []);
+  const replaceAll = useCallback((ids: string[]) => {
+    setTicks((prev) => {
+      if (ids.some((id) => !prev.has(id))) noteFunnelStart();
+      return new Set(ids);
+    });
+  }, []);
   const clear = useCallback(() => setTicks(new Set()), []);
 
   return { ticks, loaded, addIds, toggle, replaceAll, clear };
