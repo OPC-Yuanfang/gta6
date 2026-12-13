@@ -17,6 +17,101 @@
       "body": "GTA 6 launched on 19 November 2026 on PlayStation 5 and Xbox Series X|S ([Rockstar Games](https://www.rockstargames.com/VI)). IGN's official guide describes the game as the story of Jason and Lucia, where your choices shape both the world of Leonida and the pair's relationship ([IGN](https://www.ign.com/wikis/gta-6/)). That choice-driven structure means mission order can branch around the spine of the story, so this list marks where a mission sits in the main sequence and links out to a walkthrough where one exists. Missions are also where most early money comes from; when a mission pays badly, the [money guide](/money/) covers the other ways to fund a lifestyle in Vice City."
     },
     {
+      "id": "order",
+      "title": "The suggested play order",
+      "body": "GTA 6's story can branch around its spine — IGN describes choices that shape both Leonida and Jason and Lucia's relationship — but the campaign still moves chapter by chapter, and chapters gate what side content exists. The order below wastes the least driving: it keeps the story moving, picks up what can only be picked up now, and leaves nothing you would need a replay for, because outside the final mission there is none.",
+      "steps": [
+        {
+          "title": "Ride the story spine through each chapter",
+          "body": "Mission order inside a chapter is mostly your call; the chapter gates are not. Push the story until the map stops offering new jobs, then detour — every side activity you chase is one the current chapter has actually unlocked."
+        },
+        {
+          "title": "Take the two optional Chapter 2 jobs when they open",
+          "body": "They count toward the 93-mission total and chapters cannot be revisited later, so a job skipped now is completion percentage you never get back. The [100% completion guide](/100-completion/) lists them among its requirements."
+        },
+        {
+          "title": "Sweep the map between jobs, not during them",
+          "body": "Mission routes run on timers, heat and scripted moments — exactly when a collectible gets missed. Tick markers from the [interactive map](/) in the quiet between missions; [Alligator Alley](/missions/alligator-alley/)'s page is the worked example of a run planned that way."
+        },
+        {
+          "title": "Leave the finale until everything else is done",
+          "body": "There is no standard mission replay in GTA 6; after the credits the game rewinds to just before the final mission, which is the one job you can return to. Keep a manual save from before it anyway, per the [100% guide](/100-completion/)."
+        }
+      ]
+    },
+    {
+      "id": "rewards",
+      "title": "What each mission pays and unlocks",
+      "body": "Mission rewards come in two kinds, and this list keeps them apart. What finishing a job confirms — chapter progress, the next story job, decisions that carry into later outcomes — is documented, and marked confirmed. What a mission pays in cash is not: no fixed per-mission payout figure has been verified in the released game, so we do not print a number we cannot stand behind. Track story income against the phase goals in the [money guide](/money/) instead, and treat each mission's walkthrough as the source for its specifics.",
+      "table": {
+        "caption": "Per-mission rewards: confirmed unlocks, and what stays unverified",
+        "columns": [
+          "Mission",
+          "Confirmed when you finish it",
+          "Still unverified"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "[Landing Bad](/missions/landing-bad/)",
+              "Advances its chapter and opens the next story job; decisions made here carry into later outcomes",
+              "Cash payout — no figure verified; treat it as funding for the money guide's phase goals"
+            ],
+            "recordKey": "mission-landing-bad",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "[Cash and Carry](/missions/cash-and-carry/)",
+              "Advances its chapter and opens what comes next in the campaign; its walkthrough reads the take as a rung on the money ladder, not pocket change",
+              "Cash payout — no figure verified; story income funds the money guide's phase goals"
+            ],
+            "recordKey": "mission-cash-and-carry",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "[Alligator Alley](/missions/alligator-alley/)",
+              "Advances its chapter and moves the story inland from the swamp, per its walkthrough",
+              "Cash payout — the run's robbery take is only safely banked once you are clear of the area"
+            ],
+            "recordKey": "mission-alligator-alley",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Later story missions",
+              "Chapter progress per the campaign structure; the sequence fills in as it is verified against the shipped game",
+              "Per-mission payouts, until confirmed guides exist"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "mission-later-story",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
+      "id": "missables",
+      "title": "Collectibles that are easy to miss",
+      "body": "The mission pages carry side targets of their own — tickable markers tied to the stretch of Leonida each mission runs through. They are exactly the items a straight story run leaves behind, so each entry below says what to grab and when. Tick them here, on the mission's page, or on the [interactive map](/): one saved progress file, one count everywhere.",
+      "items": [
+        {
+          "title": "Alligator Alley: the card, the stunt, the vehicle, the robbery",
+          "body": "The swamp stretch carries four tickable targets, and its [walkthrough](/missions/alligator-alley/) places each one: a collectible card at the last paved pull-off before the marsh (invisible at speed), a stunt jump at the flooded bridge (take a heavy car — fast ones land short), a unique vehicle in the impound side lot with a short parking window, and a hamlet-store robbery only worth a quiet backroads run, because the heat it raises follows you down the rest of the route."
+        },
+        {
+          "title": "Landing Bad: sweep the markers before you leave the area",
+          "body": "Collectible cards, stunt spots, vehicles and robberies all sit around this mission's route as markers on the [interactive map](/) — which of them fall inside the mission itself is not confirmed yet, so the honest play is a sweep of the surrounding markers before you move on. The [walkthrough](/missions/landing-bad/) lists the ones nearest the mission on its own checklist."
+        },
+        {
+          "title": "Cash and Carry: robberies are the natural fit",
+          "body": "A score-shaped mission runs past robbery markers, and each is one tick once done — but they raise heat, so take them on the way out, not on the way in. Cards and stunt spots around the route tick the same way; the [walkthrough](/missions/cash-and-carry/) keeps its checklist beside the objectives."
+        }
+      ]
+    },
+    {
       "id": "list",
       "title": "Story missions in order",
       "body": "The list below opens with the missions the site carries walkthroughs for and fills in as the full sequence is verified. The early swamp run has a full page of its own — the [gta 6 alligator alley walkthrough](/missions/alligator-alley/). Tick a mission once you have finished it; the count keeps itself. Rows marked working link to a finished step-by-step walkthrough, and row status updates as the full mission sequence is verified against the shipped game. The in-game [cheat codes](/cheat-codes/) page is there for the runs where you would rather skip the hard part.",

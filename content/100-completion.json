@@ -36,6 +36,49 @@
       ]
     },
     {
+      "id": "breakdown",
+      "title": "The 100% breakdown, category by category",
+      "body": "\"What 100% takes\" above names the layers; this table breaks each one into what the game actually counts, and where on this site each list lives. Counts shift as coverage of the released game settles, so every row says where its numbers are checked.",
+      "table": {
+        "caption": "What makes up GTA 6 100% completion",
+        "columns": [
+          "Category",
+          "What it counts",
+          "Track it with"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Story missions",
+              "93 across five chapters — 91 strictly required, plus the two optional Chapter 2 jobs, counted from the released game ([Wikipedia](https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI))",
+              "The [missions list](/missions/), which ticks the story in order and links the walkthroughs"
+            ],
+            "recordKey": "completion-story",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Collectibles",
+              "The sets the game groups and counts separately — collections and hidden packages among them — with each verified marker carrying its source and check date",
+              "The [collectibles checklist](/collectibles/), one tickable row per item"
+            ],
+            "recordKey": "completion-collectibles",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
+              "Side activities and hobbies",
+              "Stunt spots, robberies, races and the stranger-style odd jobs outside the story — earlier GTA games counted these toward completion, and IGN treats such activities as a category of their own",
+              "The category filters on the [interactive map](/)"
+            ],
+            "recordKey": "completion-activities",
+            "observedAt": "2026-12-08"
+          }
+        ],
+        "lastCheckedAt": "2026-12-08"
+      }
+    },
+    {
       "id": "requirements",
       "title": "The requirements, in order",
       "body": "Do them in this order and you avoid the one trap in a GTA 6 100% run: a locked ending with a save you cannot step back from.",
@@ -55,6 +98,52 @@
         {
           "title": "4. Save before the point of no return",
           "body": "After the credits the game rewinds to just before the final mission so you can free-roam, but replaying the finale to see a different ending is the one exception to no replay. Keep a manual save from before it."
+        }
+      ]
+    },
+    {
+      "id": "order-plan",
+      "title": "A completion run, phase by phase",
+      "body": "The requirements above keep a run safe; this order keeps it short. Work the categories in the sequence the campaign naturally hands them to you, so the grind lands where it rewards best and nothing needs a second trip.",
+      "steps": [
+        {
+          "title": "Phase 1 — Story first, flags on",
+          "body": "Play the story spine in order and take the two optional Chapter 2 jobs when they open. Ignore nothing, chase nothing: every collectible you happen to pass gets ticked on the [interactive map](/), every side job you happen to trigger stays done."
+        },
+        {
+          "title": "Phase 2 — Chapter by chapter, sweep the map",
+          "body": "After each chapter's last mission, open the [map](/), filter to one category, and clear what sits in the ground you have already unlocked. Filtering one type at a time keeps the sweep short and the counts honest."
+        },
+        {
+          "title": "Phase 3 — Side activities and hobbies",
+          "body": "With the map thinning out, pick up the structured side content: stunt spots, robberies, races and the stranger-style odd jobs the [collectibles checklist](/collectibles/) tracks alongside the hidden sets."
+        },
+        {
+          "title": "Phase 4 — The finale, last",
+          "body": "Leave the point of no return until the map reads clean and the side list reads done. Done in this order, a run reaches about 92 of 93 missions and every collectible before the credits — with the manual save from step 4 above standing by."
+        }
+      ]
+    },
+    {
+      "id": "map-tracker",
+      "title": "Use the map checklist as your tracker",
+      "body": "You do not need a spreadsheet for a GTA 6 100% run — the site's [interactive map](/) is the tracker. It holds every category in one place, remembers what you ticked, and shows the same counts on every checklist that shares the progress file.",
+      "steps": [
+        {
+          "title": "Open the tracker",
+          "body": "The [interactive map](/) loads with every category switched on. Work from this list rather than the story order during a sweep — it is sorted the way the game groups completion, not the way the campaign unfolds."
+        },
+        {
+          "title": "Filter to one category at a time",
+          "body": "Use the category filters to show only what you are sweeping — collectible cards, then stunt spots, then vehicles, and so on. One type per pass keeps the count in the corner meaningful: the number you are driving down is the number the game counts."
+        },
+        {
+          "title": "Tick at the marker, not after",
+          "body": "Tick each item as you collect it, on the marker's own panel. A tick here saves to the same progress file the [collectibles checklist](/collectibles/) and every mission page reads, so nothing is counted twice and nothing is lost."
+        },
+        {
+          "title": "Re-run the unticked list",
+          "body": "When a sweep ends, untick the filter and read what is left. Anything still unticked after you have covered its ground is either missable — check the [missions list](/) for the sweep attached to each mission — or waits on ground a later chapter unlocks."
         }
       ]
     },
